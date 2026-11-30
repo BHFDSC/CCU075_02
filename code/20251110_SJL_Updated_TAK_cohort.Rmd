@@ -1,0 +1,155 @@
+---
+title: "Code to generate counts for a CONSORT diagram of the cohort of people with Takayasu arteritis in England alive from April 2018"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+#Curate updated TAK cohort
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+
+# First get updated version of TAK cohort
+cohort = dbGetQuery(con, '
+                          SELECT * 
+                          FROM .ccu075_01_df_final_with_updated_death_20250925
+                          ') %>%
+  select(PERSON_ID_DEID, dob_apc_op, final_diag_date, final_age, SEX, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch)
+
+# Get lsoa prior to 11th March 2020 
+lsoas_pre_pandemic = dbGetQuery(con, '
+                          SELECT * 
+                          FROM .ccu075_02_lsoa11_union_pre_pandemic 
+                          ') %>%
+  select(PERSON_ID_DEID, LSOA11_pre_pandemic, pre_pandemic_LSOA11_source)
+
+# Get lsoas closest to/imputed for 1st July 2022 as there are some missing at 11th March 2020
+lsoas_pre_index = dbGetQuery(con, '
+                             SELECT * 
+                             FROM .ccu075_01_lsoa_pre_index_date_final_updated
+                             ') %>%
+  select(PERSON_ID_DEID, LSOA11_curated_pre_index_date, info_LSOA11_pre_index_date)
+
+# Get lookup tables for LSOA to IMD
+imd_mapping = dbGetQuery(con, '
+                         SELECT * 
+                         FROM .hds_cur_lsoa_imd_lookup_long
+                         ') %>%
+  filter(IMD_YEAR == 2019) %>%
+  select(LSOA, QUINTILE)
+
+# Get lookup tables for LSOA to region
+region_mapping = dbGetQuery(con, '
+                            SELECT * 
+                            FROM  .hds_cur_lsoa_region_lookup
+                            ') %>%
+  select(lsoa_code, region_code, region_name)
+
+# Get updated ethnicity data
+ethnicities = dbGetQuery(con, '
+                         SELECT * 
+                         FROM  .ccu075_01_df_eth_grouped_final_20240918_updated
+                         ') %>%
+  select(PERSON_ID_DEID, Eth_grouped)
+DBI::dbDisconnect(con)
+
+#Add pre-pandemic lsoas to cohort
+cohort_with_pre_pandemic_lsoas <- left_join(cohort, lsoas_pre_pandemic, by="PERSON_ID_DEID")
+
+#Add pre-index (for prevalence) lsoas to cohort to enable imputation of missing lsoas pre-pandemic
+cohort_with_English_lsoas <- left_join(cohort_with_pre_pandemic_lsoas, lsoas_pre_index, by="PERSON_ID_DEID") %>%
+  mutate(LSOA = if_else(is.na(LSOA11_pre_pandemic), LSOA11_curated_pre_index_date, LSOA11_pre_pandemic),
+         LSOA_pre_pandemic_source = if_else(!is.na(LSOA11_pre_pandemic), pre_pandemic_LSOA11_source, 
+                                            if_else(info_LSOA11_pre_index_date == "Valid 2011", "Imputed, source: valid 2011 pre_index_date", info_LSOA11_pre_index_date)
+                                            )
+         )  %>%
+  filter(grepl("E", LSOA11_curated_pre_index_date, fixed=TRUE)) %>%
+  select(-c(LSOA11_pre_pandemic, pre_pandemic_LSOA11_source, LSOA11_curated_pre_index_date, info_LSOA11_pre_index_date))
+ # sum(is.na(cohort_with_complete_lsoas$LSOA_pre_pandemic_final)) # no null values
+
+# Add IMDs
+cohort_with_imds <- left_join(cohort_with_English_lsoas, imd_mapping, by="LSOA") 
+# unique(cohort_with_imds$QUINTILE) # no NA values
+
+# Add regions
+cohort_with_regions <- left_join(cohort_with_imds, region_mapping, by=c("LSOA" = "lsoa_code"))
+# unique(cohort_with_regions$region_name) # no NA values
+
+# Check and add ethnicities data
+# unique(ethnicities$Eth_grouped) # no NAs
+
+cohort_with_ethnicities <- left_join(cohort_with_regions, ethnicities, by=c("PERSON_ID_DEID"))
+# unique(cohort_with_ethnicities$Eth_grouped) # no NAs
+
+# calculate age at date pandemic declared and categories into age_groups
+cohort_over_2 <- cohort_with_ethnicities %>%
+  mutate(sex = ifelse(SEX == 1, "Male", "Female")) %>%
+  rowwise() %>%
+  mutate(pandemic_age = floor(as.numeric(min(as.Date(REG_DATE_OF_DEATH_2025_batch), 
+                                             as.Date("2020-03-11"), 
+                                             na.rm = TRUE) - dob_apc_op)/365.25)) %>%
+  ungroup() %>%
+  mutate(age_group = case_when(
+    pandemic_age <= 15 ~ "0-15",
+    pandemic_age > 15 & pandemic_age <= 39 ~ "16-39",
+    pandemic_age > 39 & pandemic_age <= 54 ~ "40-54",
+    pandemic_age > 54 & pandemic_age <= 69 ~ "55-69",
+    pandemic_age > 69 & pandemic_age <= 84 ~ "70-84",
+    pandemic_age > 84 ~ "85-90"
+  ),
+  age_group = factor(age_group, 
+                     level=c("0-15", "16-39", "40-54", "55-69", "70-84", "85-90")
+  )
+  ) %>% 
+  filter(as.numeric(final_age) >= 2) # also remove anyone age < 2 at diagnosis
+
+# write.csv(cohort_over_2, "ccu075_02_M314_cohort_20251117.csv")
+
+cohort_refined <- cohort_over_2 %>%
+  select(-c(dob_apc_op)) %>%
+  filter(is_dead_2025_batch == 0 | REG_DATE_OF_DEATH_2025_batch > as.Date("2018-03-10")) # Remove anyone who died before prescription data begins
+
+# write.csv(cohort_refined, "ccu075_01_M314_cohort_refined_20251117.csv")
+
+# unique(cohort_refined$sex) - complete for expected values
+# summary(cohort_refined$final_age) - complete for expected values
+# unique(cohort_refined$age_group) - complete
+
+##
+
+
+consort_data <- data.frame(rbind(c("Patients deceased before 10th March 2018 or not resident in England*", 
+                                   5*round((1792 - length(cohort_refined$PERSON_ID_DEID))/5)),
+                                 c("Prevalent cases in England from 11th March 2018*",
+                                   5*round(length(cohort_refined$PERSON_ID_DEID)/5))
+                                  )
+                                )
+
+colnames(consort_data) <- c("Description", "Count")
+
+# write.csv(consort_data, "ccu075_02_consort_data_20251117.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

@@ -1,0 +1,360 @@
+---
+title: "Curation of master dataset"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+library(purrr)
+
+# Load the COVID cohort
+COVID_cohort <- read.csv("/ccu075_02_cohort_dates_20260123.csv") %>%
+  select(PERSON_ID_DEID, final_diag_date, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch)
+
+#Get GDPPR and OP data
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+in_gdppr = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_cohort_in_gdppr_flag_v2
+                           ') %>%
+  select(PERSON_ID_DEID, in_gdppr)
+
+gp_visits = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_events__tak_gp_visits
+                           ')
+
+hospitalisations = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_events__tak_hospital_visits
+                           ')
+
+rheum_2 = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_tretspef_410_over_1_all_time
+                           ') %>%
+  select(PERSON_ID_DEID, flag_410_over_1_all_time)
+DBI::dbDisconnect(con)
+```
+
+## Merging all key data
+
+### Were they in GDPPR?
+
+```{r in_gdppr}
+COVID_cohort <- left_join(COVID_cohort, in_gdppr, by = "PERSON_ID_DEID")
+sum(COVID_cohort$in_gdppr) # As expected
+```
+
+### Did they attend rheumatology 2 or more times?
+
+```{r rheum_over_2}
+COVID_cohort <- left_join(COVID_cohort, rheum_2, by = "PERSON_ID_DEID")
+sum(COVID_cohort$flag_410_over_1_all_time) # As expected
+```
+
+### Add dose overall
+
+```{r overall_dose}
+# load data
+overall_exposure <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, CategoryExposureOverall) %>%
+  distinct() 
+
+#merge
+COVID_cohort <- left_join(COVID_cohort, overall_exposure, by = "PERSON_ID_DEID")
+COVID_cohort %>% group_by(CategoryExposureOverall) %>% summarise(n=n()) # As expected
+```
+
+### GP visits
+
+```{r gp_visits}
+in_gdppr <- in_gdppr %>%
+  filter(in_gdppr == 1)
+
+just_dates <- COVID_cohort %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd) %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID)
+
+GP_cohort <- gp_visits %>%
+  rename(PERSON_ID_DEID = person_id) %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID)
+
+#GP_visits
+included_visits <- left_join(GP_cohort, just_dates, by="PERSON_ID_DEID") %>%
+  mutate(OverallStart = if_else(OverallStart < "2018-05-01", "2018-05-01", OverallStart)) %>%
+  filter(gp_visit_date >= OverallStart & gp_visit_date <= OverallEnd)
+  
+total_records <- included_visits %>%
+  group_by(PERSON_ID_DEID) %>%
+  summarise(GP_visits = n())
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, total_records, by = "PERSON_ID_DEID") %>%
+  mutate(GP_visits = if_else(is.na(GP_visits) & in_gdppr == 1, 0, GP_visits))
+
+#GP_visits_dedup 
+dedup_records <- included_visits %>% 
+  arrange(gp_visit_date) %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(last_kept = accumulate(gp_visit_date, ~ if (.y >= .x + 30) .y else .x),
+         keep = gp_visit_date == last_kept) %>%
+  filter(keep) %>%
+  ungroup() %>%
+  group_by(PERSON_ID_DEID) %>%
+  summarise(GP_visits_dedup = n())
+
+COVID_cohort <- left_join(COVID_cohort, dedup_records, by = "PERSON_ID_DEID") %>%
+  mutate(GP_visits_dedup = if_else(is.na(GP_visits_dedup) & in_gdppr == 1, 0, GP_visits_dedup))
+```
+
+### Hospitalisations
+
+```{r hospitalisations}
+# Get up to date cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") %>% 
+  select(c(PERSON_ID_DEID, OverallStart, OverallEnd, duration_overall, years_since_diagnosis, istwo))
+
+# merge useful dates
+COVID_cohort <- left_join(COVID_cohort, cohort_dates, by = "PERSON_ID_DEID") 
+
+## hospitalisations
+hosp_cohort <- hospitalisations %>%
+  rename(PERSON_ID_DEID = person_id)
+
+just_dates <- COVID_cohort %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd) 
+
+included_hospitalisations <- left_join(hosp_cohort, just_dates, by="PERSON_ID_DEID") %>%
+  filter(hosp_visit_date >= OverallStart & hosp_visit_date <= OverallEnd)
+  
+total_hospitalisations <- included_hospitalisations %>%
+  group_by(PERSON_ID_DEID) %>%
+  summarise(hospitalisations = n())
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, total_hospitalisations, by = "PERSON_ID_DEID") %>%
+  mutate(hospitalisations = if_else(is.na(hospitalisations), 0, hospitalisations))
+
+## hospitalisations_dedup
+dedup_hospitalisations <- included_hospitalisations %>% 
+  arrange(hosp_visit_date) %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(last_kept = accumulate(hosp_visit_date, ~ if (.y >= .x + 30) .y else .x),
+         keep = hosp_visit_date == last_kept) %>%
+  filter(keep) %>%
+  ungroup() %>%
+  group_by(PERSON_ID_DEID) %>%
+  summarise(hospitalisations_dedup = n())
+
+COVID_cohort <- left_join(COVID_cohort, dedup_hospitalisations, by = "PERSON_ID_DEID") %>%
+  mutate(hospitalisations_dedup = if_else(is.na(hospitalisations_dedup), 0, hospitalisations_dedup))
+```
+
+### Mortality
+
+```{r mortality}
+deaths <- COVID_cohort %>%
+  filter(!is.na(REG_DATE_OF_DEATH_2025_batch),
+         REG_DATE_OF_DEATH_2025_batch >= OverallStart & REG_DATE_OF_DEATH_2025_batch <= OverallEnd) %>% # removes deaths outside the observation period 
+  rename(deceased = is_dead_2025_batch) %>%
+  select(PERSON_ID_DEID, deceased)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, deaths, by = "PERSON_ID_DEID") %>%
+  mutate(deceased = if_else(is.na(deceased), 0, deceased))
+
+COVID_cohort %>% 
+  group_by(CategoryExposureOverall) %>% summarise(deaths = sum(deceased)) # As expected
+```
+
+### Hospitalisations due to infection
+
+```{r hosp_infections}
+# load data
+events <- read.csv("/severe_by_dose_all_20260916.csv") %>%
+  select(PERSON_ID_DEID, infections)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID") %>%
+  rename(hosp_infections = infections)
+
+# test
+COVID_cohort %>% 
+  group_by(Exposure) %>% summarise(events = sum(hosp_infections)) # As expected
+```
+
+### Antibiotic prescriptions
+
+```{r antibiotics}
+# load data
+events <- read.csv("/abs_by_dose_all_20260401.csv") %>%
+  select(PERSON_ID_DEID, infections)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID") %>%
+  rename(antibiotics = infections)
+
+# test
+# sum(COVID_cohort$hosp_infections) # As expected
+```
+
+### Hospitalisations due to cardiovascular events
+
+```{r hosp_CVD}
+# load data
+events <- read.csv("/CVD_by_dose_all_20260916.csv") %>%
+  select(c(PERSON_ID_DEID, Events)) %>%
+  rename(hosp_CVD = Events)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID")
+
+# test
+# sum(COVID_cohort$hosp_CVD) # As expected
+```
+
+### Hospitalisations due to bone complications
+
+```{r hosp_BC}
+# load data
+events <- read.csv("/bone_comp_by_dose_all_20260916.csv") %>%
+  select(c(PERSON_ID_DEID, bone_comps)) %>%
+  rename(hosp_BC = bone_comps)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID")
+
+# test
+# sum(COVID_cohort$hosp_BC)  # As expected
+```
+
+### Hospitalisations due to eye complications
+
+```{r hosp_EC}
+# load data
+events <- read.csv("/eye_events_by_dose_all_20260610.csv") %>%
+  select(c(PERSON_ID_DEID, Events)) %>%
+  rename(hosp_EC = Events)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID")
+
+# test
+COVID_cohort %>% 
+  group_by(CategoryExposureOverall) %>% summarise(events = sum(hosp_EC)) # As expected
+```
+
+### Prevalence of cardiovascular disease
+
+```{r prev_CVD}
+# load data
+events <- read.csv("/CVD_by_dose_all_20260610.csv") %>%
+  select(c(PERSON_ID_DEID, Events, Baseline)) %>%
+  rename(prev_CVD = Events,
+         baseline_CVD = Baseline)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID")
+
+# test
+COVID_cohort %>% 
+  group_by(CategoryExposureOverall) %>% summarise(events = sum(prev_CVD, na.rm = TRUE)) # As expected
+```
+
+### Prevalence of bone complications
+
+```{r prev_BC}
+# load data
+events <- read.csv("/osteo_by_dose_all_20260610.csv") %>%
+  select(c(PERSON_ID_DEID, Events, Baseline)) %>%
+  rename(prev_BC = Events,
+         baseline_BC = Baseline)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID")
+
+# test
+COVID_cohort %>% 
+  group_by(CategoryExposureOverall) %>% summarise(events = sum(prev_BC, na.rm = TRUE)) # As expected
+```
+
+### Prevalence of eye complications
+
+```{r prev_EC}
+# load data
+events <- read.csv("/glaucoma_by_dose_all_20260610.csv") %>%
+  select(c(PERSON_ID_DEID, Events, Baseline)) %>%
+  rename(prev_EC = Events,
+         baseline_EC = Baseline)
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID")
+
+# test
+COVID_cohort %>% 
+  group_by(CategoryExposureOverall) %>% summarise(events = sum(prev_EC, na.rm = TRUE)) # As expected
+```
+
+### Metabolic outcomes
+
+```{r metabolic}
+# load data (including GDPPR and BMI denominators)
+events <- read.csv("/lipids_by_dose_all_20260629.csv") %>% 
+select(c(PERSON_ID_DEID, personYears, personYears_BMI, worseningHbA1c, worseningGT, worseningBMI, worseningBP, worseningHT, worseningLDL, worseningchol))
+
+# merge
+COVID_cohort <- left_join(COVID_cohort, events, by = "PERSON_ID_DEID")
+
+#test one of the outcomes
+COVID_cohort %>% 
+  group_by(CategoryExposureOverall) %>% summarise(events = sum(worseningBMI, na.rm = TRUE)) # As expected
+
+# arrange and name columns sensibly
+COVID_cohort <- COVID_cohort %>% 
+select(# basic info
+  PERSON_ID_DEID, final_diag_date, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, in_gdppr, flag_410_over_1_all_time, OverallStart, OverallEnd, years_since_diagnosis, istwo,
+  # PersonTime at risk
+  duration_overall, personYears, personYears_BMI, 
+  # Degree of exposure 
+  CategoryExposureOverall, 
+  # General health indications
+  deceased, GP_visits, GP_visits_dedup, hospitalisations, hospitalisations_dedup, 
+  # Infections
+  hosp_infections, antibiotics, 
+  # CVD 
+  hosp_CVD, prev_CVD, baseline_CVD, 
+  # Bone complications
+  hosp_BC, prev_BC, baseline_BC, 
+  # Eye complications
+  hosp_EC, prev_EC, baseline_EC, 
+  # metabolic outcomes
+  worseningHbA1c, worseningGT, worseningBMI, worseningBP, worseningHT, worseningLDL, worseningchol) %>%
+  rename(personYears_GDPPR = personYears,
+         personYears = duration_overall,
+         Exposure = CategoryExposureOverall)
+
+# save final master dataset
+# write.csv(COVID_cohort, "ccu075_02/Revisions/20260903_TAK_Master.csv")
+```
+
+## Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

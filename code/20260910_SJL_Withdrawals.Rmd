@@ -1,0 +1,269 @@
+---
+title: "People diagnosed with Takayasu arteritis in England alive from April 2018: withdrawals from prednisolone treatment"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load data on changes previously established
+changes_overall <- read.csv("/20260211_whole_cohort_changes.csv") %>% 
+  select(-c(is_dead_2025_batch, X, more_than_two_years, observed, AdjustedMonthlyPED, CategorisedExposure, DaysTreated, CumPED))
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+## Withdrawals from treatment (excluding initial periods of non-treatment): Overall
+
+```{r norecordexp}
+stops_overall <- changes_overall %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(
+    first_group = min(grp) # finds first period of trx/non-trx for each person
+  ) %>%
+  ungroup() %>%
+  mutate(first_obs_period = if_else(grp == first_group, "Yes", "No")) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>% # keeps first period if trx and any subsequent periods (as if non-trx may indicate a stop)
+
+# write.csv(stops_overall, "/ccu075_02_m314_stops_overall_20260910.csv")
+
+stops_overall_distinct <- stops_overall %>%
+  group_by(PERSON_ID_DEID) %>%
+    mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>%
+  mutate(
+    months_FU = n(), # finds number of months followed up
+    months_exposed = sum(BinaryExposure == "Yes"),
+    months_high = sum(AdjustedDailyPED >= 10),
+  ) %>%
+  ungroup() %>%
+  distinct(PERSON_ID_DEID, months_FU,  months_exposed, months_high)
+
+stops_by_demographics <- left_join(stops_overall_distinct, cohort_refined, by = "PERSON_ID_DEID")
+
+stops_summary <- stops_overall_distinct %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "Overall",
+            Group = "Overall",
+            years_since_diagnosis = "All")
+```
+
+# Overall: less than 2 years after diag
+
+```{r norecordexp2}
+stops_overall_distinct <- stops_overall %>%
+  filter(years_since_diagnosis < 2) %>%
+  group_by(PERSON_ID_DEID) %>%
+    mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>%
+  mutate(
+    months_FU = n(), # finds number of months followed up
+    months_exposed = sum(BinaryExposure == "Yes"),
+    months_high = sum(AdjustedDailyPED >= 10),
+  ) %>%
+  ungroup() %>%
+  distinct(PERSON_ID_DEID, months_FU,  months_exposed, months_high)
+
+stops_summary_lt2 <- stops_overall_distinct %>%
+ summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "Overall",
+            Group = "Overall",
+            years_since_diagnosis = "< 2")
+
+stops_summary <- rbind(stops_summary, stops_summary_lt2)
+```
+
+### Summary of successful stopping: by COVID period
+
+```{r stopping_by_period}
+stops_overall_distinct <- stops_overall %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+    mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>%
+  mutate(
+    months_FU = n(), # finds number of months followed up
+    months_exposed = sum(BinaryExposure == "Yes"),
+    months_high = sum(AdjustedDailyPED >= 10),
+  ) %>%
+  ungroup() %>%
+rename(Group = Period) %>%
+  distinct(PERSON_ID_DEID, Group, months_FU,  months_exposed, months_high)
+
+stops_summary_by_COVID <- stops_overall_distinct %>%
+  group_by(Group) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "Period",
+            years_since_diagnosis = "All")
+
+stops_summary <- rbind(stops_summary, stops_summary_by_COVID)
+
+## then by COVID and less than 2 years since diagnosis
+
+stops_overall_distinct <- stops_overall %>%
+  filter(years_since_diagnosis < 2) %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+    mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>%
+  mutate(
+    months_FU = n(), # finds number of months followed up
+    months_exposed = sum(BinaryExposure == "Yes"),
+    months_high = sum(AdjustedDailyPED >= 10),
+  ) %>%
+  ungroup() %>%
+rename(Group = Period) %>%
+  distinct(PERSON_ID_DEID, Group, months_FU,  months_exposed, months_high)
+
+stops_summary_by_COVID_lt2 <- stops_overall_distinct %>%
+  group_by(Group) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "Period",
+            years_since_diagnosis = "< 2")
+
+stops_summary <- rbind(stops_summary, stops_summary_by_COVID_lt2)
+```
+
+### By year since diagnosis
+
+```{r}
+stops_overall_distinct <- stops_overall %>%
+  group_by(PERSON_ID_DEID, years_since_diagnosis) %>%
+  mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>%
+mutate(
+    months_FU = n(), # finds number of months followed up
+    months_exposed = sum(BinaryExposure == "Yes"),
+    months_high = sum(AdjustedDailyPED >= 10),
+  ) %>%
+  ungroup() %>%
+rename(Group = Period) %>%
+  distinct(PERSON_ID_DEID, years_since_diagnosis, months_FU,  months_exposed, months_high)
+
+stops_summary_by_year <- stops_overall_distinct %>%
+  group_by(years_since_diagnosis) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "Overall",
+            Group = "Overall")
+
+
+stops_summary <- rbind(stops_summary, stops_summary_by_year)
+```
+
+### Breakdown of stops data by demographics (overall)
+
+```{r stops_by_demographics}
+stops_summary_age <- stops_by_demographics %>%
+  group_by(age_group) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "age_group",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = age_group)
+
+stops_summary_sex <- stops_by_demographics %>%
+  group_by(sex) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "sex",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = sex)
+
+stops_summary_ethnicity <- stops_by_demographics %>%
+  group_by(Eth_grouped) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "Eth_grouped",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = Eth_grouped)
+
+stops_summary_imd <- stops_by_demographics %>%
+  group_by(QUINTILE) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "QUINTILE",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = QUINTILE)
+
+stops_summary_region <- stops_by_demographics %>%
+  group_by(region_name) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            months_FU=if_else(sum(months_FU) < 10, NA, 5*round(sum(months_FU)/5)),
+            months_exposed=if_else(sum(months_exposed) < 10, NA, 5*round(sum(months_exposed)/5)),
+            months_high=if_else(sum(months_high) < 10, NA, 5*round(sum(months_high)/5)),
+            Variable = "region_name",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = region_name)
+
+stops_summary <- rbind(stops_summary,
+                       stops_summary_age,
+                       stops_summary_sex,
+                       stops_summary_ethnicity,
+                       stops_summary_imd,
+                       stops_summary_region)
+
+# write.csv(stops_summary, "/ccu075_02_m314_stops_summary_20260910.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

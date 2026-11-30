@@ -1,0 +1,356 @@
+---
+title: "People diagnosed with Takayasu arteritis in England alive from April 2018: analysis of hospitalisations due to cardiovascular events"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load outcomes
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+outcomes_ICD10 = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_Events__tak_cohort_events
+                           ')
+DBI::dbDisconnect(con)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv")
+
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Explore/clean the data
+
+```{r explore}
+#get required cohort data
+overall_consistency <- overall_consistency_periods %>%
+  select(-c(Period, CategoryExposurePeriod)) %>%
+  mutate(personTime = as.numeric(difftime(OverallEnd, OverallStart))/365.25) %>%
+  distinct() 
+
+cv_phenotypes <- c("Arrhythmia", "Cerebrovascular disease", "Heart failure", "Myocardial infarction", "Coronary heart disease", "Peripheral arterial disease")
+
+# get CVD events and merge cohort data to exclude anything outside observation period
+CVD_events <- outcomes_ICD10 %>%
+  filter(Phenotype %in% cv_phenotypes) %>%
+  rename(PERSON_ID_DEID = person_id)
+
+events_ID <- full_join(CVD_events, overall_consistency, by="PERSON_ID_DEID")
+
+CVD_events_ID <- events_ID %>%
+  filter(!is.na(OverallStart),
+         event_date >= OverallStart & event_date <= OverallEnd, # removes anyone or events not included in the observation period
+         position == 1)
+
+PAD_events_ID <- events_ID %>%
+  filter(!is.na(OverallStart),
+         event_date >= OverallStart & event_date <= OverallEnd, # removes anyone or events not included in the observation period
+         Phenotype == "Peripheral arterial disease",
+         data_source == "hes_apc_diagnosis_OR_procedure") %>%
+  mutate(first_position = as.numeric(sub("-.*$", "", position))) %>%
+  filter(first_position <= 2) %>%
+  select(-c(first_position))
+  
+all_CVD_events <- rbind(CVD_events_ID, PAD_events_ID) %>% 
+  select(-c(position, event_type, data_source, n_hospital_visits, hosp_visit_dates, n_gp_visits, gp_visit_dates))
+
+# write.csv(all_CVD_events, "/20260916_all_CVD_events.csv")
+
+CVD_events_codes <- all_CVD_events %>%
+  distinct(PERSON_ID_DEID, Phenotype, event_date, .keep_all = TRUE) %>% # makes one line per code per date per person
+  group_by(PERSON_ID_DEID, Phenotype) %>% 
+  arrange(event_date) %>%
+  mutate(last_kept = accumulate(event_date, ~ if (.y >= .x + 30) .y else .x),
+         keep = event_date == last_kept) %>%
+  filter(keep) %>% # removes additional codes within 30 days of previous
+  ungroup() %>%
+  group_by(Phenotype) %>%
+  mutate(phenotype_n=if_else(n()<10, NA, 5*round(n()/5))) %>%
+  ungroup() %>% 
+  mutate(overall_n=if_else(n()<10, NA, 5*round(n()/5)))
+
+# write.csv(CVD_events_codes, "/20260916_individual_CVD_data.csv") 
+
+CVD_events_summary <- CVD_events_codes %>% # summarises at the code level
+  distinct(Phenotype, overall_n, phenotype_n, .keep_all=FALSE)
+
+# write.csv(CVD_events_summary, "/ccu075_02_frequency_of_CVD_codes_20260916.csv")
+
+CVD_events_phenotypes <- CVD_events_codes %>% # then summarises at the phenotype level
+  distinct(PERSON_ID_DEID, Phenotype, event_date, OverallStart, OverallEnd, CategoryExposureOverall, personTime, .keep_all=FALSE)
+
+# write.csv(CVD_events_phenotypes, "/20260916_dedup_CVD_phenotypes_data.csv")
+```
+
+### Risk according to exposure overall?
+
+```{r exposure}
+counts_per_person <- CVD_events_phenotypes %>%
+  group_by(PERSON_ID_DEID, Phenotype) %>%
+  summarise(Events_per_person=n()) %>%
+  ungroup() 
+
+counts_overall <- counts_per_person %>%
+  group_by(Phenotype) %>%
+  summarise(Events = if_else(sum(Events_per_person) < 10, NA, 5*round(sum(Events_per_person)/5))) %>%
+  mutate(Variable = "Overall",
+         Group = "Overall")
+
+colnames(counts_overall) <- c("Event", "Events", "Variable", "Group")
+```
+
+### Risk by steroid dose?
+
+```{r dose}
+overall_exposure <- overall_consistency %>%
+  distinct(PERSON_ID_DEID, CategoryExposureOverall)
+
+full_cohort_exposures <- left_join(counts_per_person, overall_exposure, by="PERSON_ID_DEID") %>%
+  group_by(PERSON_ID_DEID, CategoryExposureOverall) %>%
+  summarise(All_CVD_events = sum(Events_per_person)) %>%
+  ungroup() %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(Events = if_else(sum(All_CVD_events) < 10, NA, 5*round(sum(All_CVD_events)/5))) %>%
+  ungroup() %>%
+  rename(Group = CategoryExposureOverall) %>%
+  mutate(Event = "Any CVD",
+         Variable = "Dose")
+  
+full_cohort_overall <- counts_per_person %>%
+  group_by(PERSON_ID_DEID) %>%
+  summarise(All_CVD_events = sum(Events_per_person)) 
+
+full_cohort_counts <- full_cohort_overall %>%
+  summarise(Events = if_else(sum(All_CVD_events) < 10, NA, 5*round(sum(All_CVD_events)/5))) %>%
+  ungroup() %>%
+  mutate(Group = "Overall", 
+         Event = "Any CVD",
+         Variable = "Overall")
+
+summary <- rbind(counts_overall, full_cohort_counts, full_cohort_exposures)
+```
+
+### Risk by demographics?
+
+```{r demographics}
+events_by_demographics <- left_join(full_cohort_overall, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(Events = if_else(sum(All_CVD_events) < 10, NA, 5*round(sum(All_CVD_events)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Any CVD")
+
+summary <- rbind(summary, events_by_demographics)
+```
+
+### Risk by COVID period?
+
+```{r COVID}
+CVD_events_phenotypes_refined <- CVD_events_phenotypes %>%
+  select(-c(OverallStart, OverallEnd, CategoryExposureOverall, personTime))
+
+#Pre-COVID infection
+at_risk_preCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_preCOVID, end_preCOVID) %>%
+  filter(!is.na(start_preCOVID)) %>%
+  mutate(Period = "Pre-COVID") %>%
+  rename(start = start_preCOVID,
+         end = end_preCOVID)
+
+CVD_preCOVID <- left_join(at_risk_preCOVID, CVD_events_phenotypes_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end) 
+
+#COVID infection
+at_risk_COVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_COVID, end_COVID) %>%
+  filter(!is.na(start_COVID))  %>%
+  mutate(Period = "During-COVID") %>%
+  rename(start = start_COVID,
+         end = end_COVID)
+
+CVD_COVID <- left_join(at_risk_COVID, CVD_events_phenotypes_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end) 
+
+#Post-COVID infection
+at_risk_postCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_postCOVID, end_postCOVID) %>%
+  filter(!is.na(start_postCOVID))  %>%
+  mutate(Period = "Post-COVID") %>%
+  rename(start = start_postCOVID,
+         end = end_postCOVID)
+
+CVD_postCOVID <- left_join(at_risk_postCOVID, CVD_events_phenotypes_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end) 
+
+#Combine for analysis
+CVD_by_period <- rbind(CVD_preCOVID, CVD_COVID, CVD_postCOVID) %>%
+  select(-c(start, end, event_date)) %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+  summarise(Events_per_person=n()) %>%
+  ungroup() 
+
+# write.csv(CVD_by_period, "/CVD_by_period_20260916.csv")
+
+full_CVD_by_period <- CVD_by_period %>%
+  group_by(Period) %>%
+  summarise(Events = if_else(sum(Events_per_person) < 10, NA, 5*round(sum(Events_per_person)/5))) %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period",
+         Event = "Any CVD")
+  
+summary <- rbind(summary, full_CVD_by_period)
+
+# write.csv(summary, "/ccu075_02_frequency_of_CVD_events_20260916.csv")
+```
+
+### What about Y42.0?
+
+```{r steroids}
+y42 <- outcomes_ICD10 %>%
+  filter(!is.na(y420_present)) %>%
+  select(-c(data_source, n_hospital_visits, hosp_visit_dates, n_gp_visits, gp_visit_dates)) %>%
+  mutate(position = as.numeric(position),
+         eligible = if_else(grepl("Infection", Phenotype), 1, 
+                            if_else(position <= 2, 1, 0))) %>% 
+  filter(eligible == 1)
+
+y42_dedup <- y42 %>%
+  rename(PERSON_ID_DEID = person_id) %>%
+  distinct(PERSON_ID_DEID, Phenotype, event_date, .keep_all = TRUE) %>% # makes one line per code per date per person
+  group_by(PERSON_ID_DEID, Phenotype) %>% 
+  arrange(event_date) %>%
+  mutate(last_kept = accumulate(event_date, ~ if (.y >= .x + 30) .y else .x),
+         keep = event_date == last_kept) %>%
+  filter(keep) %>%
+  ungroup() %>%
+  group_by(Phenotype) %>%
+  mutate(phenotype_n=if_else(n()<10, NA, 5*round(n()/5))) %>%
+  ungroup() %>% 
+  mutate(overall_n=if_else(n()<10, NA, 5*round(n()/5)))
+
+y42_summary <- y42_dedup %>%
+  distinct(Phenotype, overall_n, phenotype_n, .keep_all=FALSE)
+
+y42_cases <- y42_dedup %>%
+  distinct(PERSON_ID_DEID) %>%
+  summarise(phenotype_n = if_else(n()<10, NA, 5*round(n()/5))) %>%
+  mutate(Phenotype = "Cases reporting Y42.0",
+         overall_n = NA)
+
+y42_to_export <- rbind(y42_summary, y42_cases)
+
+# write.csv(y42_to_export, "/ccu075_02_frequency_of_y42_20260916.csv")
+```
+
+# Modelling by dose
+
+```{r modelling_dose}
+dose_overall <- left_join(overall_consistency, full_cohort_overall, by="PERSON_ID_DEID")
+
+dose_by_demographics <- left_join(dose_overall, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(Events = if_else(is.na(All_CVD_events), 0, All_CVD_events)) %>%
+  select(-c(All_CVD_events, OverallStart, OverallEnd)) %>%
+  mutate(age_binary = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  mutate(CategoryExposureOverall = factor(CategoryExposureOverall, levels=c("None", "Low", "High")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(dose_by_demographics, "/CVD_by_dose_all_20260916.csv")
+
+#Age binary
+model <- glm(Events ~ CategoryExposureOverall + age_binary, 
+                 offset = log(personTime), 
+                 family = poisson(link="log"), 
+                 data = dose_by_demographics)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(c("Any CVD ~ dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("Any CVD ~ dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2))))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+```
+
+# Modelling by period - set up
+
+```{r modelling_period}
+at_risk_by_period <- rbind(at_risk_preCOVID, at_risk_COVID, at_risk_postCOVID) %>%
+  mutate(personTime = as.numeric(as.Date(end) - as.Date(start))/365.25) %>%
+  filter(personTime != 0) %>% # Without this the regression doesn't work - no counts lost
+  select(-c(start, end))
+
+cvd_by_period_all <- left_join(at_risk_by_period, CVD_by_period, by=c("PERSON_ID_DEID", "Period")) %>%
+  mutate(Events = if_else(is.na(Events_per_person), 0, Events_per_person)) %>%
+  select(-c(Events_per_person)) 
+
+cvd_with_demographics <- left_join(cvd_by_period_all, cohort_refined, by=c("PERSON_ID_DEID")) %>%
+  mutate(age_binary = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  mutate(Period = factor(Period, levels=c("Post-COVID", "During-COVID", "Pre-COVID")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(cvd_with_demographics, "/cvd_by_period_20260916.csv")
+```
+
+# Modelling by period
+
+```{r model_covid}
+#Age binary
+model <- glm(Events ~ Period + age_binary, 
+                 offset = log(personTime), 
+                 family = poisson(link="log"), 
+                 data = cvd_with_demographics)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("Any CVD ~ period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("Any CVD ~ period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+# write.csv(results, "/ccu075_02_Modelling_CVD_20260916.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

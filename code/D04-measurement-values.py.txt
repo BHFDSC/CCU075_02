@@ -1,0 +1,202 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: Adds measured values of BMI, BP and LDL
+# MAGIC
+# MAGIC Author: Laura Sherlock
+# MAGIC
+# MAGIC **Data Input**
+# MAGIC - `bmi_snomed`
+# MAGIC - `bp_snomed`
+# MAGIC - `ldl_snomed`
+# MAGIC - `cohort`
+# MAGIC - `gdppr`
+# MAGIC
+# MAGIC **Data Output**
+# MAGIC - **`ccu075_02_Events__measurement_values`** : measured values of BMI, BP and LDL
+
+# COMMAND ----------
+
+spark.sql('CLEAR CACHE')
+
+# COMMAND ----------
+
+# MAGIC %run ./project_config   
+
+# COMMAND ----------
+
+# DBTITLE 1,Libraries
+import pyspark.sql.functions as f
+import pyspark.sql.types as t
+from pyspark.sql import Window
+
+from functions import load_table, save_table, read_csv_file, apply_inclusion_criteria, map_column_values
+
+from functools import reduce
+
+#import databricks.koalas as ks
+import pyspark.pandas as ps
+import pandas as pd
+import numpy as np
+
+import re
+import io
+import datetime
+
+import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib import dates as mdates
+import seaborn as sns
+
+print("Matplotlib version: ", matplotlib.__version__)
+print("Seaborn version: ", sns.__version__)
+_datetimenow = datetime.datetime.now() # .strftime("%Y%m%d")
+print(f"_datetimenow:  {_datetimenow}")
+
+# COMMAND ----------
+
+# MAGIC %run "../ccu075_02_Events/hds_functions"
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 0 Parameters
+
+# COMMAND ----------
+
+# MAGIC %run ./parameters
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 1 Load Data
+
+# COMMAND ----------
+
+cohort = load_table('cohort_ccu075_02')
+display(cohort.limit(100))
+count_var(cohort, 'PERSON_ID_DEID')
+
+gdppr = load_table('gdppr', method = 'gdppr')
+display(gdppr.limit(100))
+
+# may want to seperate out DBP and SBP to set the min and max values, as well as BI, weight and height
+#create one list of codes
+dict_codelists_snomed = {
+    "bmi":    "[redacted]/bmi_snomed.csv",
+    "bp":    "[redacted]/bp_snomed.csv",
+    "ldl":    "[redacted]/ldl_snomed.csv"
+}
+#list min values
+# dict_min_values = {
+#     "bmi": 10,
+#     #"height": 50,
+#     #"weight": 25,
+#     "bp": 30,
+#     "ldl": 0.5
+# }
+# #list max values
+# dict_max_values = {
+#     "bmi": 270,
+#     #"height": 275,
+#     #"weight": 650,
+#     "bp": 300,
+#     "ldl": 10
+# }
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 2 Prepare
+
+# COMMAND ----------
+
+list_codelists_snomed = [
+    spark.createDataFrame(pd.read_csv(codelist_path, dtype=str)).withColumn('phenotype', f.lit(phenotype))
+    for phenotype, codelist_path in dict_codelists_snomed.items()
+]
+
+
+codelist_snomed = spark.createDataFrame(union_dataframe_list(list_codelists_snomed))
+
+# codelist_snomed = (
+#     codelist_snomed
+#     .transform(
+#         map_column_values,
+#         map_dict=dict_min_values, column='phenotype', new_column='min_value'
+#     )
+#     .transform(
+#         map_column_values,
+#         map_dict=dict_max_values, column='phenotype', new_column='max_value'
+#     )
+# )
+
+display(codelist_snomed)
+
+# COMMAND ----------
+
+gdppr_prepared = (
+    gdppr
+    .select(
+        'person_id', 'date', 'code',
+        f.col('value1_condition').alias('value')
+    )
+)
+
+# COMMAND ----------
+
+cohort_prepared = (
+    cohort
+    .select(
+        f.col('PERSON_ID_DEID').alias('person_id'),
+        f.col('final_diag_date').alias('diag_date')
+    )
+    .withColumn('max_date', f.lit(study_end_date))
+)
+
+display(cohort_prepared)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC #3 Perform Matching
+
+# COMMAND ----------
+
+measures_code_matched = (
+    gdppr_prepared
+    .join(
+        f.broadcast(codelist_snomed),
+        on='code', how='inner'
+    )
+   # .filter(f.col('value').between(f.col('min_value'), f.col('max_value')))
+)
+
+measures_cohort_matched = (
+    measures_code_matched
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+    .filter(f.col('date') <= (f.col('max_date')))
+)
+
+display(measures_cohort_matched.limit(100))
+
+count_var(measures_cohort_matched, 'person_id')
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 4 Save
+
+# COMMAND ----------
+
+save_table(measures_cohort_matched, 'measurement_values')
+
+# COMMAND ----------
+
+measurement_values = load_table('measurement_values')
+display(measurement_values)
+
+bmi = measurement_values.filter(f.col('Description') == 'Body mass index')
+display(bmi)

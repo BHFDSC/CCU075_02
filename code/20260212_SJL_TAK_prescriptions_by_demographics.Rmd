@@ -1,0 +1,81 @@
+---
+title: "Rates of successful steroid withdrawal and overall steroid exposure for prevalent cases of Takayasu arteritis by demographic grouping variables"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort and clean prescription data
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall) %>%
+  distinct() %>%
+  mutate(personTime = as.numeric(difftime(OverallEnd, OverallStart))/365.25)
+merged <- left_join(cohort_refined, overall_consistency_periods, by = "PERSON_ID_DEID")
+```
+
+### Basic breakdown of exposure by demographics
+
+```{r demographics}
+age_data <- merged %>%
+  group_by(age_group, CategoryExposureOverall) %>%
+  summarise(n = if_else(n() < 10, 0, 5*round(n()/5)),
+            personYears = if_else(sum(personTime) < 10, 0, 5*round(sum(personTime)/5))) %>%
+  mutate(Variable = "Age") %>%
+  rename(Group = age_group)
+
+sex_data <- merged %>%
+  group_by(sex, CategoryExposureOverall) %>%
+  summarise(n = if_else(n() < 10, 0, 5*round(n()/5)),
+            personYears = if_else(sum(personTime) < 10, 0, 5*round(sum(personTime)/5))) %>%
+  mutate(Variable = "Sex") %>%
+  rename(Group = sex)
+
+ethicity_data <- merged %>%
+  group_by(Eth_grouped, CategoryExposureOverall) %>%
+  summarise(n = if_else(n() < 10, 0, 5*round(n()/5)),
+            personYears = if_else(sum(personTime) < 10, 0, 5*round(sum(personTime)/5))) %>%
+  mutate(Variable = "Ethnicity") %>%
+  rename(Group = Eth_grouped)
+
+imd_data <- merged %>%
+  group_by(QUINTILE, CategoryExposureOverall) %>%
+  summarise(n = if_else(n() < 10, 0, 5*round(n()/5)),
+            personYears = if_else(sum(personTime) < 10, 0, 5*round(sum(personTime)/5))) %>%
+  mutate(Variable = "Deprivation quintile",
+         QUINTILE = paste0(QUINTILE)) %>%
+  rename(Group = QUINTILE)
+
+region_data <- merged %>%
+  group_by(region_name, CategoryExposureOverall) %>%
+  summarise(n = if_else(n() < 10, 0, 5*round(n()/5)),
+            personYears = if_else(sum(personTime) < 10, 0, 5*round(sum(personTime)/5))) %>%
+  mutate(Variable = "Region") %>%
+  rename(Group = region_name)
+
+# merge and export
+aggregated_exposure_data_to_export <- rbind(age_data, sex_data, ethicity_data, imd_data, region_data)
+# write.csv(aggregated_exposure_data_to_export, "/ccu075_02_Steroid_exposure_by_demographics_20260212.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

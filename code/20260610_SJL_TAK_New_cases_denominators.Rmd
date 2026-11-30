@@ -1,0 +1,252 @@
+---
+title: "Code to generate the denominator population of people diagnosed with Takayasu arteritis in England who are at risk of new steroid toxicity events (incident cohort)"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd)
+
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### People with TAK at risk of new glaucoma
+
+```{r overall}
+dose_by_demographics_glau <- read.csv("/glaucoma_by_dose_all_20260610.csv") %>%
+  filter(Baseline == 0) %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  select(-c(X, Events, Baseline)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name, age_binary), 
+               names_to = "Variable", values_to = "Group")
+
+overall <- dose_by_demographics_glau %>%
+  filter(Variable == "age_binary") %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Overall",
+         Group = "All",
+         Phenotype = "Glaucoma")
+
+dose_only <- dose_by_demographics_glau %>%
+  filter(Variable == "age_binary") %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Dose",
+         Phenotype = "Glaucoma") %>%
+  rename(Group = CategoryExposureOverall)
+  
+dose_age <- dose_by_demographics_glau %>%
+  filter(Variable == "age_binary") %>%
+  group_by(CategoryExposureOverall, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  ungroup() %>%
+  mutate(Variable="Dose-Age",
+         Phenotype = "Glaucoma",
+         Group = paste0(CategoryExposureOverall, "-", Group)) %>%
+  select(-CategoryExposureOverall)
+  
+other_variables <- dose_by_demographics_glau %>%
+  filter(Variable != "age_binary") %>%
+  group_by(Variable, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Phenotype = "Glaucoma")
+
+period_by_demographics_glau <- read.csv("/glaucoma_by_period_20260610.csv") %>%
+  filter(Baseline == 0) %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  select(-c(X, Events, Baseline)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name, age_binary), 
+               names_to = "Variable", values_to = "Group")
+
+period_only <- period_by_demographics_glau %>%
+  filter(Variable == "age_binary") %>%
+  group_by(Period) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Period",
+         Phenotype = "Glaucoma") %>%
+  rename(Group = Period)
+  
+period_age <- period_by_demographics_glau %>%
+  filter(Variable == "age_binary") %>%
+  group_by(Period, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  ungroup() %>%
+  mutate(Variable="Period-Age",
+         Phenotype = "Glaucoma",
+         Group = paste0(Period, "-", Group))%>%
+  select(-Period)
+
+summary_glaucoma <- rbind(overall, dose_only, dose_age, other_variables, period_only, period_age)
+```
+
+### People with TAK at risk of new osteoporosis
+
+```{r overall2}
+dose_by_demographics_o <- read.csv("/osteo_by_dose_all_20260610.csv") %>%
+  filter(Baseline == 0) %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  select(-c(X, Events, Baseline)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name, age_binary), 
+               names_to = "Variable", values_to = "Group")
+
+overall <- dose_by_demographics_o %>%
+  filter(Variable == "age_binary") %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Overall",
+         Group = "All",
+         Phenotype = "Osteoporosis")
+
+dose_only <- dose_by_demographics_o %>%
+  filter(Variable == "age_binary") %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Dose",
+         Phenotype = "Osteoporosis") %>%
+  rename(Group = CategoryExposureOverall)
+  
+dose_age <- dose_by_demographics_o %>%
+  filter(Variable == "age_binary") %>%
+  group_by(CategoryExposureOverall, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  ungroup() %>%
+  mutate(Variable="Dose-Age",
+         Phenotype = "Osteoporosis",
+         Group = paste0(CategoryExposureOverall, "-", Group)) %>%
+  select(-CategoryExposureOverall)
+  
+other_variables <- dose_by_demographics_o %>%
+  filter(Variable != "age_binary") %>%
+  group_by(Variable, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Phenotype = "Osteoporosis")
+
+period_by_demographics_o <- read.csv("/osteo_by_period_20260610.csv") %>%
+  filter(Baseline == 0) %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  select(-c(X, Events, Baseline)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name, age_binary), 
+               names_to = "Variable", values_to = "Group")
+
+period_only <- period_by_demographics_o %>%
+  filter(Variable == "age_binary") %>%
+  group_by(Period) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Period",
+         Phenotype = "Osteoporosis") %>%
+  rename(Group = Period)
+  
+period_age <- period_by_demographics_o %>%
+  filter(Variable == "age_binary") %>%
+  group_by(Period, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  ungroup() %>%
+  mutate(Variable="Period-Age",
+         Phenotype = "Osteoporosis",
+         Group = paste0(Period, "-", Group))%>%
+  select(-Period)
+
+summary_o <- rbind(overall, dose_only, dose_age, other_variables, period_only, period_age)
+```
+
+### People with TAK at risk of new CVD
+
+```{r overall3}
+dose_by_demographics_CVD <- read.csv("/CVD_by_dose_all_20260610.csv") %>%
+  filter(Baseline == 0) %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  select(-c(X, Events, Baseline)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name, age_binary), 
+               names_to = "Variable", values_to = "Group")
+
+overall <- dose_by_demographics_CVD %>%
+  filter(Variable == "age_binary") %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Overall",
+         Group = "All",
+         Phenotype = "CVD")
+
+dose_only <- dose_by_demographics_CVD %>%
+  filter(Variable == "age_binary") %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Dose",
+         Phenotype = "CVD") %>%
+  rename(Group = CategoryExposureOverall)
+  
+dose_age <- dose_by_demographics_CVD %>%
+  filter(Variable == "age_binary") %>%
+  group_by(CategoryExposureOverall, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  ungroup() %>%
+  mutate(Variable="Dose-Age",
+         Phenotype = "CVD",
+         Group = paste0(CategoryExposureOverall, "-", Group)) %>%
+  select(-CategoryExposureOverall)
+  
+other_variables <- dose_by_demographics_CVD %>%
+  filter(Variable != "age_binary") %>%
+  group_by(Variable, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Phenotype = "CVD")
+
+period_by_demographics_CVD <- read.csv("/CVD_by_period_20260610.csv") %>%
+  filter(Baseline == 0) %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  select(-c(X, Events, Baseline)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name, age_binary), 
+               names_to = "Variable", values_to = "Group")
+
+period_only <- period_by_demographics_CVD %>%
+  filter(Variable == "age_binary") %>%
+  group_by(Period) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  mutate(Variable="Period",
+         Phenotype = "CVD") %>%
+  rename(Group = Period)
+  
+period_age <- period_by_demographics_CVD %>%
+  filter(Variable == "age_binary") %>%
+  group_by(Period, Group) %>%
+  summarise(personYears=if_else(sum(personTime)>10, 5*round(sum(personTime)/5), NA)) %>%
+  ungroup() %>%
+  mutate(Variable="Period-Age",
+         Phenotype = "CVD",
+         Group = paste0(Period, "-", Group))%>%
+  select(-Period)
+
+summary_CVD <- rbind(overall, dose_only, dose_age, other_variables, period_only, period_age)
+
+to_export <- rbind(summary_glaucoma, summary_o, summary_CVD)
+
+# write.csv(to_export, "/ccu075_02_TAK_personYears_20260610.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

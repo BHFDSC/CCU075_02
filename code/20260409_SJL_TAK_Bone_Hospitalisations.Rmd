@@ -1,0 +1,207 @@
+---
+title: "Code to generate counts and rates of hospitalisations due to bone complications in people diagnosed with Takayasu arteritis in England"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load outcomes
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+outcomes_ICD10 = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_Events__tak_cohort_events
+                           ')
+DBI::dbDisconnect(con)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv")
+
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Explore/clean the data
+
+```{r explore}
+#get required cohort data
+overall_consistency <- overall_consistency_periods %>%
+  select(-c(Period, CategoryExposurePeriod)) %>%
+  mutate(personTime = as.numeric(difftime(OverallEnd, OverallStart))/365.25) %>%
+  distinct() 
+
+phenotypes <- c("Fracture/Osteoporosis", "Fractures/osteoporosis")
+
+# get CVD events and merge cohort data to exclude anything outside observation period
+events <- outcomes_ICD10 %>%
+  filter(Phenotype %in% phenotypes,
+         data_source != "gdppr") %>%
+  rename(PERSON_ID_DEID = person_id)
+
+events <- events %>%
+  filter(data_source != "ons_deaths")
+
+events_ID <- full_join(events, overall_consistency, by="PERSON_ID_DEID")
+
+#Handle baseline events
+baseline_IDs <- events_ID %>%
+  filter(event_type == "baseline") %>%
+  select(PERSON_ID_DEID, Phenotype) %>%
+  distinct() %>%
+  mutate(Baseline = 1)
+
+bone_events_ID <- events_ID %>%
+  mutate(position = as.numeric(position)) %>%
+  filter(!is.na(OverallStart),
+         event_date >= OverallStart & event_date <= OverallEnd, # removes anyone or events not included in the observation period
+         position <= 2) %>% 
+  select(-c(position, event_type, data_source, coding_system, y420_present, y420_position, n_hospital_visits, hosp_visit_dates, n_gp_visits, gp_visit_dates))
+
+events_codes <- bone_events_ID %>%
+  group_by(PERSON_ID_DEID, event_date) %>%
+  distinct(.keep_all = TRUE) %>% # makes one line per code per date per person
+  ungroup() 
+
+bone_events <- events_codes %>%
+  distinct(PERSON_ID_DEID, event_date, OverallStart, OverallEnd, CategoryExposureOverall, personTime, .keep_all=FALSE)
+```
+
+### Risk according to exposure overall?
+
+```{r exposure}
+counts_per_person <- bone_events %>%
+  group_by(PERSON_ID_DEID) %>%
+  summarise(Events_per_person=n()) %>%
+  ungroup() 
+
+counts_overall <- counts_per_person %>%
+  summarise(Cases = 5*round(n()/5)) %>%
+  mutate(Event = "Fracture/osteoporosis", 
+         Variable = "Overall",
+         Group = "Overall")
+
+colnames(counts_overall) <- c("Cases", "Event", "Variable", "Group")
+```
+
+### Risk by steroid dose?
+
+```{r dose}
+overall_exposure <- overall_consistency %>%
+  distinct(PERSON_ID_DEID, CategoryExposureOverall)
+
+full_cohort_exposures <- left_join(counts_per_person, overall_exposure, by="PERSON_ID_DEID") %>%
+  group_by(PERSON_ID_DEID, CategoryExposureOverall) %>%
+  summarise(All_events = sum(Events_per_person)) %>%
+  ungroup() %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(Cases = 5*round(n()/5)) %>%
+  ungroup() %>%
+  rename(Group = CategoryExposureOverall) %>%
+  mutate(Event = "Fracture/osteoporosis",
+         Variable = "Dose")
+
+summary <- rbind(counts_overall, full_cohort_exposures)
+```
+
+### Risk by demographics?
+
+```{r demographics}
+events_by_demographics <- left_join(counts_per_person, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(Cases = 5*round(n()/5)) %>%
+  ungroup() %>%
+  mutate(Event = "Fracture/osteoporosis",
+         Cases = if_else(Cases <10, NA, Cases))
+
+summary <- rbind(summary, events_by_demographics)
+```
+
+### Risk by COVID period?
+
+```{r COVID}
+bone_events_refined <- bone_events %>%
+  select(-c(OverallStart, OverallEnd, CategoryExposureOverall, personTime, Baseline))
+
+#Pre-COVID
+at_risk_preCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_preCOVID, end_preCOVID) %>%
+  filter(!is.na(start_preCOVID)) %>%
+  mutate(Period = "Pre-COVID") %>%
+  rename(start = start_preCOVID,
+         end = end_preCOVID)
+
+bonecompl_preCOVID <- left_join(at_risk_preCOVID, bone_events_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end) 
+
+#COVID 
+at_risk_COVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_COVID, end_COVID) %>%
+  filter(!is.na(start_COVID))  %>%
+  mutate(Period = "During-COVID") %>%
+  rename(start = start_COVID,
+         end = end_COVID)
+
+bonecompl_COVID <- left_join(at_risk_COVID, bone_events_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end) 
+
+#Post-COVID 
+at_risk_postCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_postCOVID, end_postCOVID) %>%
+  filter(!is.na(start_postCOVID))  %>%
+  mutate(Period = "Post-COVID") %>%
+  rename(start = start_postCOVID,
+         end = end_postCOVID)
+
+bonecompl_postCOVID <- left_join(at_risk_postCOVID, bone_events_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end) 
+
+#Combine for analysis
+bonecompl_by_period <- rbind(bonecompl_preCOVID, bonecompl_COVID, bonecompl_postCOVID) %>%
+  select(-c(start, end, event_date)) %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+  summarise(Events_per_person=n()) %>%
+  ungroup() 
+
+full_bonecompl_by_period <- bonecompl_by_period %>%
+  group_by(Period) %>%
+  summarise(Cases = 5*round(n()/5)) %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period",
+         Event = "Fracture/osteoporosis")
+  
+summary <- rbind(summary, full_bonecompl_by_period)
+
+# write.csv(summary, "/ccu075_02_frequency_of_bonecompl_events_20260409.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

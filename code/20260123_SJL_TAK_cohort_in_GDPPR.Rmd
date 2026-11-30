@@ -1,0 +1,101 @@
+---
+title: "Code to explore whether people diagnosed with Takayasu arteritis had records records in GDPPR or 2+ rheumatology appointments"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load the COVID cohort
+COVID_cohort <- read.csv("/ccu075_02_cohort_dates_20260123.csv") %>%
+  select(PERSON_ID_DEID, final_diag_date, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch)
+
+#Get GDPPR and OP data
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+in_gdppr = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_cohort_in_gdppr_flag
+                           ') %>%
+  select(PERSON_ID_DEID, in_gdppr)
+rheum_2 = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_tretspef_410_over_1_all_time
+                           ') %>%
+  select(PERSON_ID_DEID, flag_410_over_1_all_time)
+DBI::dbDisconnect(con)
+```
+
+### Who in the pandemic cohort has records in GDPPR?
+
+```{r gdppr}
+COVID_data <- left_join(COVID_cohort, in_gdppr, by = "PERSON_ID_DEID") 
+
+COVID_summary <- COVID_data %>%
+  mutate(Description = if_else(is_dead_2025_batch == 1, "Deceased", "Alive")) %>%
+  group_by(Description, in_gdppr) %>%
+  summarise(n=5*round(n()/5)) %>%
+  spread(in_gdppr, n) %>%
+  ungroup()
+
+COVID_summary_by_diag_year <- COVID_data %>%
+  mutate(Description = paste0("Diagnosed in ", str_sub(final_diag_date, start = 1, 4))) %>%
+  group_by(Description, in_gdppr) %>%
+  summarise(n=5*round(n()/5)) %>%
+  spread(in_gdppr, n) %>%
+  ungroup()
+
+COVID_summary_by_death_year <- COVID_data %>%
+  filter(is_dead_2025_batch == 1) %>%
+  mutate(Description = paste0("Died in ", str_sub(REG_DATE_OF_DEATH_2025_batch, start = 1, 4))) %>%
+  group_by(Description, in_gdppr) %>%
+  summarise(n=5*round(n()/5)) %>%
+  spread(in_gdppr, n) %>%
+  ungroup()
+
+collated_results <- rbind(COVID_summary, COVID_summary_by_diag_year, COVID_summary_by_death_year) 
+
+colnames(collated_results) <- c("Description", "Excluded", "Included")
+
+collated_results_for_export <- collated_results %>%
+  mutate(Excluded = if_else(Excluded < 10, NA, Excluded),
+         Included = if_else(Included < 10, NA, Included))
+
+# write.csv(collated_results_for_export, "/ccu075_02_pandemic_cohort_in_GDPPR_20260123.csv")
+```
+
+### Who in the pandemic cohort has seen rheumatology twice or more?
+
+```{r pandemic_rheum}
+COVID_op_data <- left_join(COVID_cohort, rheum_2, by = "PERSON_ID_DEID") %>%
+  mutate(Description = if_else(flag_410_over_1_all_time == 1, "Rheumatology appointments >= 2", "Rheumatology appointments < 2")) %>%
+  group_by(Description) %>%
+  summarise(Pandemic=5*round(n()/5))
+```
+
+### Who in the prevalent cohort has seen rheumatology twice or more?
+
+```{r prevalent_rheum}
+# write.csv(COVID_op_data, "/ccu075_02_M314_cohort_rheum_appts_20260123.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

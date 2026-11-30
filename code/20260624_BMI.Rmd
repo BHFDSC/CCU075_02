@@ -1,0 +1,272 @@
+---
+title: "Code to clean BMI data for individuals with Takayasu arteritis in England"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load the BMI data
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+
+in_gdppr = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_cohort_in_gdppr_flag_v2
+                           ') %>%
+  filter(in_gdppr == 1) %>%
+  select(PERSON_ID_DEID) 
+
+BMI = dbGetQuery(con, '
+                          SELECT * 
+                          FROM .ccu075_02_Events__measurement_values
+                          ') %>%
+  rename(PERSON_ID_DEID = person_id) %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID, 
+         phenotype == "bmi") %>%
+  select(-c(nhsd_bmi, nhsd_ndaheight, nhsd_ndaweight, os_height, os_weight, Total, Coding_system, phenotype, diag_date, max_date)) 
+
+dob = dbGetQuery(con, '
+                          SELECT * 
+                          FROM .ccu075_01_df_final_with_updated_death_20251218
+                          ') %>%
+  select(PERSON_ID_DEID, dob_apc_op) %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID)
+
+DBI::dbDisconnect(con)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID) %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd) %>%
+  rename(Start = OverallStart, 
+         End = OverallEnd) %>%
+  filter(!is.na(Start)) %>%
+  mutate(Start = if_else(Start < "2018-05-01", "2018-05-01", Start))
+
+cohort <- left_join(cohort_dates, dob, by="PERSON_ID_DEID") %>%
+  mutate(becomes_adult = as.Date(dob_apc_op) + years(18)) %>%
+  select(-dob_apc_op)
+```
+
+## Restrict to updated TAK cohort and deduplicate
+
+```{r refine1}
+BMI_included <- left_join(BMI, cohort, by="PERSON_ID_DEID") %>%
+  filter(date >= becomes_adult)
+
+code_frequencies <- BMI_included %>%
+     group_by(code, Description) %>%
+     summarise(n=n())
+
+BMI_included <- BMI_included %>%
+  filter(code %in% c("60621009", "27113001", "248333004"),
+         !is.na(value)) %>%
+  select(-c(becomes_adult)) 
+
+# Explore distribution of BMI and clean field
+BMI_only <- BMI_included %>% 
+  filter(code == "60621009") 
+
+BMI_only <- BMI_only %>%
+  filter(value < 100 & value > 10)
+
+# Explore distribution of height and clean field
+height_only <- BMI_included %>% 
+  filter(code == "248333004") 
+
+# hist(height_only$value) # two peaks; some clearly reported as decimals so I will deal with these
+height_only <- height_only %>% 
+  mutate(new_value = if_else(value > 0 & value < 2.2, value*100, value))
+
+height_only <- height_only %>%
+  filter(new_value < 275 & new_value >= 50)
+
+height_only <- height_only %>%
+  filter(new_value > 100)
+
+height_imputed <- height_only %>%
+  group_by(PERSON_ID_DEID) %>%
+     summarise(max_height = max(new_value, na.rm = TRUE)) %>%
+  ungroup() %>%
+  filter(is.finite(max_height))
+
+hist(height_imputed$max_height)
+
+Height <- left_join(height_only, height_imputed, by = "PERSON_ID_DEID") %>%
+  mutate(diff = abs(new_value - max_height))
+
+Height <- Height %>%
+  rename(cleaned_value = new_value,
+         imputed_value = max_height,
+         diff_cleaned_imputed = diff)
+
+# write.csv(Height, "20260625_Imputed_v_cleaned_height.csv")
+
+# Explore distribution of weight and clean field
+weight_only <- BMI_included %>% 
+  filter(code == "27113001") 
+
+weight_only <- weight_only %>% 
+  mutate(cleaned_value = if_else(value >= 8 & value < 16, value*6.35, # changing stone to kilos
+                          if_else(value < 650 & value > 25, value, NA)),
+         weight_cleaned = if_else(value >= 8 & value < 16, 1, 0))
+
+# hist(weight_only$cleaned_value) # smooth distribution
+
+# write.csv(weight_only, "20260625_cleaned_weight.csv")
+
+weight_only <- weight_only %>% select(-c(cleaned_value, weight_cleaned))
+
+BMI_wide <- rbind(BMI_only, weight_only) %>%
+  select(-code) %>%
+  mutate(Description = case_when(
+    Description == "Body mass index" ~ "BMI",
+    Description == "Body weight" ~ "original_Weight",
+  )) %>%
+  pivot_wider(names_from = Description, values_from = value, values_fn = median) %>% # where ID and date don't uniquely identify a value, median is used
+  mutate(cleaned_Weight = if_else(!is.na(original_Weight) & 
+                                    original_Weight >= 8 & 
+                                    original_Weight < 16, original_Weight*6.35, # changing stone to kilos as above
+                          if_else(original_Weight < 650 & 
+                                    original_Weight > 25, original_Weight, NA)),
+         weight_cleaned = if_else(!is.na(original_Weight) & 
+                                    original_Weight >= 8 & 
+                                    original_Weight < 16, 1, 0))
+
+Height <- Height %>%
+  select(-c(code, value, Description, Start, End)) %>%
+  rename(cleaned_Height = cleaned_value,
+         imputed_Height = imputed_value,
+         diff_cleaned_imputed_H = diff_cleaned_imputed)
+
+Height <- Height %>%
+  distinct(PERSON_ID_DEID, date, .keep_all=TRUE)
+
+all_BMI <- left_join(BMI_wide, Height, by=c("PERSON_ID_DEID", "date")) %>%
+  mutate(BMI_calc = if_else(!is.na(cleaned_Weight) & 
+                              !is.na(imputed_Height),
+                            cleaned_Weight/((0.01*imputed_Height)^2), NA))
+
+hist(all_BMI$BMI, col=rgb(0,0,1,1/4))
+hist(all_BMI$BMI_calc, col=rgb(1,0,0,1/4), add=T) # distibutions overlay nicely
+
+checks <- all_BMI %>%
+  mutate(BMI_error = if_else(!is.na(BMI) & !is.na(BMI_calc), abs(BMI - BMI_calc), NA)) %>%
+  filter(!is.na(BMI_error)) %>%
+  mutate(BMI2 = if_else(abs(BMI - cleaned_Weight) < 1, NA, BMI))
+
+summary(checks$BMI_error)
+
+all_BMI <- all_BMI %>%
+  mutate(BMI = if_else(abs(BMI - Weight) < 1, NA, BMI))
+
+checks_big_error <- checks %>%
+  filter(BMI_error > 2 & BMI_error <30) # removing negligible outliers affecting the plots below
+
+plot(checks_big_error$BMI_error, checks_big_error$BMI)
+plot(checks_big_error$BMI_error, checks_big_error$BMI_calc)
+plot(checks_big_error$BMI_error, checks_big_error$cleaned_Weight)
+plot(checks_big_error$BMI_error, checks_big_error$original_Weight)
+plot(checks_big_error$BMI_error, checks_big_error$cleaned_Height)
+plot(checks_big_error$BMI_error, checks_big_error$imputed_Height)
+plot(checks_big_error$BMI_error, checks_big_error$diff_cleaned_imputed_H) # only one with clear correlation
+plot(checks_big_error$BMI, checks_big_error$BMI_calc) # they are closely correlated
+cor(checks_big_error$BMI, checks_big_error$BMI_calc)
+
+
+cor(all_BMI$BMI, all_BMI$BMI_calc, use = "complete.obs")
+
+
+
+
+all_BMI <- all_BMI %>%
+  mutate(BMI_final = if_else(is.na(BMI), BMI_calc, BMI),
+         is_imputed = if_else(is.na(BMI), 1, 0)) %>%
+  filter(!is.na(BMI_final))
+
+#write.csv(all_BMI, "20260625_all_BMI_data.csv")
+
+all_BMI <- all_BMI %>%
+  select(-c(BMI, original_Weight, cleaned_Weight, weight_cleaned, cleaned_Height, imputed_Height, diff_cleaned_imputed_H, BMI_calc))
+
+#Establish baseline values
+
+# summary(BMI_included$date) # earliest date is within our observation period
+
+baseline_BMI <- all_BMI %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, BMI_final, is_imputed)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) # <1% imputed
+
+earliest_BMI <- all_BMI %>%
+  filter(!PERSON_ID_DEID %in% baseline_BMI$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, BMI_final, is_imputed)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) # ~10% imputed
+
+baseline_BMI <- rbind(baseline_BMI, earliest_BMI) %>%
+  rename(baselineDate = date,
+         baselineValue = BMI_final,
+         baselineImputed = is_imputed)
+
+# Now merge this with the rest of the cohort for whom we have data
+all_BMI <- all_BMI %>% 
+  filter(as.Date(date) >= as.Date(Start) &
+           as.Date(date) <= as.Date(End))
+
+all_BMI_data <- left_join(all_BMI, baseline_BMI, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else(date == baselineDate, 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(BMI_final)) %>%
+  distinct(PERSON_ID_DEID, .keep_all=TRUE) %>%
+  rowwise() %>%
+  mutate(worseningBMI = if_else(!is.na(BMI_final) & 
+                                  (BMI_final - baselineValue) > 2 &
+                                  BMI_final >= 25, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25)
+
+plot(all_BMI_data$BMI_final, all_BMI_data$baselineValue, col=all_BMI_data$is_imputed+2) # imputed values appear as raw values
+cor(all_BMI_data$BMI_final, all_BMI_data$baselineValue, use = "complete.obs")
+
+# write.csv(all_BMI_data, "20260625_final_BMI_data.csv")
+```
+
+## Summary data
+
+```{r summary}
+summary <- all_BMI_data %>%
+  group_by() %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            worseningBMI = sum(worseningBMI)) %>%
+  mutate(Group = "Overall",
+         Variable = "Overall")
+
+# write.csv(summary, "20260625_summary_BMI_data.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

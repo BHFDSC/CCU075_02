@@ -1,0 +1,254 @@
+---
+title: "Code to generate the denominator population of people with Takayasu arteritis in England alive from April 2018 to calculate rates of steroid-related toxicity events"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv")
+
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Hospital cohort by steroid dose and demographics
+
+```{r explore}
+#get required cohort data
+overall_consistency <- overall_consistency_periods %>%
+  mutate(personTime = as.numeric(difftime(OverallEnd, OverallStart))/365.25) %>%
+  select(-c(Period, OverallEnd, OverallStart, CategoryExposurePeriod)) %>%
+  distinct() 
+
+dose_by_demographics <- left_join(overall_consistency, cohort_refined, by="PERSON_ID_DEID") 
+
+dose_by_age <- dose_by_demographics %>%
+  group_by(CategoryExposureOverall, age_group) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Age") %>%
+  rename(Group = age_group)
+
+dose_by_age_bin <- dose_by_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  group_by(CategoryExposureOverall, age_bin) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Age (binary)") %>%
+  rename(Group = age_bin)
+
+dose_by_sex <- dose_by_demographics %>%
+  group_by(CategoryExposureOverall, sex) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Sex") %>%
+  rename(Group = sex)
+
+dose_by_ethnicity <- dose_by_demographics %>%
+  group_by(CategoryExposureOverall, Eth_grouped) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Ethnicity") %>%
+  rename(Group = Eth_grouped)
+
+dose_by_ethnicity_bin <- dose_by_demographics %>%
+  mutate(Eth_bin = if_else(Eth_grouped == "White" | Eth_grouped == "Unknown", "White", "Non-White")) %>%
+  group_by(CategoryExposureOverall, Eth_bin) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Ethnicity (binary)") %>%
+  rename(Group = Eth_bin)
+
+dose_by_age_sex <- dose_by_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  group_by(CategoryExposureOverall, age_bin, sex) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime))
+
+dose_by_age_sex_eth <- dose_by_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older"),
+         Eth_bin = if_else(Eth_grouped == "White" | Eth_grouped == "Unknown", "White", "Non-White")) %>%
+  group_by(CategoryExposureOverall, age_bin, sex, Eth_bin) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) 
+
+# write.csv(dose_by_age, "/20260317_Denominators_dose_age.csv")
+# write.csv(dose_by_age_bin, "/20260317_Denominators_dose_age_bin.csv")
+# write.csv(dose_by_sex, "/20260317_Denominators_dose_sex.csv")
+# write.csv(dose_by_ethnicity, "/20260317_Denominators_dose_ethnicity.csv")
+# write.csv(dose_by_ethnicity_bin, "/20260317_Denominators_dose_ethnicity_bin.csv")
+# write.csv(dose_by_age_sex, "/20260317_Denominators_dose_age_sex.csv")
+# write.csv(dose_by_age_sex_eth, "/20260317_Denominators_dose_age_eth.csv")
+
+dose_denominators_univariate <- rbind(dose_by_age, dose_by_age_bin, dose_by_sex, dose_by_ethnicity, dose_by_ethnicity_bin) %>%
+  mutate(Test = "Dose",
+         Events = if_else(Events < 10, 0, 5*round(Events/5)),
+         personYears = if_else(personYears < 10, 0, 5*round(personYears/5))) %>%
+  rename(n = Events,
+         Period_Dose = CategoryExposureOverall)
+
+dose_denominators_bivariate <- dose_by_age_sex %>%
+  mutate(Test = "Dose",
+         Events = if_else(Events < 10, 0, 5*round(Events/5)),
+         personYears = if_else(personYears < 10, 0, 5*round(personYears/5))) %>%
+  rename(n = Events,
+         Period_Dose = CategoryExposureOverall)
+
+dose_denominators_trivariate <- dose_by_age_sex_eth %>%
+  mutate(Test = "Dose",
+         Events = if_else(Events < 10, 0, 5*round(Events/5)),
+         personYears = if_else(personYears < 10, 0, 5*round(personYears/5))) %>%
+  rename(n = Events,
+         Period_Dose = CategoryExposureOverall)
+```
+
+### Hospital cohort by COVID period and demographics
+
+```{r COVID}
+#Pre-COVID 
+at_risk_preCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_preCOVID, end_preCOVID, duration_preCOVID) %>%
+  filter(!is.na(start_preCOVID)) %>%
+  mutate(Period = "Pre-COVID") %>%
+  rename(personTime = duration_preCOVID) %>%
+  select(-c(start_preCOVID, end_preCOVID))
+
+#COVID
+at_risk_COVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_COVID, end_COVID, duration_COVID) %>%
+  filter(!is.na(start_COVID))  %>%
+  mutate(Period = "COVID") %>%
+  rename(personTime = duration_COVID) %>%
+  select(-c(start_COVID, end_COVID))
+
+#Post-COVID
+at_risk_postCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_postCOVID, end_postCOVID, duration_postCOVID) %>%
+  filter(!is.na(start_postCOVID))  %>%
+  mutate(Period = "Post-COVID") %>%
+  rename(personTime = duration_postCOVID) %>%
+  select(-c(start_postCOVID, end_postCOVID))
+
+at_risk_by_period <- rbind(at_risk_preCOVID, at_risk_COVID, at_risk_postCOVID)
+
+period_by_demographics <- left_join(at_risk_by_period, cohort_refined, by="PERSON_ID_DEID") 
+
+period_by_age <- period_by_demographics %>%
+  group_by(Period, age_group) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Age") %>%
+  rename(Group = age_group)
+
+period_by_age_bin <- period_by_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  group_by(Period, age_bin) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Age (binary)") %>%
+  rename(Group = age_bin)
+
+period_by_sex <- period_by_demographics %>%
+  group_by(Period, sex) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Sex") %>%
+  rename(Group = sex)
+
+period_by_ethnicity <- period_by_demographics %>%
+  group_by(Period, Eth_grouped) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Ethnicity") %>%
+  rename(Group = Eth_grouped)
+
+period_by_ethnicity_bin <- period_by_demographics %>%
+  mutate(Eth_bin = if_else(Eth_grouped == "White" | Eth_grouped == "Unknown", "White", "Non-White")) %>%
+  group_by(Period, Eth_bin) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) %>%
+  mutate(Variable = "Ethnicity (binary)") %>%
+  rename(Group = Eth_bin)
+
+period_by_age_sex <- period_by_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  group_by(Period, age_bin, sex) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime))
+
+period_by_age_sex_eth <- period_by_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older"),
+         Eth_bin = if_else(Eth_grouped == "White" | Eth_grouped == "Unknown", "White", "Non-White")) %>%
+  group_by(Period, age_bin, sex, Eth_bin) %>%
+  summarise(Events=n(),
+            personYears = sum(personTime)) 
+
+# write.csv(period_by_age, "/20260317_Denominators_period_age.csv")
+# write.csv(period_by_age_bin, "/20260317_Denominators_period_age_bin.csv")
+# write.csv(period_by_sex, "/20260317_Denominators_period_sex.csv")
+# write.csv(period_by_ethnicity, "/20260317_Denominators_period_ethnicity.csv")
+# write.csv(period_by_ethnicity_bin, "/20260317_Denominators_period_ethnicity_bin.csv")
+# write.csv(period_by_age_sex, "/20260317_Denominators_period_age_sex.csv")
+# write.csv(period_by_age_sex_eth, "/20260317_Denominators_period_age_eth.csv")
+
+period_denominators_univariate <- rbind(period_by_age, period_by_age_bin, period_by_sex, period_by_ethnicity, period_by_ethnicity_bin) %>%
+  mutate(Test = "Period",
+         Events = if_else(Events < 10, 0, 5*round(Events/5)),
+         personYears = if_else(personYears < 10, 0, 5*round(personYears/5))) %>%
+  rename(n = Events,
+         Period_Dose = Period)
+  
+all_denominators_univariate <- rbind(dose_denominators_univariate, period_denominators_univariate)
+
+# write.csv(all_denominators_univariate, "/ccu075_02_univariate_denominators_20260318.csv")
+
+period_denominators_bivariate <- period_by_age_sex %>%
+  mutate(Test = "Period",
+         Events = if_else(Events < 10, 0, 5*round(Events/5)),
+         personYears = if_else(personYears < 10, 0, 5*round(personYears/5))) %>%
+  rename(n = Events,
+         Period_Dose = Period)
+  
+all_denominators_bivariate <- rbind(dose_denominators_bivariate, period_denominators_bivariate)
+
+# write.csv(all_denominators_bivariate, "/ccu075_02_bivariate_denominators_20260318.csv")
+
+period_denominators_trivariate <- period_by_age_sex_eth %>%
+  mutate(Test = "Period",
+         Events = if_else(Events < 10, 0, 5*round(Events/5)),
+         personYears = if_else(personYears < 10, 0, 5*round(personYears/5))) %>%
+  rename(n = Events,
+         Period_Dose = Period)
+  
+all_denominators_trivariate <- rbind(dose_denominators_trivariate, period_denominators_trivariate)
+
+# write.csv(all_denominators_trivariate, "/ccu075_02_trivariate_denominators_20260318.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

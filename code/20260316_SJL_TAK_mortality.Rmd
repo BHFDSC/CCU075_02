@@ -1,0 +1,506 @@
+---
+title: "Code to generate counts and rates of death in people diagnosed with Takayasu arteritis in England by steroid dose, pandemic period, and demographic variables"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(lmtest)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv")
+
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Explore/clean the data
+
+```{r explore}
+deaths <- cohort_dates %>%
+  filter(is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= "2025-06-30") %>%
+  select(PERSON_ID_DEID, REG_DATE_OF_DEATH_2025_batch) %>%
+  summarise(Events = if_else(n() < 10, NA, 5*round(n()/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Overall",
+         Period = "Overall",
+         Group = "All")
+```
+
+### Risk by steroid dose?
+
+```{r dose}
+#get required cohort data
+overall_consistency <- overall_consistency_periods %>%
+  select(-c(OverallStart, OverallEnd, Period, CategoryExposurePeriod)) %>%
+  distinct() 
+
+deaths_by_dose <- left_join(cohort_dates, overall_consistency, by="PERSON_ID_DEID") %>%
+  filter(is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= "2025-06-30") %>%
+  select(PERSON_ID_DEID, CategoryExposureOverall) %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(Events = if_else(n() < 10, NA, 5*round(n()/5)))
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Exposure",
+         Period = "Overall") %>%
+  rename(Group = CategoryExposureOverall)
+
+summary <- rbind(deaths, deaths_by_dose)
+```
+
+### Risk by demographics?
+
+```{r demographics}
+deaths_by_demographics <- left_join(cohort_dates, cohort_refined, by="PERSON_ID_DEID") %>%
+  filter(is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= "2025-06-30") %>%
+  mutate(Event = "Death", 
+         IMD = paste0(QUINTILE)) %>%
+  rename(Age = age_group,
+         Sex = sex,
+         Ethnicity = Eth_grouped,
+         Region = region_name) %>%
+  pivot_longer(cols = c(Age, Sex, Ethnicity, IMD, Region),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group, Event) %>%
+  summarise(Events = if_else(n() < 10, NA, 5*round(n()/5))) %>%
+  ungroup() %>%
+  mutate(Period = "Overall")
+
+summary <- rbind(summary, deaths_by_demographics)
+```
+
+### Risk by COVID period?
+
+```{r COVID}
+#Pre-COVID deaths
+deaths_preCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, start_preCOVID, end_preCOVID) %>%
+  filter(!is.na(start_preCOVID),
+         is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= end_preCOVID) %>%
+  mutate(Period = "Pre-COVID") %>%
+  select(-c(start_preCOVID, end_preCOVID))
+
+#COVID deaths
+deaths_COVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, start_COVID, end_COVID) %>%
+  filter(!is.na(start_COVID),
+         is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= end_COVID)  %>%
+  mutate(Period = "During-COVID") %>%
+  select(-c(start_COVID, end_COVID))
+
+#Post-COVID deaths
+deaths_postCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, start_postCOVID, end_postCOVID) %>%
+  filter(!is.na(start_postCOVID),
+         is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= end_postCOVID)  %>%
+  mutate(Period = "Post-COVID") %>%
+  select(-c(start_postCOVID, end_postCOVID))
+
+deaths_by_period <- rbind(deaths_preCOVID, deaths_COVID, deaths_postCOVID) %>%
+  group_by(Period) %>%
+  summarise(Events = if_else(n() < 10, NA, 5*round(n()/5)))
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Period",
+         Group = "All")
+
+summary <- rbind(summary, deaths_by_period)
+
+# write.csv(summary, "/ccu075_02_deaths_20260422.csv")
+```
+
+### Adjusted risk by dose
+
+```{r adj_dose}
+overall_consistency <- overall_consistency_periods %>%
+  select(-c(OverallStart, OverallEnd, Period, CategoryExposurePeriod)) %>%
+  distinct() 
+
+deaths_by_dose <- left_join(cohort_dates, overall_consistency, by="PERSON_ID_DEID") %>%
+  filter(is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= "2025-06-30") %>%
+  select(PERSON_ID_DEID, CategoryExposureOverall) 
+
+deaths_by_demographics <- left_join(deaths_by_dose, cohort_refined, by="PERSON_ID_DEID") 
+
+deaths_by_dose_age <- deaths_by_demographics %>%
+  group_by(CategoryExposureOverall, age_group) %>%
+  summarise(Deaths=n()) %>%
+  rename(Group = age_group)
+
+deaths_by_dose_age_bin <- deaths_by_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  group_by(CategoryExposureOverall, age_bin) %>%
+  summarise(Deaths=n()) %>%
+  mutate(Variable = "Age (binary)") %>%
+  rename(Group = age_bin)
+  
+deaths_by_dose_sex <- deaths_by_demographics %>%
+  group_by(CategoryExposureOverall, sex) %>%
+  summarise(Deaths=n()) %>%
+  mutate(Variable = "Sex") %>%
+  rename(Group = sex)
+
+deaths_by_dose_ethnicity <- deaths_by_demographics %>%
+  mutate(Eth_bin = if_else(Eth_grouped == "White" | Eth_grouped == "Unknown", "White", "Non-White")) %>%
+  group_by(CategoryExposureOverall, Eth_bin) %>%
+  summarise(Deaths=n()) %>%
+  mutate(Variable = "Ethnicity") %>%
+  rename(Group = Eth_bin)
+
+### Denominator options
+# "/20260317_Denominators_dose_age.csv"
+# "/20260317_Denominators_dose_age_bin.csv"
+# "/20260317_Denominators_dose_sex.csv"
+# "/20260317_Denominators_dose_ethnicity.csv"
+# "/20260317_Denominators_dose_ethnicity_bin.csv"
+# "/20260317_Denominators_dose_age_sex.csv"
+# "/20260317_Denominators_dose_age_eth.csv"
+
+dose_by_age_denominators <- read.csv("/20260317_Denominators_dose_age.csv")
+dose_by_age_bin_denominators <- read.csv("/20260317_Denominators_dose_age_bin.csv")
+dose_by_sex_denominators <- read.csv("/20260317_Denominators_dose_sex.csv")
+dose_by_ethnicity_bin_denominators <- read.csv("/20260317_Denominators_dose_ethnicity_bin.csv")
+
+# First try by age (all)
+merged_dose_by_age <- left_join(dose_by_age_denominators, deaths_by_dose_age, by=c("CategoryExposureOverall", "Group")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         CategoryExposureOverall = factor(CategoryExposureOverall, levels=c("None", "Low", "High")),
+         Group = factor(Group, levels=c("16-39", "0-15", "40-54", "55-69", "70-84", "85-90")))
+
+model <- glm(Deaths ~ CategoryExposureOverall + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_dose_by_age)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(c("Dose adjusted by age", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("Dose adjusted by age", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2))))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+
+# Then by age (binary)
+merged_dose_by_age_bin <- left_join(dose_by_age_bin_denominators, deaths_by_dose_age_bin, by=c("CategoryExposureOverall", "Group", "Variable")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         CategoryExposureOverall = factor(CategoryExposureOverall, levels=c("None", "Low", "High")),
+         Group = factor(Group, levels=c("Younger", "Older")))
+
+model <- glm(Deaths ~ CategoryExposureOverall + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_dose_by_age_bin)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(results, 
+                 c("Dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("Dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2)))
+
+# Then age (binary) as interaction
+model_int <- glm(Deaths ~ CategoryExposureOverall * Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_dose_by_age_bin)
+
+ecm <- exp(coef(model_int))
+ci <- exp(confint(model_int))
+
+other_ecm <- ecm[!grepl(":", names(ecm))]
+other_ci <- ci[!grepl(":", rownames(ci)),]
+
+results <- rbind(results, 
+                 c("Dose * age (binary)", "Low",
+                   round(other_ecm[str_detect(names(other_ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(other_ci[str_detect(row.names(other_ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(other_ci[str_detect(row.names(other_ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("Dose * age (binary)", "High",
+                   round(other_ecm[str_detect(names(other_ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(other_ci[str_detect(row.names(other_ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(other_ci[str_detect(row.names(other_ci), "CategoryExposureOverallHigh"),][[2]],2)))
+
+## The following is to extract the p value for interaction using lrtest
+pval_model_age_int <- round(lrtest(model, model_int)$`Pr(>Chisq)`[[2]],2)
+
+# Then by sex
+merged_dose_by_sex <- left_join(dose_by_sex_denominators, deaths_by_dose_sex, by=c("CategoryExposureOverall", "Group", "Variable")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         CategoryExposureOverall = factor(CategoryExposureOverall, levels=c("None", "Low", "High")),
+         Group = factor(Group, levels=c("Male", "Female")))
+
+model <- glm(Deaths ~ CategoryExposureOverall + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_dose_by_sex)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(results, 
+                 c("Dose adjusted by sex", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("Dose adjusted by sex", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2)))
+
+# Then by ethnicity
+merged_dose_by_ethnicity <- left_join(dose_by_ethnicity_bin_denominators, deaths_by_dose_ethnicity, by=c("CategoryExposureOverall", "Group")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         CategoryExposureOverall = factor(CategoryExposureOverall, levels=c("None", "Low", "High")),
+         Group = factor(Group, levels=c("White", "Non-White"))) %>%
+  select(-Variable.x) %>%
+  rename(Variable = Variable.y)
+
+model <- glm(Deaths ~ CategoryExposureOverall + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_dose_by_ethnicity)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(results, 
+                 c("Dose adjusted by ethnicity (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("Dose adjusted by ethnicity (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2)))
+
+results <- rbind(results,
+                 c("LR test p for dose+age versus dose*age", pval_model_age_int, "NA", "NA", "NA"))
+
+# write.csv(results, "/ccu075_02_Modelling_deaths_by_dose_and_covariates_20260318.csv")
+
+numerators <- rbind(merged_dose_by_age, merged_dose_by_age_bin, merged_dose_by_sex, merged_dose_by_ethnicity) %>%
+  select(-X) %>%
+  mutate(Events = if_else(Events < 10, NA, 5*round(Events/5)),
+         personYears = if_else(personYears < 10, 0, 5*round(personYears/5)),
+         Deaths = if_else(Deaths < 10, NA, 5*round(Deaths/5)))
+
+# write.csv(numerators, "/ccu075_02_Deaths_by_dose_and_covariates_20260318.csv")
+```
+
+### Adjusted risk by period
+
+```{r adj_period}
+deaths_by_period <- rbind(deaths_preCOVID, deaths_COVID, deaths_postCOVID)
+
+deaths_by_periods_demographics <- left_join(cohort_refined, deaths_by_period, by = "PERSON_ID_DEID") %>%
+  filter(!is.na(is_dead_2025_batch))
+
+deaths_by_period_age <- deaths_by_periods_demographics %>%
+  group_by(Period, age_group) %>%
+  summarise(Deaths=n()) %>%
+  rename(Group = age_group)
+
+deaths_by_period_age_bin <- deaths_by_periods_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  group_by(Period, age_bin) %>%
+  summarise(Deaths=n()) %>%
+  mutate(Variable = "Age (binary)") %>%
+  rename(Group = age_bin)
+  
+deaths_by_period_sex <- deaths_by_periods_demographics %>%
+  group_by(Period, sex) %>%
+  summarise(Deaths=n()) %>%
+  mutate(Variable = "Sex") %>%
+  rename(Group = sex)
+
+deaths_by_period_ethnicity <- deaths_by_periods_demographics %>%
+  mutate(Eth_bin = if_else(Eth_grouped == "White" | Eth_grouped == "Unknown", "White", "Non-White")) %>%
+  group_by(Period, Eth_bin) %>%
+  summarise(Deaths=n()) %>%
+  mutate(Variable = "Ethnicity") %>%
+  rename(Group = Eth_bin)
+
+period_by_age_denominators <- read.csv("/20260317_Denominators_period_age.csv") %>%
+  mutate(Period = if_else(Period == "COVID", "During-COVID", Period))
+
+# "/20260317_Denominators_period_age.csv"
+# "/20260317_Denominators_period_age_bin.csv"
+# "/20260317_Denominators_period_sex.csv"
+# "/20260317_Denominators_period_ethnicity.csv"
+# "/20260317_Denominators_period_ethnicity_bin.csv"
+# "/20260317_Denominators_period_age_sex.csv"
+# "/20260317_Denominators_period_age_eth.csv"
+
+# First try by age (all)
+period_by_age_denominators <- read.csv("/20260317_Denominators_period_age.csv") %>%
+  mutate(Period = if_else(Period == "COVID", "During-COVID", Period))
+
+merged_period_by_age <- left_join(period_by_age_denominators, deaths_by_period_age, by=c("Period", "Group")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         Period = factor(Period, levels=c("Pre-COVID", "During-COVID", "Post-COVID")),
+         Group = factor(Group, levels=c("16-39", "0-15", "40-54", "55-69", "70-84", "85-90")))
+
+model <- glm(Deaths ~ Period + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_period_by_age)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(c("Period adjusted by age", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("Period adjusted by age", "Post-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPost-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPost-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPost-COVID"),][[2]],2))))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+
+# "/20260317_Denominators_period_age_bin.csv"
+period_by_age_bin <- read.csv("/20260317_Denominators_period_age_bin.csv") %>%
+  mutate(Period = if_else(Period == "COVID", "During-COVID", Period))
+
+merged_period_by_age_bin <- left_join(period_by_age_bin, deaths_by_period_age_bin, by=c("Period", "Group")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         Period = factor(Period, levels=c("Pre-COVID", "During-COVID", "Post-COVID")),
+         Group = factor(Group, levels=c("Younger", "Older"))) %>%
+  select(-Variable.x) %>%
+  rename(Variable = Variable.y)
+
+model <- glm(Deaths ~ Period + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_period_by_age_bin)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(results,
+                 c("Period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("Period adjusted by age (binary)", "Post-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPost-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPost-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPost-COVID"),][[2]],2)))
+
+# "/20260317_Denominators_period_sex.csv"
+period_by_sex <- read.csv("/20260317_Denominators_period_sex.csv") %>%
+  mutate(Period = if_else(Period == "COVID", "During-COVID", Period))
+
+merged_period_by_sex <- left_join(period_by_sex, deaths_by_period_sex, by=c("Period", "Group")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         Period = factor(Period, levels=c("Pre-COVID", "During-COVID", "Post-COVID")),
+         Group = factor(Group, levels=c("Male", "Female"))) %>%
+  select(-Variable.x) %>%
+  rename(Variable = Variable.y)
+
+model <- glm(Deaths ~ Period + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_period_by_sex)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(results,
+                 c("Period adjusted by sex", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("Period adjusted by sex", "Post-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPost-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPost-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPost-COVID"),][[2]],2)))
+
+# "/20260317_Denominators_period_ethnicity_bin.csv"
+period_by_ethnicity <- read.csv("/20260317_Denominators_period_ethnicity_bin.csv") %>%
+  mutate(Period = if_else(Period == "COVID", "During-COVID", Period))
+
+merged_period_by_ethnicity <- left_join(period_by_ethnicity, deaths_by_period_ethnicity, by=c("Period", "Group")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         Period = factor(Period, levels=c("Pre-COVID", "During-COVID", "Post-COVID")),
+         Group = factor(Group, levels=c("White", "Non-White"))) %>%
+  select(-Variable.x) %>%
+  rename(Variable = Variable.y)
+
+model <- glm(Deaths ~ Period + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_period_by_ethnicity)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(results,
+                 c("Period adjusted by ethnicity (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("Period adjusted by ethnicity (binary)", "Post-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPost-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPost-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPost-COVID"),][[2]],2)))
+
+# write.csv(results, "/ccu075_02_Modelling_deaths_by_period_and_covariates_20260318.csv")
+
+numerators <- rbind(merged_period_by_age, merged_period_by_age_bin, merged_period_by_sex, merged_period_by_ethnicity) %>%
+  select(-X) %>%
+  mutate(Events = if_else(Events < 10, NA, 5*round(Events/5)),
+         personYears = if_else(personYears < 10, NA, 5*round(personYears/5)),
+         Deaths = if_else(Deaths < 10, NA, 5*round(Deaths/5)))
+
+# write.csv(numerators, "/ccu075_02_Deaths_by_period_and_covariates_20260318.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

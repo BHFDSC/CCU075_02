@@ -1,0 +1,13 @@
+Phenotype,Description,Coding_system,Code
+LDL Cholesterol,Plasma low density lipoprotein cholesterol level,SNOMED,1010591000000100
+LDL Cholesterol,Calculated low-density lipoprotein cholesterol level,SNOMED,1014501000000100
+LDL Cholesterol,Serum low density lipoprotein cholesterol level,SNOMED,1022191000000100
+LDL Cholesterol,Serum fasting low density lipoprotein cholesterol level,SNOMED,1026471000000100
+LDL Cholesterol,Serum random low density lipoprotein cholesterol level,SNOMED,1026481000000100
+LDL Cholesterol,Plasma random low density lipoprotein cholesterol level,SNOMED,1028851000000100
+LDL Cholesterol,Plasma fasting low density lipoprotein cholesterol level,SNOMED,1028861000000100
+LDL Cholesterol,Substance concentration of low density lipoprotein cholesterol in plasma,SNOMED,1108541000000100
+LDL Cholesterol,Substance concentration of low density lipoprotein cholesterol in serum,SNOMED,1108551000000100
+LDL Cholesterol,Low density lipoprotein cholesterol by direct assay,SNOMED,372361000119104
+LDL Cholesterol,Substance concentration of low density lipoprotein cholesterol in plasma,SNOMED,53981000237105
+LDL Cholesterol,Substance concentration of low density lipoprotein cholesterol in serum,SNOMED,55621000237101

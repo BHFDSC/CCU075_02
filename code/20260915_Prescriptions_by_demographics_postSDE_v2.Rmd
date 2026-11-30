@@ -1,0 +1,351 @@
+---
+title: "Steroid Exposure in Takayasu arteritis in England by Demographic Group"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+stops <- read.csv("/ccu075_02_m314_stops_summary_20260924.csv") %>% select(-X) # Had not re-exported months of follow up
+
+fu <- read.csv("/ccu075_02_m314_stops_summary_20260910.csv") %>% # Previous version had correct months of follow up
+  select(months_FU, months_exposed, months_high, Group, Variable, years_since_diagnosis)
+
+stops <- left_join(stops, fu, by=c("Group", "Variable", "years_since_diagnosis"))
+```
+
+# Stops by demographics: age (Crude OR)
+
+```{r stopsage}
+CI_level <- 0.95
+rate_multiplier <- 1200 # per 100 person years (i.e., % per year)
+
+stops_all <- stops %>%
+  mutate(Group = if_else(Group == "COVID", "During-COVID", Group)) %>%
+  filter(!is.na(n_withdrawals)) %>%
+  rowwise() %>%
+  mutate(CrudeRate = round(n_withdrawals/months_FU,3)*rate_multiplier,
+        LowerCI = round(poisson.test(n_withdrawals,conf.level = CI_level)$conf.int[1]/months_FU,3)*rate_multiplier,
+        UpperCI = round(poisson.test(n_withdrawals,conf.level = CI_level)$conf.int[2]/months_FU,3)*rate_multiplier
+        ) %>%
+  ungroup() 
+
+age_data <- stops_all %>%
+  filter(Variable == "age_group") %>%
+  mutate(Group = factor(Group, levels=c("16-39", "0-15", "40-54", "55-69", "70-84", "85-90"))) 
+
+model <- glm(n_withdrawals ~ Group, 
+                 offset = log(months_FU),
+                 family = poisson(link="log"), 
+                 data = age_data)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+age_data <- age_data %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "16-39", tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "16-39", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "16-39", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# Stops by demographics: sex (Crude OR)
+
+```{r stopssex}
+sex_data <- stops_all %>%
+  filter(Variable == "sex") %>%
+  mutate(Group = factor(Group, levels=c("Male", "Female")))
+
+model <- glm(n_withdrawals ~ Group, 
+                 offset = log(months_FU), 
+                 family = poisson(link="log"), 
+                 data = sex_data)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+sex_data <- sex_data %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "Male", tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "Male", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "Male", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# Stops by demographics: ethnicity (Crude OR)
+
+```{r stopsimd}
+eth_data <- stops_all %>%
+  filter(Variable == "Eth_grouped") %>%
+  mutate(Group = factor(Group, levels=c("White", "Asian", "Black", "Mixed", "Other", "Unknown")))
+
+model <- glm(n_withdrawals ~ Group, 
+                 offset = log(months_FU), 
+                 family = poisson(link="log"), 
+                 data = eth_data)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+eth_data <- eth_data %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "White", tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "White", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "White", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# Stops by demographics: imd (Crude OR)
+
+```{r stopsimd}
+imd_data <- stops_all %>%
+  filter(Variable == "QUINTILE") %>%
+  mutate(Group = factor(Group, levels=c("1", "2", "3", "4", "5")))
+
+model <- glm(n_withdrawals ~ Group, 
+                 offset = log(months_FU), 
+                 family = poisson(link="log"), 
+                 data = imd_data)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+imd_data <- imd_data %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "1", tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "1", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "1", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# Stops by demographics: region (Crude OR)
+
+```{r stopsimd}
+region_data <- stops_all %>%
+  filter(Variable == "region_name") %>%
+  mutate(Group = factor(Group, levels=c("London", "North East", "North West", "Yorkshire and The Humber", 
+                                        "East Midlands", "West Midlands", "East of England", "South East",
+                                        "South West")))
+
+model <- glm(n_withdrawals ~ Group, 
+                 offset = log(months_FU), 
+                 family = poisson(link="log"), 
+                 data = region_data)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+region_data <- region_data %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "London", tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "London", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "London", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# Stops by COVID period (All)
+
+```{r stopsCOVID}
+stops_by_COVID_all <- stops_all %>%
+  filter(years_since_diagnosis == "All",
+         Variable == "Period") %>%
+  mutate(Group = factor(Group, levels=c("Post-COVID", "Pre-COVID", "During-COVID")))
+
+model <- glm(n_withdrawals ~ Group, 
+                 offset = log(months_FU), 
+                 family = poisson(link="log"), 
+                 data = stops_by_COVID_all)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+stops_by_COVID_all <- stops_by_COVID_all %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "Post-COVID", tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "Post-COVID", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "Post-COVID", tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# Stops by COVID period (Within 2 years of diagnosis)
+
+```{r stopsCOVID2y}
+stops_by_COVID_2yr <- stops_all %>%
+  filter(years_since_diagnosis == "< 2",
+         Variable == "Period") %>%
+  mutate(Group = factor(Group, levels=c("Post-COVID", "Pre-COVID", "During-COVID")))
+
+#
+
+stops_by_COVID_2yr <- stops_by_COVID_2yr %>%
+  mutate(OR = NA,
+         Lower_CI = NA, 
+         Upper_CI = NA) 
+
+collated_ORs_stops <- rbind(age_data, sex_data, eth_data, imd_data, region_data, stops_by_COVID_all, stops_by_COVID_2yr) %>%
+select(years_since_diagnosis, Variable, Group, OR, Lower_CI, Upper_CI)
+
+all_data <- left_join(stops_all, collated_ORs_stops, by=c("years_since_diagnosis", "Variable", "Group"))
+
+# write.csv(all_data, "/20260924_Stops_ORs_with_rates.csv")
+```
+
+## Plots by time since diagnosis
+
+### Stops by year since diagnosis
+
+```{r annual_stops}
+stops_to_plot <- all_data %>%
+  filter(years_since_diagnosis != "All" & years_since_diagnosis != "< 2" ) %>%
+  mutate(years_since_diagnosis = as.numeric(years_since_diagnosis))
+
+ggplot(data=stops_to_plot, aes(x=years_since_diagnosis, y=CrudeRate)) +
+  geom_bar(position="stack", stat="identity") +
+  labs(title="Rates of withdrawal from prednisolone for at least 6 months April 2018-June 2025 in people with Takayasu arteritis in England", 
+       x="Years since diagnosis") +
+  theme_bw() +
+  scale_y_continuous(
+    name = "Crude rate per 100 person years (95% CI)",
+    sec.axis = sec_axis(transform=~.*10, name=paste0("Person years observed (", "\u25CF", ")", sep=""))
+  ) +
+  theme(plot.title=element_text(size=10), axis.title=element_text(size=10),
+        axis.text.x=element_text(size=10, hjust=0, vjust=0.5), axis.text.y=element_text(size=10)) +
+  geom_point(aes(x=years_since_diagnosis, y=months_FU/120), size=1.5) +
+  geom_errorbar(aes(ymin = LowerCI, ymax = UpperCI), width=0.2)
+
+model <- glm(n_withdrawals ~ years_since_diagnosis, 
+                 offset = log(months_FU), 
+                 family = poisson(link="log"), 
+                 data = stops_to_plot)
+
+ecm <- exp(coef(model)) 
+ci <- exp(confint(model)) 
+```
+
+### Dose by year since diagnosis
+
+```{r annual_dose}
+rate_multiplier <- 1
+
+stops_other <- stops %>%
+  mutate(Group = if_else(Group == "COVID", "During-COVID", Group)) %>%
+  filter(is.na(n_withdrawals)) %>%
+  mutate(CrudeRate = NA, LowerCI = NA, UpperCI = NA, OR = NA, Lower_CI = NA, Upper_CI = NA)
+
+stops_to_plot <- rbind(all_data, stops_other) %>% 
+  filter(years_since_diagnosis != "All" & years_since_diagnosis != "< 2" ) %>%
+  mutate(years_since_diagnosis = as.numeric(years_since_diagnosis)) %>%
+  filter(years_since_diagnosis <= 17)
+
+stops_to_plot <- stops_to_plot %>%
+  rowwise() %>%
+  mutate(CrudeRate_highexp = round(months_high/months_FU,3)*rate_multiplier,
+        LowerCI_highexp = round(poisson.test(months_high,conf.level = CI_level)$conf.int[1]/months_FU,3)*rate_multiplier,
+        UpperCI_highexp = round(poisson.test(months_high,conf.level = CI_level)$conf.int[2]/months_FU,3)*rate_multiplier,
+        CrudeRate_lowexp = round((months_exposed - months_high)/months_FU,3)*rate_multiplier,
+        LowerCI_lowexp = round(poisson.test((months_exposed - months_high),conf.level = CI_level)$conf.int[1]/months_FU,3)*rate_multiplier + CrudeRate_highexp,
+        UpperCI_lowexp = round(poisson.test((months_exposed - months_high),conf.level = CI_level)$conf.int[2]/months_FU,3)*rate_multiplier + CrudeRate_highexp,
+        years_FU = months_FU/12
+        ) %>%
+  ungroup() 
+
+exposure_high <- stops_to_plot %>%
+  select(years_since_diagnosis, CrudeRate_highexp, LowerCI_highexp, UpperCI_highexp, years_FU) %>%
+  mutate(Exposure = "High") %>%
+  rename(CrudeRate = CrudeRate_highexp, 
+         LowerCI = LowerCI_highexp, 
+         UpperCI = UpperCI_highexp)
+
+exposure_low <- stops_to_plot %>%
+  select(years_since_diagnosis, CrudeRate_lowexp, LowerCI_lowexp, UpperCI_lowexp) %>%
+  mutate(years_FU = NA,
+         Exposure = "Low") %>%
+  rename(CrudeRate = CrudeRate_lowexp, 
+         LowerCI = LowerCI_lowexp, 
+         UpperCI = UpperCI_lowexp)
+
+exposure_rearranged <- rbind(exposure_high, exposure_low) %>%
+  mutate(Exposure = factor(Exposure, levels=c("Low", "High"))) #%>%
+  #group_by(years_since_diagnosis) %>%
+  #fill(years_FU)
+
+ggplot(data=exposure_rearranged, aes(x=years_since_diagnosis, y=CrudeRate, fill=Exposure)) +
+  geom_bar(position="stack", stat="identity") +
+  labs(title="Proportion of time exposed to prednisolone April 2018-June 2025 in people with Takayasu arteritis in England", 
+       x="Years since diagnosis") +
+  theme_bw() +
+  scale_fill_manual(values=c("#99B3F3",
+                             "#D94A8A")) +
+  scale_y_continuous(
+    name = "Proportion per person year",
+    sec.axis = sec_axis(transform=~.*250, name=paste0("Person years observed (", "\u25CF", ")", sep=""))
+  ) +
+  theme(plot.title=element_text(size=10), axis.title=element_text(size=10),
+        axis.text.x=element_text(size=10, hjust=0, vjust=0.5), axis.text.y=element_text(size=10)) +
+  geom_point(aes(x=years_since_diagnosis, y=years_FU/250), size=1.5)
+```
+
+### Statistical comparison between early and late cases
+
+```{r stats}
+comparison <- stops %>%
+  filter(Variable == "Overall",
+         Group == "Overall",
+         years_since_diagnosis == "All" | years_since_diagnosis == "< 2") %>%
+  mutate(Variable = if_else(years_since_diagnosis == "< 2", "early", years_since_diagnosis)) %>%
+  select(-c(Group, cases_withdrawals, cases_treated, years_since_diagnosis)) 
+  
+
+comparison <- rbind(comparison, c(abs(diff(comparison$n_withdrawals)), 
+                                  "late", 
+                                  abs(diff(comparison$months_FU)))) %>%
+  filter(Variable != "All") %>%
+  mutate(Variable = factor(Variable, levels=c("late", "early")),
+         personYears = as.numeric(months_FU),
+         Event = as.numeric(n_withdrawals))
+
+model <- glm(Event ~ Variable, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = comparison)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+comparison_PY <- comparison %>%
+  rowwise() %>%
+  mutate(OR = if_else(Variable != "late", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Variable))][[1]],2), 
+                               error = function(e) NA), 1),
+         Lower_CI = if_else(Variable != "late", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Variable)),][[1]],2), 
+                                     error = function(e) NA), NA), 
+         Upper_CI = if_else(Variable != "late", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Variable)),][[2]],2), 
+                                     error = function(e) NA), NA)) %>%
+  ungroup() %>%
+  select(-c(n_withdrawals, months_FU))
+
+# write.csv(comparison_PY, "/20260928_Comparison_stops.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # 4.5.1
+```

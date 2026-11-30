@@ -1,0 +1,118 @@
+---
+title: "Code to analyse risk of death in people diagnosed with Takayasu arteritis by COVID pandemic period"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv")
+
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Arrange
+
+```{r explore}
+#Pre-COVID deaths
+deaths_preCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, start_preCOVID, end_preCOVID) %>%
+  filter(!is.na(start_preCOVID),
+         is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= end_preCOVID) %>%
+  mutate(Period = "Pre-COVID") %>%
+  select(-c(start_preCOVID, end_preCOVID))
+
+#COVID deaths
+deaths_COVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, start_COVID, end_COVID) %>%
+  filter(!is.na(start_COVID),
+         is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= end_COVID)  %>%
+  mutate(Period = "During-COVID") %>%
+  select(-c(start_COVID, end_COVID))
+
+#Post-COVID deaths
+deaths_postCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, start_postCOVID, end_postCOVID) %>%
+  filter(!is.na(start_postCOVID),
+         is_dead_2025_batch == 1,
+         REG_DATE_OF_DEATH_2025_batch <= end_postCOVID)  %>%
+  mutate(Period = "Post-COVID") %>%
+  select(-c(start_postCOVID, end_postCOVID))
+```
+
+### Adjusted risk by period
+
+```{r adj_period}
+deaths_by_period <- rbind(deaths_preCOVID, deaths_COVID, deaths_postCOVID)
+
+deaths_by_periods_demographics <- left_join(cohort_refined, deaths_by_period, by = "PERSON_ID_DEID") %>%
+  filter(!is.na(is_dead_2025_batch))
+
+deaths_by_period_age_bin <- deaths_by_periods_demographics %>%
+  mutate(age_bin = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  group_by(Period, age_bin) %>%
+  summarise(Deaths=n()) %>%
+  mutate(Variable = "Age (binary)") %>%
+  rename(Group = age_bin)
+  
+period_by_age_bin <- read.csv("/20260317_Denominators_period_age_bin.csv") %>%
+  mutate(Period = if_else(Period == "COVID", "During-COVID", Period))
+
+merged_period_by_age_bin <- left_join(period_by_age_bin, deaths_by_period_age_bin, by=c("Period", "Group")) %>%
+  mutate(Deaths = if_else(is.na(Deaths) | Deaths == 0, 1, Deaths),
+         Period = factor(Period, levels=c("Post-COVID", "During-COVID", "Pre-COVID")),
+         Group = factor(Group, levels=c("Younger", "Older"))) %>%
+  select(-Variable.x) %>%
+  rename(Variable = Variable.y)
+
+model <- glm(Deaths ~ Period + Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = merged_period_by_age_bin)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(c("Period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("Period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2)))
+
+colnames(results) <- c("Model", "Group", "Rate_Ratio", "Lower_CI", "Upper_CI")
+
+# write.csv(results, "/ccu075_02_Modelling_deaths_by_period_and_age_20260324.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

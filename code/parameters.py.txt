@@ -1,0 +1,10 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: Parameters used
+# MAGIC
+# MAGIC Author: Laura Sherlock
+
+# COMMAND ----------
+
+study_start_date = '2018-04-01'
+study_end_date = '2025-07-31'

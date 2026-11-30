@@ -1,0 +1,282 @@
+---
+title: "Code to clean and prepare blood pressure and antihypertensive medication data for people with Takayasu arteritis in England May 2018-June 2025"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load the BP data
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+in_gdppr = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_cohort_in_gdppr_flag_v2
+                           ') %>%
+  filter(in_gdppr == 1) %>%
+  select(PERSON_ID_DEID) 
+  
+BP = dbGetQuery(con, '
+                          SELECT *
+                          FROM .ccu075_02_Events__measurement_values
+                          ') %>%
+  rename(PERSON_ID_DEID = person_id) %>%
+  filter(phenotype == "bp",
+         PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID) %>%
+  select(-c(diag_date, max_date, nhsd_bmi, nhsd_ndaheight, nhsd_ndaweight, os_height, os_weight, Total, Coding_system, phenotype))
+
+BP_meds <- dbGetQuery(con, '
+                          SELECT * 
+                          FROM .ccu075_02_Events__tak_cohort_events_2026_05_14
+                         ') %>%
+  rename(PERSON_ID_DEID = person_id) %>%
+  select(-c(position, coding_system, event_type, y420_present, y420_position, 
+            n_hospital_visits, hosp_visit_dates, n_gp_visits, gp_visit_dates)) %>%
+  filter(Phenotype == "Antihypertensive medication",
+         PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID)
+DBI::dbDisconnect(con)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID) 
+
+cohort_dates_overall <- cohort_dates %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd) %>%
+  rename(Start = OverallStart, 
+         End = OverallEnd) %>%
+  filter(!is.na(Start)) %>%
+  mutate(Start = if_else(Start < "2018-05-01", "2018-05-01", Start))
+```
+
+## Explore BP values and clean dataset
+
+```{r refine1}
+BP_included <- left_join(BP, cohort_dates_overall, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+# length(unique(BP_included$PERSON_ID_DEID)) 
+
+# BP_included_nas <- BP_included %>% filter(is.na(value)) 
+
+BP_included <- BP_included %>% 
+  filter(!is.na(value))
+
+BP_included <- BP_included %>%
+  mutate(type = if_else(grepl("iastolic", Description), "Diastolic", "Systolic")) %>%
+  filter(value > 25)
+
+# write.csv(BP_included, "20260617_all_BP_data.csv") 
+
+#Establish baseline values
+
+# summary(BP_included$date) # earliest date is within our observation period
+
+baseline_BP <- BP_included %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, value, type)) %>%
+  distinct(PERSON_ID_DEID, type, .keep_all = TRUE) 
+
+# First find baseline SBP
+baselineSystolic <- baseline_BP %>% 
+  filter(type == "Systolic") %>%
+  rename(datebaselineSBP = date,
+         baselineSBP = value) %>%
+  select(-type)
+
+earliest_systolic <- BP_included %>%
+  filter(type == "Systolic",
+         !PERSON_ID_DEID %in% baselineSystolic$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  rename(datebaselineSBP = date,
+         baselineSBP = value)
+
+baselineSystolic <- rbind(baselineSystolic, earliest_systolic)
+
+#then find baseline DBP
+baselineDiastolic <- baseline_BP %>% 
+  filter(type != "Systolic") %>%
+  rename(datebaselineDBP = date,
+         baselineDBP = value) %>%
+  select(-type)
+
+earliest_diastolic <- BP_included %>%
+  filter(type == "Diastolic",
+         !PERSON_ID_DEID %in% baselineDiastolic$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  rename(datebaselineDBP = date,
+         baselineDBP = value)
+
+baselineDiastolic <- rbind(baselineDiastolic, earliest_diastolic)
+
+baselinesMerged <- full_join(baselineSystolic, baselineDiastolic, by="PERSON_ID_DEID") # no-one has DBP withour SBP
+
+# Now merge this with the rest of the cohort for whom we have data
+BP_included <- BP_included %>% 
+  filter(as.Date(date) >= as.Date(Start))
+
+all_BP_data <- left_join(BP_included, baselinesMerged, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else((type == "Systolic" & date == datebaselineSBP)| 
+                                          (type == "Diastolic" & date == datebaselineDBP), 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(value)) %>%
+  distinct(PERSON_ID_DEID, type, .keep_all=TRUE)
+
+all_DBP <- all_BP_data %>%
+  filter(type == "Diastolic") %>%
+  select(PERSON_ID_DEID, date, value, Description) %>%
+  rename(dateDiastolic = date,
+         valueDiastolic = value,
+         descriptionDiastolic = Description)
+
+all_BP_data <- left_join(all_BP_data, all_DBP, by="PERSON_ID_DEID") %>%
+  filter(type == "Systolic") %>%
+  select(-type) %>%
+  rename(valueSBP = value,
+         dateSBP = date,
+         descriptionSBP = Description) %>%
+  rowwise() %>%
+  mutate(newStart = max(as.Date(Start), as.Date(datebaselineSBP)),
+         worseningSBP = if_else(!is.na(valueSBP) & valueSBP > 1.1*baselineSBP & valueSBP > 120, 1, 0),
+         worseningDBP = if_else(!is.na(valueDiastolic) & valueDiastolic > 1.1*baselineDBP & valueDiastolic > 85, 1, 0),
+         worseningBP = if_else(worseningSBP == 1 | worseningDBP == 1, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         new_personYears = as.numeric(as.Date(End)-as.Date(newStart))/365.25)
+  
+# write.csv(all_BP_data, "20260617_final_BP_data.csv")
+
+overall_BP_values <- all_BP_data %>%
+  group_by() %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            new_personYears = sum(new_personYears),
+            worseningBP = sum(worseningBP)) %>%
+  mutate(Group = "Overall",
+         Test = "BP only")
+
+# write.csv(overall_BP_values, "20260626_summary_BP_data.csv")
+```
+
+```{r meds1}
+# Also look at medication:
+BP_meds <- BP_meds %>%
+  distinct(PERSON_ID_DEID, event_date, code, Description) %>%
+  mutate(MonthTaken = as.Date(event_date) - months(1)) %>%
+  group_by(PERSON_ID_DEID, MonthTaken) %>%
+  summarise(types = n()) %>%
+  ungroup() %>%
+  arrange(MonthTaken) %>%
+  distinct(PERSON_ID_DEID, types, .keep_all = TRUE) %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(curMax = cummax(types))
+  
+# check <- BP_meds %>%
+#   filter(types != curMax) # showed these are all reductions of medication
+
+BP_meds <- BP_meds %>% filter(types == curMax)
+
+# write.csv(BP_meds, "20260626_all_BP_meds.csv")
+
+all_meds <- left_join(BP_meds, cohort_dates_overall, by="PERSON_ID_DEID") %>%
+  filter(!is.na(Start))
+
+baseline_meds <- all_meds %>% 
+  filter(MonthTaken < as.Date(Start)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) %>%
+  rename(baselineDate = MonthTaken,
+         baselineTypes = types) %>%
+  select(-c(Start, End))
+
+all_meds <- all_meds %>% 
+  filter(MonthTaken < as.Date(End)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) 
+
+arrange_BP_meds <- full_join(baseline_meds, all_meds, by="PERSON_ID_DEID") %>%
+  mutate(baselineTypes = if_else(is.na(baselineTypes), 0 , baselineTypes),
+         trx_escalation = if_else(types > baselineTypes, 1, 0)) 
+
+# write.csv(arrange_BP_meds, "20260626_BP_meds_data.csv")  
+
+trx_escalators <- arrange_BP_meds %>%
+  filter(trx_escalation == 1) %>%
+  select(PERSON_ID_DEID)
+
+all_BP_data <- all_BP_data %>%
+  mutate(trx_escalation = if_else(PERSON_ID_DEID %in% trx_escalators$PERSON_ID_DEID, 1, 0)) 
+
+other_escalators <- arrange_BP_meds %>%
+  filter(trx_escalation == 1,
+         !PERSON_ID_DEID %in% all_BP_data$PERSON_ID_DEID) %>%
+  mutate(code=NA,
+         dateSBP=NA,
+         valueSBP=NA,
+         descriptionSBP=NA,
+         datebaselineSBP=NA,
+         baselineSBP=NA,
+         datebaselineDBP=NA,
+         baselineDBP=NA,
+         dateDiastolic=NA,
+         valueDiastolic=NA,
+         descriptionDiastolic=NA,
+         newStart=NA,
+         worseningSBP=NA,
+         worseningDBP=NA,
+         worseningBP=NA,
+         personYears=as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         new_personYears=as.numeric(as.Date(End)-as.Date(newStart))/365.25) 
+
+all_BP_data <- all_BP_data %>% mutate(baselineDate = NA, baselineTypes = NA, MonthTaken = NA, types = NA)
+
+all_data <- rbind(all_BP_data, other_escalators) %>%
+  rowwise() %>%
+  mutate(worseningHT = if_else(worseningBP == 1 | trx_escalation == 1, 1, 0))
+
+# write.csv(all_data, "20260626_all_hypertension_data.csv") 
+
+overall_HT_values <- all_data %>%
+  group_by() %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            new_personYears = NA,
+            worseningBP = sum(worseningHT)) %>%
+  mutate(Group = "Overall",
+         Test = "BP and antihypertensive medications")
+
+summary <- rbind(summary, overall_HT_values)
+
+# write.csv(summary, "20260626_summary_BP_data.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

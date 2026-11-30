@@ -1,0 +1,130 @@
+---
+title: "Rates of successful steroid withdrawal and overall steroid exposure for prevalent cases of Takayasu arteritis by demographic grouping variables: extended analyses"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort and clean prescription data
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall) %>%
+  distinct() %>%
+  mutate(personTime = as.numeric(difftime(OverallEnd, OverallStart))/365.25)
+merged <- left_join(cohort_refined, overall_consistency_periods, by = "PERSON_ID_DEID")
+```
+
+### Basic breakdown of exposure overall
+
+```{r demographics}
+overall <- merged %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(n = if_else(n() < 10, 0, 5*round(n()/5)),
+            personYears = if_else(sum(personTime) < 10, 0, 5*round(sum(personTime)/5))) %>%
+  mutate(Variable = "Overall",
+         Group = "Overall")
+```
+
+## Breakdown of exposure by year since diagnosis
+
+```{r exposure_year}
+whole_cohort <- read.csv("/20260211_whole_cohort_all_months.csv") %>%
+  filter(observed == "Yes") %>%
+  select(-c(X, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, Period, more_than_two_years, AdjustedMonthlyPED, 
+            BinaryExposure, CategorisedExposure, observed, AdjustedDailyPED, DaysTreated, CumPED)) 
+
+included_prescriptions <- read.csv("/20260211_Included_Prescriptions.csv") %>%
+  select(c(PERSON_ID_DEID, MonthTaken, MonthlyPED))
+
+whole_cohort_with_exp <- left_join(whole_cohort, included_prescriptions, by=c("PERSON_ID_DEID", "MonthTaken")) %>%
+  mutate(MonthlyPED = if_else(is.na(MonthlyPED), 0, MonthlyPED)) %>%
+  mutate(diag_year_start = as.Date(final_diag_date) %m+% years(years_since_diagnosis),
+         diag_year_end = diag_year_start %m+% years(1) - days(1),
+         year_start = if_else(diag_year_start <= as.Date(OverallStart), as.Date(OverallStart), diag_year_start),
+         year_end = if_else(diag_year_end >= as.Date(OverallEnd), as.Date(OverallEnd), diag_year_end),
+         prop_year = as.numeric(year_end - year_start)/365.25) %>% 
+  filter(diag_year_start < OverallEnd,
+         diag_year_end > OverallStart) %>% 
+  group_by(PERSON_ID_DEID, years_since_diagnosis) %>%
+  mutate(yearlyPED = sum(MonthlyPED),
+         adjusted_dailyPED = yearlyPED/(prop_year*365.25),
+         CategorisedExposure = case_when(
+           adjusted_dailyPED >= 10 ~ "High",
+           adjusted_dailyPED < 10 & adjusted_dailyPED > 0 ~ "Low",
+           adjusted_dailyPED == 0 ~ "None"
+         )) %>%
+  ungroup()
+
+# write.csv(whole_cohort_with_exp, "/20260616_exposure_by_diagnosis_yr.csv")
+
+summary_exp_by_year <- whole_cohort_with_exp %>%
+  distinct(PERSON_ID_DEID, years_since_diagnosis, prop_year, CategorisedExposure) %>%
+  group_by(years_since_diagnosis) %>%
+  mutate(total_n=if_else(n()>9,5*round(n()/5), NA),
+         total_personYears=if_else(sum(prop_year)>9,5*round(sum(prop_year)/5), NA)) %>%
+  ungroup() %>%
+  group_by(years_since_diagnosis, total_n, total_personYears, CategorisedExposure) %>%
+  summarise(n=if_else(n()>9,5*round(n()/5), NA),
+            personYears=if_else(sum(prop_year)>9,5*round(sum(prop_year)/5), NA)) %>%
+  ungroup() %>%
+  rename(Group = years_since_diagnosis)
+
+### Add on combined first two years and then export
+summary_exp_2yr <- whole_cohort_with_exp %>%
+  filter(years_since_diagnosis < 2) %>% 
+  distinct(PERSON_ID_DEID, years_since_diagnosis, prop_year, CategorisedExposure) %>%
+  mutate(total_personYears=if_else(sum(prop_year)>9,5*round(sum(prop_year)/5), NA)) %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(prop_2year=sum(prop_year),
+         CategoryExposureOverall = case_when(
+    any(CategorisedExposure == "High") ~ "High",
+    any(CategorisedExposure == "Low") & 
+      all(CategorisedExposure != "High") ~ "Low",
+    all(CategorisedExposure == "None") ~ "None"
+  )) %>%
+  ungroup() %>%
+  distinct(PERSON_ID_DEID, total_personYears, prop_2year, CategoryExposureOverall) %>%
+  mutate(total_n=if_else(n()>9,5*round(n()/5), NA)) %>%
+  group_by(total_n, total_personYears, CategoryExposureOverall) %>%
+  summarise(n=if_else(n()>9,5*round(n()/5), NA),
+            personYears=if_else(sum(prop_2year)>9,5*round(sum(prop_2year)/5), NA)) %>%
+  ungroup() %>%
+  mutate(Group = "<2 years since diagnosis") %>%
+  rename(CategorisedExposure = CategoryExposureOverall)
+
+overall <- merged %>%
+  mutate(total_n = if_else(n() < 10, 0, 5*round(n()/5)),
+         total_personYears = if_else(sum(personTime) < 10, 0, 5*round(sum(personTime)/5))) %>%
+  group_by(CategoryExposureOverall, total_n, total_personYears) %>%
+  summarise(n = if_else(n() < 10, 0, 5*round(n()/5)),
+            personYears=if_else(sum(personTime)>9,5*round(sum(personTime)/5), NA)) %>%
+  ungroup() %>%
+  mutate(Group = "Overall") %>%
+  rename(CategorisedExposure = CategoryExposureOverall)
+
+to_export <- rbind(overall, summary_exp_2yr, summary_exp_by_year)
+
+# write.csv(to_export, "/ccu075_02_Steroid_exposure_by_time_since_diagnosis_20260616.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

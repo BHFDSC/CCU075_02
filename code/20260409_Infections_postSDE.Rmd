@@ -1,0 +1,308 @@
+---
+title: "Antibiotic use data for Takayasu arteritis in England by Demographic Group"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Get data
+infection_events <- read.csv("./ccu075_02_frequency_of_infections_20260401.csv") %>%
+  select(-X)
+
+# Get denominators
+demographics_denominators <- read.csv("./ccu075_02_Steroid_exposure_by_demographics_20260212.csv") %>%
+  select(-X) %>%
+  mutate(Variable = case_when(
+    Variable == "Deprivation quintile" ~ "QUINTILE",
+    Variable == "Age" ~ "age_group",
+    Variable == "Ethnicity" ~ "Eth_grouped",
+    Variable == "Region" ~ "region_name",
+    Variable == "Sex" ~ "sex",
+  )) %>%
+  group_by(Group, Variable) %>%
+  summarise(n=sum(n),
+            personYears=sum(personYears)) %>%
+  ungroup()
+
+#Overall and COVID
+overall_denominator <- read.csv("./ccu075_02_durations_of_followup_20260211.csv") %>%
+  select(Cases, PersonYears, Period) %>%
+  rename(n=Cases,
+         personYears=PersonYears) %>%
+  mutate(personYears = 5*round(personYears/5),
+         Group = if_else(Period == "COVID", "During-COVID", Period),
+         Variable = if_else(Group == "Overall", "Overall", "Period")) %>%
+  select(-Period)
+
+#Overall by exposure
+exposure_denominators <- read.csv("./ccu075_02_personYears_by_exposure_20260312.csv") %>%
+  select(-X) %>%
+  rename(Group = CategoryExposureOverall) %>%
+  mutate(Variable = "Dose")
+
+denominators = rbind(overall_denominator, exposure_denominators, demographics_denominators)
+
+merged <- left_join(infection_events, denominators, by = c("Group", "Variable"))
+```
+
+```{r cruderates}
+CI_level <- 0.95
+rate_multiplier <- 1
+
+crude_infection_risk_all <- merged %>%
+  rowwise %>%
+  mutate(CrudeRate = round(Events/personYears,3)*rate_multiplier,
+         LowerCI = round(poisson.test(Events,conf.level = CI_level)$conf.int[1]/personYears,3)*rate_multiplier,
+         UpperCI = round(poisson.test(Events,conf.level = CI_level)$conf.int[2]/personYears,3)*rate_multiplier) %>%
+  ungroup()
+```
+
+# Infections by exposure (Crude OR)
+
+```{r expstats}
+infections_by_exp <- crude_infection_risk_all %>%
+  filter(Variable == "Dose") %>%
+  mutate(Group = factor(Group, levels=c("None", "Low", "High")))
+
+#Antibiotics
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = infections_by_exp[infections_by_exp$Event == "Antibiotic medication",])
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+infections_by_exp <- infections_by_exp %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "None" & Event == "Antibiotic medication", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), if_else(Event == "Antibiotic medication", 1, OR)),
+         Lower_CI = if_else(Group != "None" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), Lower_CI), 
+         Upper_CI = if_else(Group != "None" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), Upper_CI)) %>%
+  ungroup()
+```
+
+# Infections by age (Crude OR)
+
+```{r agestats}
+infections_by_age <- crude_infection_risk_all %>%
+  filter(Variable == "age_group") %>%
+  mutate(Group = factor(Group, levels=c("16-39", "0-15", "40-54", "55-69", "70-84", "85-90")))
+
+#Antibiotics
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = infections_by_age[infections_by_age$Event == "Antibiotic medication",])
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+infections_by_age <- infections_by_age %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "16-39" & Event == "Antibiotic medication", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), if_else(Event == "Antibiotic medication", 1, OR)),
+         Lower_CI = if_else(Group != "16-39" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), Lower_CI), 
+         Upper_CI = if_else(Group != "16-39" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), Upper_CI)) %>%
+  ungroup()
+```
+
+# Infections by sex (Crude OR)
+
+```{r infsex}
+infections_by_sex <- crude_infection_risk_all %>%
+  filter(Variable == "sex") %>%
+  mutate(Group = factor(Group, levels=c("Male", "Female")))
+
+#Antibiotics
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = infections_by_sex[infections_by_sex$Event == "Antibiotic medication",])
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+infections_by_sex <- infections_by_sex %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "Male" & Event == "Antibiotic medication", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), if_else(Event == "Antibiotic medication", 1, OR)),
+         Lower_CI = if_else(Group != "Male" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), Lower_CI), 
+         Upper_CI = if_else(Group != "Male" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), Upper_CI)) %>%
+  ungroup()
+```
+
+# Infections by ethnicity (Crude OR)
+
+```{r infimd}
+infections_by_ethnicity <- crude_infection_risk_all %>%
+  filter(Variable == "Eth_grouped") %>%
+  mutate(Group = factor(Group, levels=c("White", "Asian", "Black", "Mixed", "Other", "Unknown")))
+
+#Antibiotics
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = infections_by_ethnicity[infections_by_ethnicity$Event == "Antibiotic medication",])
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+infections_by_ethnicity <- infections_by_ethnicity %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "White" & Event == "Antibiotic medication", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), if_else(Event == "Antibiotic medication", 1, OR)),
+         Lower_CI = if_else(Group != "White" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), Lower_CI), 
+         Upper_CI = if_else(Group != "White" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), Upper_CI)) %>%
+  ungroup()
+```
+
+# Infections by imd (Crude OR)
+
+```{r infimd}
+infections_by_imd <- crude_infection_risk_all %>%
+  filter(Variable == "QUINTILE") %>%
+  mutate(Group = factor(Group, levels=c("1", "2", "3", "4", "5")))
+
+#Antibiotics
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = infections_by_imd[infections_by_imd$Event == "Antibiotic medication",])
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+infections_by_imd <- infections_by_imd %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "1" & Event == "Antibiotic medication", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), if_else(Event == "Antibiotic medication", 1, OR)),
+         Lower_CI = if_else(Group != "1" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), Lower_CI), 
+         Upper_CI = if_else(Group != "1" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), Upper_CI)) %>%
+  ungroup()
+```
+
+# Infections by region (Crude OR)
+
+```{r infimd}
+infections_by_region <- crude_infection_risk_all %>%
+  filter(Variable == "region_name") %>%
+  mutate(Group = factor(Group, levels=c("London", "North East", "North West", "Yorkshire and The Humber", 
+                                        "East Midlands", "West Midlands", "East of England", "South East",
+                                        "South West")))
+
+#Antibiotics
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = infections_by_region[infections_by_region$Event == "Antibiotic medication",])
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+infections_by_region <- infections_by_region %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "London" & Event == "Antibiotic medication", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), if_else(Event == "Antibiotic medication", 1, OR)),
+         Lower_CI = if_else(Group != "London" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), Lower_CI), 
+         Upper_CI = if_else(Group != "London" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), Upper_CI)) %>%
+  ungroup()
+```
+
+# Infections by COVID period (OR)
+
+```{r infCOVID}
+infections_by_period <- crude_infection_risk_all %>%
+  filter(Variable == "Period") %>%
+  mutate(Group = factor(Group, levels=c("Post-COVID", "During-COVID", "Pre-COVID"))) 
+
+#Antibiotics
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = infections_by_period[infections_by_period$Event == "Antibiotic medication",])
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+infections_by_period <- infections_by_period %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "Post-COVID" & Event == "Antibiotic medication", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), if_else(Event == "Antibiotic medication", 1, OR)),
+         Lower_CI = if_else(Group != "Post-COVID" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), Lower_CI), 
+         Upper_CI = if_else(Group != "Post-COVID" & Event == "Antibiotic medication", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), Upper_CI)) %>%
+  ungroup()
+```
+
+### Group and merge with rest of data
+
+```{r mergeback}
+infection_statistics <- rbind(infections_by_exp, 
+                              infections_by_age, 
+                              infections_by_sex, 
+                              infections_by_ethnicity, 
+                              infections_by_imd, 
+                              infections_by_region, 
+                              infections_by_period) %>%
+select(Event, Variable, Group, OR, Lower_CI, Upper_CI)
+
+all_data <- left_join(crude_infection_risk_all, infection_statistics, by=c("Event", "Variable", "Group"))
+
+#write.csv(all_data, "./20260409_Antibiotics_ORs.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # 4.5.1
+```

@@ -1,0 +1,209 @@
+---
+title: "People diagnosed with Takayasu arteritis in England alive from April 2018: analysis of frequency of GP visits"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort
+COVID_cohort <- read.csv("/20260903_TAK_Master.csv") %>%
+  select(-X) %>%
+  filter(in_gdppr == 1)
+
+cohort_by_period <- read.csv("/20260903_TAK_Master_by_Period.csv") %>%
+  select(-X) %>%
+  filter(in_gdppr == 1)
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name)) %>%
+  filter(PERSON_ID_DEID %in% COVID_cohort$PERSON_ID_DEID)
+```
+
+### Explore/clean the data
+
+```{r explore}
+GP_overall <- COVID_cohort %>%
+  reframe(Events = if_else(sum(GP_visits_dedup) < 10, NA, 5*round(sum(GP_visits_dedup)/5)),
+          Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+          personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "GP_visits",
+         Variable = "Overall",
+         Group = "All")
+```
+
+### Risk by steroid dose?
+
+```{r dose}
+GP_visits_by_dose <- COVID_cohort %>%
+  group_by(Exposure) %>%
+  summarise(Events = if_else(sum(GP_visits_dedup) < 10, NA, 5*round(sum(GP_visits_dedup)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "GP_visits",
+         Variable = "Exposure") %>%
+  rename(Group = Exposure)
+
+summary <- rbind(GP_overall, GP_visits_by_dose)
+```
+
+### Risk by COVID period?
+
+```{r COVID}
+GP_visits_by_period <- cohort_by_period %>%
+  group_by(Period) %>%
+  summarise(Events = if_else(sum(GP_visits_dedup) < 10, NA, 5*round(sum(GP_visits_dedup)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "GP_visits",
+         Variable = "Period") %>%
+  rename(Group = Period)
+
+summary <- rbind(summary, GP_visits_by_period)
+```
+
+### Risk by demographics
+
+```{r demo}
+COVID_cohort <- left_join(COVID_cohort, cohort_refined, by="PERSON_ID_DEID")
+
+GP_visits_by_age <- COVID_cohort %>%
+  group_by(age_group) %>%
+  summarise(Events = if_else(sum(GP_visits_dedup) < 10, NA, 5*round(sum(GP_visits_dedup)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "GP_visits",
+         Variable = "Age") %>%
+  rename(Group = age_group)
+
+GP_visits_by_sex <- COVID_cohort %>%
+  group_by(sex) %>%
+  summarise(Events = if_else(sum(GP_visits_dedup) < 10, NA, 5*round(sum(GP_visits_dedup)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "GP_visits",
+         Variable = "Sex") %>%
+  rename(Group = sex)
+
+GP_visits_by_ethnicity <- COVID_cohort %>%
+  group_by(Eth_grouped) %>%
+  summarise(Events = if_else(sum(GP_visits_dedup) < 10, NA, 5*round(sum(GP_visits_dedup)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "GP_visits",
+         Variable = "Ethnicity") %>%
+  rename(Group = Eth_grouped)
+
+GP_visits_by_imd <- COVID_cohort %>%
+  group_by(QUINTILE) %>%
+  summarise(Events = if_else(sum(GP_visits_dedup) < 10, NA, 5*round(sum(GP_visits_dedup)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "GP_visits",
+         Variable = "IMD") %>%
+  rename(Group = QUINTILE)
+
+GP_visits_by_region <- COVID_cohort %>%
+  group_by(region_name) %>%
+  summarise(Events = if_else(sum(GP_visits_dedup) < 10, NA, 5*round(sum(GP_visits_dedup)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "GP_visits",
+         Variable = "Region") %>%
+  rename(Group = region_name)
+
+summary <- rbind(summary, 
+                 GP_visits_by_age,
+                 GP_visits_by_sex,
+                 GP_visits_by_ethnicity,
+                 GP_visits_by_imd,
+                 GP_visits_by_region)
+
+# write.csv(summary, "/ccu075_02_GP_visits_20260914.csv")
+```
+
+### Adjusted risk by dose
+
+```{r adj_dose}
+COVID_cohort_dose <- COVID_cohort %>%
+  mutate(age_bin = factor(if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older"), levels=c("Younger", "Older")),
+         Exposure = factor(Exposure, levels=c("None", "Low", "High")))
+
+model <- glm(GP_visits_dedup ~ Exposure + age_bin, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = COVID_cohort_dose)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(c("Dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "ExposureLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[2]],2)),
+                 c("Dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "ExposureHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[2]],2)))
+```
+
+### Adjusted risk by period
+
+```{r adj_period}
+GP_visits_by_period <- left_join(cohort_by_period, cohort_refined, by="PERSON_ID_DEID") %>%
+  filter(personYears != 0) %>%
+  mutate(age_bin = factor(if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older"), levels=c("Younger", "Older")),
+         Period = factor(Period, levels=c("Post-COVID", "Pre-COVID", "During-COVID")))
+
+model <- glm(GP_visits_dedup ~ Period + age_bin, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = GP_visits_by_period)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(results,
+                 c("Period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2)),
+                 c("Period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+
+# write.csv(results, "/ccu075_02_Modelling_GP_visits_20260914.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

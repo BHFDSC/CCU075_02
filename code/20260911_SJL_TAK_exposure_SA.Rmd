@@ -1,0 +1,279 @@
+---
+title: "People diagnosed with Takayasu arteritis in England alive from April 2018"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort
+COVID_cohort <- read.csv("/20260903_TAK_Master.csv") %>%
+  select(-X)
+
+cohort_by_period <- read.csv("/20260903_TAK_Master_by_Period.csv") %>%
+  select(-X)
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Explore/clean the data
+
+```{r dose}
+COVID_cohort <- COVID_cohort %>%
+  mutate(High = if_else(Exposure == "High", 1, 0))
+
+spec_cohort <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>%
+  select(PERSON_ID_DEID)
+  
+# Everyone
+exposure <- COVID_cohort %>%
+  reframe(Event = if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+          Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+          personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Overall",
+         Group = "Overall") 
+
+# Specific cohort
+exposure_spec <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>%
+  reframe(Event = if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+          Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+          personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Overall (SA)",
+         Group = "Overall") 
+
+summary <- rbind(exposure, exposure_spec)
+```
+
+### First two years
+
+```{r first_two}
+#Overall
+whole_cohort_with_exp <- read.csv("/20260616_exposure_by_diagnosis_yr.csv") %>%
+  distinct(PERSON_ID_DEID, years_since_diagnosis, prop_year, CategorisedExposure) %>%
+  filter(years_since_diagnosis < 2) %>% 
+  group_by(PERSON_ID_DEID) %>%
+  summarise(prop_2year=sum(prop_year),
+            Exposure = case_when(
+              any(CategorisedExposure == "High") ~ "High",
+              any(CategorisedExposure == "Low") & 
+                all(CategorisedExposure != "High") ~ "Low",
+              all(CategorisedExposure == "None") ~ "None"
+            ),
+            High = if_else(Exposure == "High", 1, 0)) %>%
+  ungroup() %>%
+  select(-Exposure)
+
+summary_exp_2yr <- whole_cohort_with_exp %>%
+  reframe(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears=if_else(sum(prop_2year)>9,5*round(sum(prop_2year)/5), NA)) %>%
+  mutate(Variable = "<2 years since diagnosis",
+         Group = "Overall") 
+
+# Specific cohort
+summary_exp_2yr_spec <- whole_cohort_with_exp %>%
+  filter(PERSON_ID_DEID %in% spec_cohort$PERSON_ID_DEID) %>%
+  reframe(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears=if_else(sum(prop_2year)>9,5*round(sum(prop_2year)/5), NA)) %>%
+  mutate(Variable = "<2 years since diagnosis (SA)",
+         Group = "Overall") 
+
+summary <- rbind(summary, summary_exp_2yr, summary_exp_2yr_spec)
+```
+
+### Risk by demographics?
+
+```{r demographics}
+COVID_cohort <- left_join(COVID_cohort, cohort_refined, by="PERSON_ID_DEID")
+
+# Overall
+exposure_by_age <- COVID_cohort %>%
+  group_by(age_group) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Age") %>%
+  rename(Group = age_group)
+
+exposure_by_sex <- COVID_cohort %>%
+  group_by(sex) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Sex") %>%
+  rename(Group = sex)
+
+exposure_by_ethnicity <- COVID_cohort %>%
+  group_by(Eth_grouped) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Ethnicity") %>%
+  rename(Group = Eth_grouped)
+
+exposure_by_imd <- COVID_cohort %>%
+  group_by(QUINTILE) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "IMD") %>%
+  rename(Group = QUINTILE)
+
+exposure_by_region <- COVID_cohort %>%
+  group_by(region_name) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Region") %>%
+  rename(Group = region_name)
+
+#Specific cohort
+exposure_by_age_SA <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>%
+  group_by(age_group) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Age (SA)") %>%
+  rename(Group = age_group)
+
+exposure_by_sex_SA <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>%
+  group_by(sex) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Sex (SA)") %>%
+  rename(Group = sex)
+
+exposure_by_ethnicity_SA <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>%
+  group_by(Eth_grouped) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Ethnicity (SA)") %>%
+  rename(Group = Eth_grouped)
+
+exposure_by_imd_SA <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>%
+  group_by(QUINTILE) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "IMD (SA)") %>%
+  rename(Group = QUINTILE)
+
+exposure_by_region_SA <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>%
+  group_by(region_name) %>%
+  summarise(Event=if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases=if_else(n()>9,5*round(n()/5), NA),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Region (SA)") %>%
+  rename(Group = region_name)
+
+#
+
+groupings_check <- rbind(exposure_by_age,
+                 exposure_by_age_SA,
+                 exposure_by_sex,
+                 exposure_by_sex_SA,
+                 exposure_by_ethnicity,
+                 exposure_by_ethnicity_SA,
+                 exposure_by_imd,
+                 exposure_by_imd_SA,
+                 exposure_by_region,
+                 exposure_by_region_SA) %>%
+  group_by(Group) %>%
+  mutate(differenceEvent=max(Event)-min(Event),
+         differenceCases=max(Cases)-min(Cases),
+         differencepersonYears=max(personYears)-min(personYears)) %>%
+  ungroup() %>%
+  mutate(Event = if_else(differenceEvent < 10 & str_detect(Variable, "(SA)"), NA, Event)) %>%
+  select(c(Event, Cases, personYears, Variable, Group))
+
+summary <- rbind(summary, 
+                 groupings_check)
+```
+
+### Risk by COVID period?
+
+```{r COVID}
+cohort_by_period <- cohort_by_period %>%
+  mutate(High = if_else(Exposure == "High", 1, 0))
+
+# Overall
+exposure_by_period <- cohort_by_period %>%
+  group_by(Period) %>%
+  summarise(Event = if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Period") %>%
+  rename(Group = Period)
+
+#Specific cohort
+exposure_by_period_SA <- cohort_by_period %>%
+  filter(flag_410_over_1_all_time == 1) %>%
+  group_by(Period) %>%
+  summarise(Event = if_else(sum(High) < 10, NA, 5*round(sum(High)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Variable = "Period (SA)") %>%
+  rename(Group = Period)
+
+groupings_check <- rbind(exposure_by_period,
+                 exposure_by_period_SA) %>%
+  group_by(Group) %>%
+  mutate(differenceEvent=max(Event)-min(Event),
+         differenceCases=max(Cases)-min(Cases),
+         differencepersonYears=max(personYears)-min(personYears)) %>%
+  ungroup() %>%
+  mutate(Event = if_else(differenceEvent < 10 & str_detect(Variable, "(SA)"), NA, Event)) %>%
+  select(c(Event, Cases, personYears, Variable, Group))
+
+summary <- rbind(summary, 
+                 groupings_check)
+
+# write.csv(summary, "/ccu075_02_exposure_20260911_SA.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

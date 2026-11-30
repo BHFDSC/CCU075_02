@@ -1,0 +1,119 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: Add the in_gdppr flag
+# MAGIC
+# MAGIC The notebook flags individuals in the TAK cohort that have GDPPR data.
+# MAGIC
+# MAGIC Authors: Mehrdad Mizani, Stephanie Lax, Laura Sherlock
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load functions
+
+# COMMAND ----------
+
+import pandas as pd
+import numpy as np
+import pyspark.sql.functions as f
+import pyspark.sql.types as t
+import datetime
+from pyspark.sql.window import Window
+
+# COMMAND ----------
+
+# MAGIC %run [redacted]/functions
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load the datasets and parameters from the previous netobook
+# MAGIC
+
+# COMMAND ----------
+
+#%run ./02_load_datasets
+
+# raw database
+db = "[redacted]"
+# [redacted]
+db_corporate = "[redacted]"
+df_byod = "[redacted]"
+# read only database containing archive tables
+dbc = "[redacted]"
+# Read write database
+dbc_write = "[redacted]"
+
+# GDPPR
+gdppr_arch = spark.table(f'''{dbc}.gdppr_[redacted]_archive''')
+df_gdppr = gdppr_arch.filter(f.col("archived_on")==datetime.date(2025, 11, 4))
+display(df_gdppr.limit(10))
+
+# COMMAND ----------
+
+print(db)
+print(db_corporate)
+print(df_byod)
+print(dbc)
+print(dbc_write)
+
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load  previous cohort file and GDPPR
+
+# COMMAND ----------
+
+df_cohort = spark.table(f'{dbc_write}.ccu075_01_df_final_20240822_updated')
+
+# COMMAND ----------
+
+display(df_cohort.limit(10))
+
+# COMMAND ----------
+
+count_var(df_cohort, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+for item in np.sort(df_cohort.columns):
+    print(item)
+
+# COMMAND ----------
+
+# GDPPR
+display(df_gdppr.limit(2))
+
+# COMMAND ----------
+
+cohort_ids = df_cohort.select("PERSON_ID_DEID")
+count_var(cohort_ids, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+gdppr_ids = df_gdppr.select("NHS_NUMBER_DEID").distinct().withColumnRenamed("NHS_NUMBER_DEID", "PERSON_ID_DEID")
+count_var(gdppr_ids, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+cohort_gdppr = (df_cohort
+                .join(gdppr_ids.withColumn("in_gdppr", f.lit(1))
+                      , on="PERSON_ID_DEID"
+                      , how= "left"
+                      )
+                .fillna({"in_gdppr":0})
+                )
+
+# COMMAND ----------
+
+display(cohort_gdppr.groupBy("in_gdppr").agg(f.count("*")))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Save
+
+# COMMAND ----------
+
+cohort_gdppr.write.mode('overwrite').saveAsTable(f'{dbc_write}.ccu075_02_cohort_in_gdppr_flag_v2')

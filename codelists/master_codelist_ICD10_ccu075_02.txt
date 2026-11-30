@@ -1,0 +1,1678 @@
+Phenotype,Description,Coding_system,Code_3L,Code_4L,updated_description,code,opcs_and_icd,opcs_or_icd
+Glaucoma,Primary open-angle glaucoma,ICD-10,NA,H401,Primary open-angle glaucoma,H401,0,0
+Glaucoma,Primary angle-closure glaucoma,ICD-10,NA,H402,Primary angle-closure glaucoma,H402,0,0
+Glaucoma,Glaucoma secondary to eye inflammation,ICD-10,NA,H404,Glaucoma secondary to eye inflammation,H404,0,0
+Glaucoma,Glaucoma secondary to other eye disorders,ICD-10,NA,H405,Glaucoma secondary to other eye disorders,H405,0,0
+Glaucoma,Glaucoma secondary to drugs,ICD-10,NA,H406,Glaucoma secondary to drugs,H406,0,0
+Glaucoma,Other glaucoma,ICD-10,NA,H408,Other glaucoma,H408,0,0
+Glaucoma,"Glaucoma, unspecified",ICD-10,NA,H409,"Glaucoma, unspecified",H409,0,0
+Cataract,"Infantile, juvenile and presenile cataract",ICD-10,NA,H260,"Infantile, juvenile and presenile cataract",H260,1,0
+Cataract,Complicated cataract,ICD-10,NA,H262,Complicated cataract,H262,1,0
+Cataract,Drug-induced cataract,ICD-10,NA,H263,Drug-induced cataract,H263,1,0
+Cataract,After-cataract,ICD-10,NA,H264,After-cataract,H264,1,0
+Cataract,Other specified cataract,ICD-10,NA,H268,Other specified cataract,H268,1,0
+Cataract,"Cataract, unspecified",ICD-10,NA,H269,"Cataract, unspecified",H269,1,0
+Fracture/Osteoporosis,Fatigue fracture of vertebra,ICD-10,NA,M484,Fatigue fracture of vertebra,M484,0,0
+Fracture/Osteoporosis,"Collapsed vertebra, not elsewhere classified",ICD-10,NA,M485,"Collapsed vertebra, not elsewhere classified",M485,0,0
+Fracture/Osteoporosis,Postmenopausal osteoporosis,ICD-10,NA,M810,Postmenopausal osteoporosis,M810,0,0
+Fracture/Osteoporosis,Postoophorectomy osteoporosis,ICD-10,NA,M811,Postoophorectomy osteoporosis,M811,0,0
+Fracture/Osteoporosis,Osteoporosis of disuse,ICD-10,NA,M812,Osteoporosis of disuse,M812,0,0
+Fracture/Osteoporosis,Postsurgical malabsorption osteoporosis,ICD-10,NA,M813,Postsurgical malabsorption osteoporosis,M813,0,0
+Fracture/Osteoporosis,Drug-induced osteoporosis,ICD-10,NA,M814,Drug-induced osteoporosis,M814,0,0
+Fracture/Osteoporosis,Idiopathic osteoporosis,ICD-10,NA,M815,Idiopathic osteoporosis,M815,0,0
+Fracture/Osteoporosis,Localized osteoporosis [Lequesne],ICD-10,NA,M816,Localized osteoporosis [Lequesne],M816,0,0
+Fracture/Osteoporosis,Other osteoporosis,ICD-10,NA,M818,Other osteoporosis,M818,0,0
+Fracture/Osteoporosis,"Osteoporosis, unspecified",ICD-10,NA,M819,"Osteoporosis, unspecified",M819,0,0
+Coronary heart disease,"Atherosclerotic cardiovascular disease, so described",ICD-10,NA,I250,"Atherosclerotic cardiovascular disease, so described",I250,0,0
+Coronary heart disease,Atherosclerotic heart disease,ICD-10,NA,I251,Atherosclerotic heart disease,I251,0,0
+Coronary heart disease,Aneurysm of heart,ICD-10,NA,I253,Aneurysm of heart,I253,0,0
+Coronary heart disease,Coronary artery aneurysm,ICD-10,NA,I254,Coronary artery aneurysm and dissection,I254,0,0
+Coronary heart disease,Ischaemic cardiomyopathy,ICD-10,NA,I255,Ischaemic cardiomyopathy,I255,0,0
+Coronary heart disease,Silent myocardial ischaemia,ICD-10,NA,I256,Silent myocardial ischaemia,I256,0,0
+Coronary heart disease,Other forms of chronic ischaemic heart disease,ICD-10,NA,I258,Other forms of chronic ischaemic heart disease,I258,0,0
+Coronary heart disease,"Chronic ischaemic heart disease, unspecified",ICD-10,NA,I259,"Chronic ischaemic heart disease, unspecified",I259,0,0
+Heart failure,Hypertensive heart disease with (congestive) heart failure,ICD-10,NA,I110,Hypertensive heart disease with (congestive) heart failure,I110,0,0
+Heart failure,Hypertensive heart and renal disease with (congestive) heart failure,ICD-10,NA,I130,Hypertensive heart and renal disease with (congestive) heart failure,I130,0,0
+Heart failure,Hypertensive heart and renal disease with both (congestive) heart failure and renal failure,ICD-10,NA,I132,Hypertensive heart and renal disease with both (congestive) heart failure and renal failure,I132,0,0
+Infection - sepsis,Salmonella sepsis,ICD-10,NA,A021,Salmonella sepsis,A021,0,0
+Infection - sepsis,Septicaemic plague,ICD-10,NA,A207,Septicaemic plague,A207,0,0
+Infection - sepsis,Anthrax sepsis,ICD-10,NA,A227,Anthrax sepsis,A227,0,0
+Infection - sepsis,Erysipelothrix sepsis,ICD-10,NA,A267,Erysipelothrix sepsis,A267,0,0
+Infection - sepsis,Listerial sepsis,ICD-10,NA,A327,Listerial sepsis,A327,0,0
+Infection - sepsis,Waterhouse-Friderichsen syndrome,ICD-10,NA,A391,Waterhouse-Friderichsen syndrome,A391,0,0
+Infection - sepsis,Acute meningococcaemia,ICD-10,NA,A392,Acute meningococcaemia,A392,0,0
+Infection - sepsis,Chronic meningococcaemia,ICD-10,NA,A393,Chronic meningococcaemia,A393,0,0
+Infection - sepsis,"Meningococcaemia, unspecified",ICD-10,NA,A394,"Meningococcaemia, unspecified",A394,0,0
+Infection - sepsis,Actinomycotic sepsis,ICD-10,NA,A427,Actinomycotic sepsis,A427,0,0
+Infection - sepsis,Candidal sepsis,ICD-10,NA,B377,Candidal sepsis,B377,0,0
+Infection - sepsis,Other infection during labour (sepsis),ICD-10,NA,O753,Other infection during labour,O753,0,0
+Infection - sepsis,Septic shock,ICD-10,NA,R572,Septic shock,R572,0,0
+Infection - sepsis,Systemic Inflammatory Response Syndrome of infectious origin without organ failure,ICD-10,NA,R651,Systemic Inflammatory Response Syndrome of infectious origin with organ failure,R651,0,0
+Infection - candidiasis/zoster,Candidal stomatitis,ICD-10,NA,B370,Candidal stomatitis,B370,0,0
+Infection - candidiasis/zoster,Candidiasis of vulva and vagina,ICD-10,NA,B373,Candidiasis of vulva and vagina,B373,0,0
+Infection - candidiasis/zoster,Postzoster neuralgia,ICD-10,NA,G530,Postzoster neuralgia,G530,0,0
+Infection - surgical site,"Infections following infusion, transfusion and therapeutic injection",ICD-10,NA,T802,"Infections following infusion, transfusion and therapeutic injection",T802,0,0
+Infection - surgical site,"Infection following a procedure, not elsewhere classified",ICD-10,NA,T814,"Infection following a procedure, not elsewhere classified",T814,0,0
+Infection - surgical site,Infection and inflammatory reaction due to cardiac valve prosthesis,ICD-10,NA,T826,Infection and inflammatory reaction due to cardiac valve prosthesis,T826,0,0
+Infection - surgical site,"Infection and inflammatory reaction due to other cardiac and vascular devices, implants and grafts",ICD-10,NA,T827,"Infection and inflammatory reaction due to other cardiac and vascular devices, implants and grafts",T827,0,0
+Infection - surgical site,"Infection and inflammatory reaction due to prosthetic device, implant and graft in urinary system",ICD-10,NA,T835,"Infection and inflammatory reaction due to prosthetic device, implant and graft in urinary system",T835,0,0
+Infection - surgical site,"Infection and inflammatory reaction due to prosthetic device, implant and graft in genital tract",ICD-10,NA,T836,"Infection and inflammatory reaction due to prosthetic device, implant and graft in genital tract",T836,0,0
+Infection - surgical site,Infection and inflammatory reaction due to internal joint prosthesis,ICD-10,NA,T845,Infection and inflammatory reaction due to internal joint prosthesis,T845,0,0
+Infection - surgical site,"
+Infection and inflammatory reaction due to internal fixation device [any site]",ICD-10,NA,T846,Infection and inflammatory reaction due to internal fixation device [any site],T846,0,0
+Infection - surgical site,"Infection and inflammatory reaction due to other internal orthopaedic prosthetic devices, implants and grafts",ICD-10,NA,T847,"Infection and inflammatory reaction due to other internal orthopaedic prosthetic devices, implants and grafts",T847,0,0
+Infection - surgical site,"Infection and inflammatory reaction due to other internal prosthetic devices, implants and grafts",ICD-10,NA,T857,"Infection and inflammatory reaction due to other internal prosthetic devices, implants and grafts",T857,0,0
+Infection - surgical site,Infection of amputation stump,ICD-10,NA,T874,Infection of amputation stump,T874,0,0
+Infection - surgical site,Infection following immunization,ICD-10,NA,T880,Infection following immunization,T880,0,0
+Infection - urinary tract,Glomerular disorders in infectious and parasitic diseases classified elsewhere,ICD-10,NA,N080,Glomerular disorders in infectious and parasitic diseases classified elsewhere,N080,0,0
+Infection - urinary tract,Pyonephrosis,ICD-10,NA,N136,Pyonephrosis,N136,0,0
+Infection - urinary tract,Renal and perinephric abscess,ICD-10,NA,N151,Renal and perinephric abscess,N151,0,0
+Infection - urinary tract,Renal tubulo-interstitial disorders in infectious and parasitic diseases classified elsewhere,ICD-10,NA,N160,Renal tubulo-interstitial disorders in infectious and parasitic diseases classified elsewhere,N160,0,0
+Infection - urinary tract,Urinary calculus in schistosomiasis,ICD-10,NA,N220,Urinary calculus in schistosomiasis [bilharziasis],N220,0,0
+Infection - urinary tract,Late syphilis of kidney,ICD-10,NA,N290,Late syphilis of kidney,N290,0,0
+Infection - urinary tract,Other disorders of kidney and ureter in infectious and parasitic diseases classified elsewhere,ICD-10,NA,N291,Other disorders of kidney and ureter in infectious and parasitic diseases classified elsewhere,N291,0,0
+Infection - urinary tract,Acute cystitis,ICD-10,NA,N300,Acute cystitis,N300,0,0
+Infection - urinary tract,Other cystitis (abscess of bladder),ICD-10,NA,N308,Other cystitis,N308,0,0
+Infection - urinary tract,"Cystitis, unspecified",ICD-10,NA,N309,"Cystitis, unspecified",N309,0,0
+Infection - urinary tract,Tuberculous cystitis,ICD-10,NA,N330,Tuberculous cystitis,N330,0,0
+Infection - urinary tract,Urethral abscess,ICD-10,NA,N340,Urethral abscess,N340,0,0
+Infection - urinary tract,Nonspecific urethritis,ICD-10,NA,N341,Nonspecific urethritis,N341,0,0
+Infection - urinary tract,"Postinfective urethral stricture, not elsewhere classified",ICD-10,NA,N351,"Postinfective urethral stricture, not elsewhere classified",N351,0,0
+Infection - urinary tract,Urethritis in diseases classified elsewhere,ICD-10,NA,N370,Urethritis in diseases classified elsewhere,N370,0,0
+Infection - urinary tract,"Urinary tract infection, site not specified",ICD-10,NA,N390,"Urinary tract infection, site not specified",N390,0,0
+Infection - respiratory tract,Amoebic lung abscess,ICD-10,NA,A065,Amoebic lung abscess,A065,0,0
+Infection - respiratory tract,Pneumonic plague,ICD-10,NA,A202,Pneumonic plague,A202,0,0
+Infection - respiratory tract,Pulmonary tularaemia,ICD-10,NA,A212,Pulmonary tularaemia,A212,0,0
+Infection - respiratory tract,Pulmonary anthrax,ICD-10,NA,A221,Pulmonary anthrax,A221,0,0
+Infection - respiratory tract,Pulmonary mycobacterial infection,ICD-10,NA,A310,Pulmonary mycobacterial infection,A310,0,0
+Infection - respiratory tract,Pulmonary actinomycosis,ICD-10,NA,A420,Pulmonary actinomycosis,A420,0,0
+Infection - respiratory tract,Pulmonary nocardiosis,ICD-10,NA,A430,Pulmonary nocardiosis,A430,0,0
+Infection - respiratory tract,Legionnaires disease,ICD-10,NA,A481,Legionnaires disease,A481,0,0
+Infection - respiratory tract,Varicella pneumonia,ICD-10,NA,B012,Varicella pneumonia,B012,0,0
+Infection - respiratory tract,Measles complicated by pneumonia,ICD-10,NA,B052,Measles complicated by pneumonia,B052,0,0
+Infection - respiratory tract,Cytomegaloviral pneumonitis,ICD-10,NA,B250,Cytomegaloviral pneumonitis,B250,0,0
+Infection - respiratory tract,Pulmonary candidiasis,ICD-10,NA,B371,Pulmonary candidiasis,B371,0,0
+Infection - respiratory tract,Acute pulmonary coccidioidomycosis,ICD-10,NA,B380,Acute pulmonary coccidioidomycosis,B380,0,0
+Infection - respiratory tract,Chronic pulmonary coccidioidomycosis,ICD-10,NA,B381,Chronic pulmonary coccidioidomycosis,B381,0,0
+Infection - respiratory tract,"Pulmonary coccidioidomycosis, unspecified",ICD-10,NA,B382,"Pulmonary coccidioidomycosis, unspecified",B382,0,0
+Infection - respiratory tract,Acute pulmonary histoplasmosis capsulati,ICD-10,NA,B390,Acute pulmonary histoplasmosis capsulati,B390,0,0
+Infection - respiratory tract,Chronic pulmonary histoplasmosis capsulati,ICD-10,NA,B391,Chronic pulmonary histoplasmosis capsulati,B391,0,0
+Infection - respiratory tract,"Pulmonary histoplasmosis capsulati, unspecified",ICD-10,NA,B392,"Pulmonary histoplasmosis capsulati, unspecified",B392,0,0
+Infection - respiratory tract,Acute pulmonary blastomycosis,ICD-10,NA,B400,Acute pulmonary blastomycosis,B400,0,0
+Infection - respiratory tract,Chronic pulmonary blastomycosis,ICD-10,NA,B401,Chronic pulmonary blastomycosis,B401,0,0
+Infection - respiratory tract,"Pulmonary blastomycosis, unspecified",ICD-10,NA,B402,"Pulmonary blastomycosis, unspecified",B402,0,0
+Infection - respiratory tract,Pulmonary paracoccidioidomycosis,ICD-10,NA,B410,Pulmonary paracoccidioidomycosis,B410,0,0
+Infection - respiratory tract,Pulmonary sporotrichosis,ICD-10,NA,B420,Pulmonary sporotrichosis,B420,0,0
+Infection - respiratory tract,Invasive pulmonary aspergillosis,ICD-10,NA,B440,Invasive pulmonary aspergillosis,B440,0,0
+Infection - respiratory tract,Other pulmonary aspergillosis,ICD-10,NA,B441,Other pulmonary aspergillosis,B441,0,0
+Infection - respiratory tract,Pulmonary cryptococcosis,ICD-10,NA,B450,Pulmonary cryptococcosis,B450,0,0
+Infection - respiratory tract,Pulmonary mucormycosis,ICD-10,NA,B460,Pulmonary mucormycosis,B460,0,0
+Infection - respiratory tract,Pulmonary toxoplasmosis,ICD-10,NA,B583,Pulmonary toxoplasmosis,B583,0,0
+Infection - respiratory tract,Echinococcus granulosus infection of lung,ICD-10,NA,B671,Echinococcus granulosus infection of lung,B671,0,0
+Infection - respiratory tract,Sequelae of respiratory and unspecified tuberculosis,ICD-10,NA,B909,Sequelae of respiratory and unspecified tuberculosis,B909,0,0
+Infection - respiratory tract,"Abscess, furuncle and carbuncle of nose",ICD-10,NA,J340,"Abscess, furuncle and carbuncle of nose",J340,0,0
+Infection - respiratory tract,"Other diseases of vocal cords (Abscess, Cellulitis, Granuloma, Leukokeratosis, Leukoplakia)",ICD-10,NA,J383,Other diseases of vocal cords,J383,0,0
+Infection - respiratory tract,"
+Retropharyngeal and parapharyngeal abscess",ICD-10,NA,J390,Retropharyngeal and parapharyngeal abscess,J390,0,0
+Infection - respiratory tract,Other abscess of pharynx,ICD-10,NA,J391,Other abscess of pharynx,J391,0,0
+Infection - respiratory tract,Chronic obstructive pulmonary disease with acute lower respiratory infection,ICD-10,NA,J440,Chronic obstructive pulmonary disease with acute lower respiratory infection,J440,0,0
+Infection - respiratory tract,"Chronic obstructive pulmonary disease with acute exacerbation, unspecified",ICD-10,NA,J441,"Chronic obstructive pulmonary disease with acute exacerbation, unspecified",J441,0,0
+Infection - respiratory tract,"COVID-19, virus identified",ICD-10,NA,U071,Emergency use of U07.1,U071,0,0
+Infection - respiratory tract,"COVID-19, virus not identified",ICD-10,NA,U072,Emergency use of U07.2,U072,0,0
+Avascular necrosis of the hip,Adult osteonecrosis,ICD-10,M87,M870,Idiopathic aseptic necrosis of bone,M870,1,0
+Avascular necrosis of the hip,Adult osteonecrosis,ICD-10,M87,M871,Osteonecrosis due to drugs,M871,1,0
+Avascular necrosis of the hip,Adult osteonecrosis,ICD-10,M87,M872,Osteonecrosis due to previous trauma,M872,1,0
+Avascular necrosis of the hip,Adult osteonecrosis,ICD-10,M87,M873,Other secondary osteonecrosis,M873,1,0
+Avascular necrosis of the hip,Adult osteonecrosis,ICD-10,M87,M878,Other osteonecrosis,M878,1,0
+Avascular necrosis of the hip,Adult osteonecrosis,ICD-10,M87,M879,"Osteonecrosis, unspecified",M879,1,0
+Cataract,Senile cataract,ICD-10,H25,H250,Senile incipient cataract,H250,1,0
+Cataract,Senile cataract,ICD-10,H25,H251,Senile nuclear cataract,H251,1,0
+Cataract,Senile cataract,ICD-10,H25,H252,"Senile cataract, morgagnian type",H252,1,0
+Cataract,Senile cataract,ICD-10,H25,H258,Other senile cataract,H258,1,0
+Cataract,Senile cataract,ICD-10,H25,H259,"Senile cataract, unspecified",H259,1,0
+Cataract,Cataract and other disorders of lens in diseases classified elsewhere,ICD-10,H28,H280,Diabetic cataract,H280,1,0
+Cataract,Cataract and other disorders of lens in diseases classified elsewhere,ICD-10,H28,H281,"Cataract in other endocrine, nutritional and metabolic diseases",H281,1,0
+Cataract,Cataract and other disorders of lens in diseases classified elsewhere,ICD-10,H28,H282,Cataract in other diseases classified elsewhere,H282,1,0
+Cataract,Cataract and other disorders of lens in diseases classified elsewhere,ICD-10,H28,H288,Other disorders of lens in diseases classified elsewhere,H288,1,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,M800,Postmenopausal osteoporosis with pathological fracture,M800,0,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,M801,Postoophorectomy osteoporosis with pathological fracture,M801,0,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,M802,Osteoporosis of disuse with pathological fracture,M802,0,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,M803,Postsurgical malabsorption osteoporosis with pathological fracture,M803,0,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,M804,Drug-induced osteoporosis with pathological fracture,M804,0,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,M805,Idiopathic osteoporosis with pathological fracture,M805,0,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,M808,Other osteoporosis with pathological fracture,M808,0,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,M809,Unspecified osteoporosis with pathological fracture,M809,0,0
+Fracture/Osteoporosis,Fracture of neck,ICD-10,S12,S120,Fracture of first cervical vertebra,S120,0,0
+Fracture/Osteoporosis,Fracture of neck,ICD-10,S12,S121,Fracture of second cervical vertebra,S121,0,0
+Fracture/Osteoporosis,Fracture of neck,ICD-10,S12,S122,Fracture of other specified cervical vertebra,S122,0,0
+Fracture/Osteoporosis,Fracture of neck,ICD-10,S12,S127,Multiple fractures of cervical spine,S127,0,0
+Fracture/Osteoporosis,Fracture of neck,ICD-10,S12,S128,Fracture of other parts of neck,S128,0,0
+Fracture/Osteoporosis,Fracture of neck,ICD-10,S12,S129,"Fracture of neck, part unspecified",S129,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,S220,Fracture of thoracic vertebra,S220,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,S221,Multiple fractures of thoracic spine,S221,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,S222,Fracture of sternum,S222,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,S223,Fracture of rib,S223,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,S224,Multiple fractures of ribs,S224,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,S225,Flail chest,S225,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,S228,Fracture of other parts of bony thorax,S228,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,S229,"Fracture of bony thorax, part unspecified",S229,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,S320,Fracture of lumbar vertebra,S320,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,S321,Fracture of sacrum,S321,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,S322,Fracture of coccyx,S322,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,S323,Fracture of ilium,S323,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,S324,Fracture of acetabulum,S324,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,S325,Fracture of pubis,S325,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,S327,Multiple fractures of lumbar spine and pelvis,S327,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,S328,Fracture of other and unspecified parts of lumbar spine and pelvis,S328,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,S420,Fracture of clavicle,S420,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,S421,Fracture of scapula,S421,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,S422,Fracture of upper end of humerus,S422,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,S423,Fracture of shaft of humerus,S423,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,S424,Fracture of lower end of humerus,S424,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,S427,"Multiple fractures of clavicle, scapula and humerus",S427,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,S428,Fracture of other parts of shoulder and upper arm,S428,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,S429,"Fracture of shoulder girdle, part unspecified",S429,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S520,Fracture of upper end of ulna,S520,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S521,Fracture of upper end of radius,S521,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S522,Fracture of shaft of ulna,S522,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S523,Fracture of shaft of radius,S523,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S524,Fracture of shafts of both ulna and radius,S524,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S525,Fracture of lower end of radius,S525,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S526,Fracture of lower end of both ulna and radius,S526,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S527,Multiple fractures of forearm,S527,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S528,Fracture of other parts of forearm,S528,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,S529,"Fracture of forearm, part unspecified",S529,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S620,Fracture of navicular [scaphoid] bone of hand,S620,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S621,Fracture of other carpal bone(s),S621,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S622,Fracture of first metacarpal bone,S622,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S623,Fracture of other metacarpal bone,S623,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S624,Multiple fractures of metacarpal bones,S624,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S625,Fracture of thumb,S625,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S626,Fracture of other finger,S626,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S627,Multiple fractures of fingers,S627,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,S628,Fracture of other and unspecified parts of wrist and hand,S628,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,S720,Fracture of neck of femur,S720,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,S721,Pertrochanteric fracture,S721,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,S722,Subtrochanteric fracture,S722,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,S723,Fracture of shaft of femur,S723,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,S724,Fracture of lower end of femur,S724,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,S727,Multiple fractures of femur,S727,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,S728,Fractures of other parts of femur,S728,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,S729,"Fracture of femur, part unspecified",S729,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S820,Fracture of patella,S820,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S821,Fracture of upper end of tibia,S821,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S822,Fracture of shaft of tibia,S822,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S823,Fracture of lower end of tibia,S823,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S824,Fracture of fibula alone,S824,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S825,Fracture of medial malleolus,S825,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S826,Fracture of lateral malleolus,S826,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S827,Multiple fractures of lower leg,S827,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S828,Fractures of other parts of lower leg,S828,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,S829,"Fracture of lower leg, part unspecified",S829,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,S920,Fracture of calcaneus,S920,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,S921,Fracture of talus,S921,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,S922,Fracture of other tarsal bone(s),S922,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,S923,Fracture of metatarsal bone,S923,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,S924,Fracture of great toe,S924,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,S925,Fracture of other toe,S925,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,S927,Multiple fractures of foot,S927,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,S929,"Fracture of foot, unspecified",S929,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T020,Fractures involving head with neck,T020,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T021,Fractures involving thorax with lower back and pelvis,T021,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T022,Fractures involving multiple regions of one upper limb,T022,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T023,Fractures involving multiple regions of one lower limb,T023,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T024,Fractures involving multiple regions of both upper limbs,T024,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T025,Fractures involving multiple regions of both lower limbs,T025,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T026,Fractures involving multiple regions of upper limb(s) with lower limb(s),T026,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T027,Fractures involving thorax with lower back and pelvis with limb(s),T027,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T028,Fractures involving other combinations of body regions,T028,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,T029,"Multiple fractures, unspecified",T029,0,0
+Fracture/Osteoporosis,Osteoporosis in diseases classified elsewhere,ICD-10,M82,M820,Osteoporosis in multiple myelomatosis,M820,0,0
+Fracture/Osteoporosis,Osteoporosis in diseases classified elsewhere,ICD-10,M82,M821,Osteoporosis in endocrine disorders,M821,0,0
+Fracture/Osteoporosis,Osteoporosis in diseases classified elsewhere,ICD-10,M82,M828,Osteoporosis in other diseases classified elsewhere,M828,0,0
+Peripheral arterial disease,Other peripheral vascular diseases,ICD-10,I73,I730,Raynaud syndrome,I730,0,1
+Peripheral arterial disease,Other peripheral vascular diseases,ICD-10,I73,I731,Thromboangiitis obliterans [Buerger],I731,0,1
+Peripheral arterial disease,Other peripheral vascular diseases,ICD-10,I73,I738,Other specified peripheral vascular diseases,I738,0,1
+Peripheral arterial disease,Other peripheral vascular diseases,ICD-10,I73,I739,"Peripheral vascular disease, unspecified",I739,0,1
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,I740,Embolism and thrombosis of abdominal aorta,I740,0,1
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,I741,Embolism and thrombosis of other and unspecified parts of aorta,I741,0,1
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,I742,Embolism and thrombosis of arteries of upper extremities,I742,0,1
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,I743,Embolism and thrombosis of arteries of lower extremities,I743,0,1
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,I744,"Embolism and thrombosis of arteries of extremities, unspecified",I744,0,1
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,I745,Embolism and thrombosis of iliac artery,I745,0,1
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,I748,Embolism and thrombosis of other arteries,I748,0,1
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,I749,Embolism and thrombosis of unspecified artery,I749,0,1
+Coronary heart disease,Angina pectoris,ICD-10,I20,I200,Unstable angina,I200,0,0
+Coronary heart disease,Angina pectoris,ICD-10,I20,I201,Angina pectoris with documented spasm,I201,0,0
+Coronary heart disease,Angina pectoris,ICD-10,I20,I208,Other forms of angina pectoris,I208,0,0
+Coronary heart disease,Angina pectoris,ICD-10,I20,I209,"Angina pectoris, unspecified",I209,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,I230,Haemopericardium as current complication following acute myocardial infarction,I230,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,I231,Atrial septal defect as current complication following acute myocardial infarction,I231,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,I232,Ventricular septal defect as current complication following acute myocardial infarction,I232,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,I233,Rupture of cardiac wall without haemopericardium as current complication following acute myocardial infarction,I233,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,I234,Rupture of chordae tendineae as current complication following acute myocardial infarction,I234,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,I235,Rupture of papillary muscle as current complication following acute myocardial infarction,I235,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,I236,"Thrombosis of atrium, auricular appendage, and ventricle as current complications following acute myocardial infarction",I236,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,I238,Other current complications following acute myocardial infarction,I238,0,0
+Coronary heart disease,Other acute ischaemic heart diseases,ICD-10,I24,I240,Coronary thrombosis not resulting in myocardial infarction,I240,0,0
+Coronary heart disease,Other acute ischaemic heart diseases,ICD-10,I24,I241,Dressler syndrome,I241,0,0
+Coronary heart disease,Other acute ischaemic heart diseases,ICD-10,I24,I248,Other forms of acute ischaemic heart disease,I248,0,0
+Coronary heart disease,Other acute ischaemic heart diseases,ICD-10,I24,I249,"Acute ischaemic heart disease, unspecified",I249,0,0
+Myocardial infarction,Cardiac arrest,ICD-10,I46,I460,Cardiac arrest with successful resuscitation,I460,0,0
+Myocardial infarction,Cardiac arrest,ICD-10,I46,I461,"Sudden cardiac death, so described",I461,0,0
+Myocardial infarction,Cardiac arrest,ICD-10,I46,I469,"Cardiac arrest, unspecified",I469,0,0
+Myocardial infarction,Acute myocardial infarction,ICD-10,I21,I210,Acute transmural myocardial infarction of anterior wall,I210,0,0
+Myocardial infarction,Acute myocardial infarction,ICD-10,I21,I211,Acute transmural myocardial infarction of inferior wall,I211,0,0
+Myocardial infarction,Acute myocardial infarction,ICD-10,I21,I212,Acute transmural myocardial infarction of other sites,I212,0,0
+Myocardial infarction,Acute myocardial infarction,ICD-10,I21,I213,Acute transmural myocardial infarction of unspecified site,I213,0,0
+Myocardial infarction,Acute myocardial infarction,ICD-10,I21,I214,Acute subendocardial myocardial infarction,I214,0,0
+Myocardial infarction,Acute myocardial infarction,ICD-10,I21,I219,"Acute myocardial infarction, unspecified",I219,0,0
+Myocardial infarction,Subsequent myocardial infarction,ICD-10,I22,I220,Subsequent myocardial infarction of anterior wall,I220,0,0
+Myocardial infarction,Subsequent myocardial infarction,ICD-10,I22,I221,Subsequent myocardial infarction of inferior wall,I221,0,0
+Myocardial infarction,Subsequent myocardial infarction,ICD-10,I22,I228,Subsequent myocardial infarction of other sites,I228,0,0
+Myocardial infarction,Subsequent myocardial infarction,ICD-10,I22,I229,Subsequent myocardial infarction of unspecified site,I229,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I450,Right fascicular block,I450,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I451,Other and unspecified right bundle-branch block,I451,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I452,Bifascicular block,I452,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I453,Trifascicular block,I453,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I454,Nonspecific intraventricular block,I454,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I455,Other specified heart block,I455,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I456,Pre-excitation syndrome,I456,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I458,Other specified conduction disorders,I458,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,I459,"Conduction disorder, unspecified",I459,0,0
+Arrhythmia,Paroxysmal tachycardia,ICD-10,I47,I470,Re-entry ventricular arrhythmia,I470,0,0
+Arrhythmia,Paroxysmal tachycardia,ICD-10,I47,I471,Supraventricular tachycardia,I471,0,0
+Arrhythmia,Paroxysmal tachycardia,ICD-10,I47,I472,Ventricular tachycardia,I472,0,0
+Arrhythmia,Paroxysmal tachycardia,ICD-10,I47,I479,"Paroxysmal tachycardia, unspecified",I479,0,0
+Arrhythmia,Atrial fibrillation and flutter,ICD-10,I48,I480,Paroxysmal atrial fibrillation,I480,0,0
+Arrhythmia,Atrial fibrillation and flutter,ICD-10,I48,I481,Persistent atrial fibrillation,I481,0,0
+Arrhythmia,Atrial fibrillation and flutter,ICD-10,I48,I482,Chronic atrial fibrillation,I482,0,0
+Arrhythmia,Atrial fibrillation and flutter,ICD-10,I48,I483,Typical atrial flutter,I483,0,0
+Arrhythmia,Atrial fibrillation and flutter,ICD-10,I48,I484,Atypical atrial flutter,I484,0,0
+Arrhythmia,Atrial fibrillation and flutter,ICD-10,I48,I489,"Atrial fibrillation and atrial flutter, unspecified",I489,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,I490,Ventricular fibrillation and flutter,I490,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,I491,Atrial premature depolarization,I491,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,I492,Junctional premature depolarization,I492,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,I493,Ventricular premature depolarization,I493,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,I494,Other and unspecified premature depolarization,I494,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,I495,Sick sinus syndrome,I495,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,I498,Other specified cardiac arrhythmias,I498,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,I499,"Cardiac arrhythmia, unspecified",I499,0,0
+Arrhythmia,Abnormalities of heart beat,ICD-10,R00,R000,"Tachycardia, unspecified",R000,0,0
+Arrhythmia,Abnormalities of heart beat,ICD-10,R00,R001,"Bradycardia, unspecified",R001,0,0
+Arrhythmia,Abnormalities of heart beat,ICD-10,R00,R002,Palpitations,R002,0,0
+Arrhythmia,Abnormalities of heart beat,ICD-10,R00,R008,Other and unspecified abnormalities of heart beat,R008,0,0
+Heart failure,Heart failure,ICD-10,I50,I500,Congestive heart failure,I500,0,0
+Heart failure,Heart failure,ICD-10,I50,I501,Left ventricular failure,I501,0,0
+Heart failure,Heart failure,ICD-10,I50,I509,"Heart failure, unspecified",I509,0,0
+Cerebrovascular disease,Transient cerebral ischaemic attacks and related syndromes,ICD-10,G45,G450,Vertebro-basilar artery syndrome,G450,0,0
+Cerebrovascular disease,Transient cerebral ischaemic attacks and related syndromes,ICD-10,G45,G451,Carotid artery syndrome (hemispheric),G451,0,0
+Cerebrovascular disease,Transient cerebral ischaemic attacks and related syndromes,ICD-10,G45,G452,Multiple and bilateral precerebral artery syndromes,G452,0,0
+Cerebrovascular disease,Transient cerebral ischaemic attacks and related syndromes,ICD-10,G45,G453,Amaurosis fugax,G453,0,0
+Cerebrovascular disease,Transient cerebral ischaemic attacks and related syndromes,ICD-10,G45,G454,Transient global amnesia,G454,0,0
+Cerebrovascular disease,Transient cerebral ischaemic attacks and related syndromes,ICD-10,G45,G458,Other transient cerebral ischaemic attacks and related syndromes,G458,0,0
+Cerebrovascular disease,Transient cerebral ischaemic attacks and related syndromes,ICD-10,G45,G459,"Transient cerebral ischaemic attack, unspecified",G459,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I600,Subarachnoid haemorrhage from carotid siphon and bifurcation,I600,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I601,Subarachnoid haemorrhage from middle cerebral artery,I601,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I602,Subarachnoid haemorrhage from anterior communicating artery,I602,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I603,Subarachnoid haemorrhage from posterior communicating artery,I603,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I604,Subarachnoid haemorrhage from basilar artery,I604,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I605,Subarachnoid haemorrhage from vertebral artery,I605,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I606,Subarachnoid haemorrhage from other intracranial arteries,I606,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I607,"Subarachnoid haemorrhage from intracranial artery, unspecified",I607,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I608,Other subarachnoid haemorrhage,I608,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,I609,"Subarachnoid haemorrhage, unspecified",I609,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I610,"Intracerebral haemorrhage in hemisphere, subcortical",I610,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I611,"Intracerebral haemorrhage in hemisphere, cortical",I611,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I612,"Intracerebral haemorrhage in hemisphere, unspecified",I612,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I613,Intracerebral haemorrhage in brain stem,I613,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I614,Intracerebral haemorrhage in cerebellum,I614,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I615,"Intracerebral haemorrhage, intraventricular",I615,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I616,"Intracerebral haemorrhage, multiple localized",I616,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I618,Other intracerebral haemorrhage,I618,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,I619,"Intracerebral haemorrhage, unspecified",I619,0,0
+Cerebrovascular disease,Other nontraumatic intracranial haemorrhage,ICD-10,I62,I620,Subdural haemorrhage (acute)(nontraumatic),I620,0,0
+Cerebrovascular disease,Other nontraumatic intracranial haemorrhage,ICD-10,I62,I621,Nontraumatic extradural haemorrhage,I621,0,0
+Cerebrovascular disease,Other nontraumatic intracranial haemorrhage,ICD-10,I62,I629,"Intracranial haemorrhage (nontraumatic), unspecified",I629,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I630,Cerebral infarction due to thrombosis of precerebral arteries,I630,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I631,Cerebral infarction due to embolism of precerebral arteries,I631,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I632,Cerebral infarction due to unspecified occlusion or stenosis of precerebral arteries,I632,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I633,Cerebral infarction due to thrombosis of cerebral arteries,I633,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I634,Cerebral infarction due to embolism of cerebral arteries,I634,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I635,Cerebral infarction due to unspecified occlusion or stenosis of cerebral arteries,I635,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I636,"Cerebral infarction due to cerebral venous thrombosis, nonpyogenic",I636,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I638,Other cerebral infarction,I638,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,I639,"Cerebral infarction, unspecified",I639,0,0
+Cerebrovascular disease,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",ICD-10,I65,I650,Occlusion and stenosis of vertebral artery,I650,0,0
+Cerebrovascular disease,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",ICD-10,I65,I651,Occlusion and stenosis of basilar artery,I651,0,0
+Cerebrovascular disease,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",ICD-10,I65,I652,Occlusion and stenosis of carotid artery,I652,0,0
+Cerebrovascular disease,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",ICD-10,I65,I653,Occlusion and stenosis of multiple and bilateral precerebral arteries,I653,0,0
+Cerebrovascular disease,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",ICD-10,I65,I658,Occlusion and stenosis of other precerebral artery,I658,0,0
+Cerebrovascular disease,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",ICD-10,I65,I659,Occlusion and stenosis of unspecified precerebral artery,I659,0,0
+Cerebrovascular disease,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",ICD-10,I66,I660,Occlusion and stenosis of middle cerebral artery,I660,0,0
+Cerebrovascular disease,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",ICD-10,I66,I661,Occlusion and stenosis of anterior cerebral artery,I661,0,0
+Cerebrovascular disease,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",ICD-10,I66,I662,Occlusion and stenosis of posterior cerebral artery,I662,0,0
+Cerebrovascular disease,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",ICD-10,I66,I663,Occlusion and stenosis of cerebellar arteries,I663,0,0
+Cerebrovascular disease,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",ICD-10,I66,I664,Occlusion and stenosis of multiple and bilateral cerebral arteries,I664,0,0
+Cerebrovascular disease,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",ICD-10,I66,I668,Occlusion and stenosis of other cerebral artery,I668,0,0
+Cerebrovascular disease,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",ICD-10,I66,I669,Occlusion and stenosis of unspecified cerebral artery,I669,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I670,"Dissection of cerebral arteries, nonruptured",I670,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I671,"Cerebral aneurysm, nonruptured",I671,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I672,Cerebral atherosclerosis,I672,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I673,Progressive vascular leukoencephalopathy,I673,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I674,Hypertensive encephalopathy,I674,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I675,Moyamoya disease,I675,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I676,Nonpyogenic thrombosis of intracranial venous system,I676,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I677,"Cerebral arteritis, not elsewhere classified",I677,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I678,Other specified cerebrovascular diseases,I678,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,I679,"Cerebrovascular disease, unspecified",I679,0,0
+Cerebrovascular disease,Cerebrovascular disorders in diseases classified elsewhere,ICD-10,I68,I680,Cerebral amyloid angiopathy,I680,0,0
+Cerebrovascular disease,Cerebrovascular disorders in diseases classified elsewhere,ICD-10,I68,I681,Cerebral arteritis in infectious and parasitic diseases classified elsewhere,I681,0,0
+Cerebrovascular disease,Cerebrovascular disorders in diseases classified elsewhere,ICD-10,I68,I682,Cerebral arteritis in other diseases classified elsewhere,I682,0,0
+Cerebrovascular disease,Cerebrovascular disorders in diseases classified elsewhere,ICD-10,I68,I688,Other cerebrovascular disorders in diseases classified elsewhere,I688,0,0
+Cerebrovascular disease,Sequelae of cerebrovascular disease,ICD-10,I69,I690,Sequelae of subarachnoid haemorrhage,I690,0,0
+Cerebrovascular disease,Sequelae of cerebrovascular disease,ICD-10,I69,I691,Sequelae of intracerebral haemorrhage,I691,0,0
+Cerebrovascular disease,Sequelae of cerebrovascular disease,ICD-10,I69,I692,Sequelae of other nontraumatic intracranial haemorrhage,I692,0,0
+Cerebrovascular disease,Sequelae of cerebrovascular disease,ICD-10,I69,I693,Sequelae of cerebral infarction,I693,0,0
+Cerebrovascular disease,Sequelae of cerebrovascular disease,ICD-10,I69,I694,"Sequelae of stroke, not specified as haemorrhage or infarction",I694,0,0
+Cerebrovascular disease,Sequelae of cerebrovascular disease,ICD-10,I69,I698,Sequelae of other and unspecified cerebrovascular diseases,I698,0,0
+Cerebrovascular disease,"Stroke, not specified as haemorrhage or infarction",ICD-10,I64,I64X,"Stroke, not specified as haemorrhage or infarction",I64X,0,0
+Infection - sepsis,Streptococcal sepsis,ICD-10,A40,A400,"Sepsis due to streptococcus, group A",A400,0,0
+Infection - sepsis,Streptococcal sepsis,ICD-10,A40,A401,"Sepsis due to streptococcus, group B",A401,0,0
+Infection - sepsis,Streptococcal sepsis,ICD-10,A40,A402,"Sepsis due to streptococcus, group D",A402,0,0
+Infection - sepsis,Streptococcal sepsis,ICD-10,A40,A403,Sepsis due to Streptococcus pneumoniae,A403,0,0
+Infection - sepsis,Streptococcal sepsis,ICD-10,A40,A408,Other streptococcal sepsis,A408,0,0
+Infection - sepsis,Streptococcal sepsis,ICD-10,A40,A409,"Streptococcal sepsis, unspecified",A409,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,A410,Sepsis due to Staphylococcus aureus,A410,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,A411,Sepsis due to other specified staphylococcus,A411,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,A412,Sepsis due to unspecified staphylococcus,A412,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,A413,Sepsis due to Haemophilus influenzae,A413,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,A414,Sepsis due to anaerobes,A414,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,A415,Sepsis due to other Gram-negative organisms,A415,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,A418,Other specified sepsis,A418,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,A419,"Sepsis, unspecified",A419,0,0
+Infection - candidiasis/zoster,Zoster [herpes zoster],ICD-10,B02,B020,Zoster encephalitis,B020,0,0
+Infection - candidiasis/zoster,Zoster [herpes zoster],ICD-10,B02,B021,Zoster meningitis,B021,0,0
+Infection - candidiasis/zoster,Zoster [herpes zoster],ICD-10,B02,B022,Zoster with other nervous system involvement,B022,0,0
+Infection - candidiasis/zoster,Zoster [herpes zoster],ICD-10,B02,B023,Zoster ocular disease,B023,0,0
+Infection - candidiasis/zoster,Zoster [herpes zoster],ICD-10,B02,B027,Disseminated zoster,B027,0,0
+Infection - candidiasis/zoster,Zoster [herpes zoster],ICD-10,B02,B028,Zoster with other complications,B028,0,0
+Infection - candidiasis/zoster,Zoster [herpes zoster],ICD-10,B02,B029,Zoster without complication,B029,0,0
+Infection - cellulitis,Cellulitis,ICD-10,L03,L030,Cellulitis of finger and toe,L030,0,0
+Infection - cellulitis,Cellulitis,ICD-10,L03,L031,Cellulitis of other parts of limb,L031,0,0
+Infection - cellulitis,Cellulitis,ICD-10,L03,L032,Cellulitis of face,L032,0,0
+Infection - cellulitis,Cellulitis,ICD-10,L03,L033,Cellulitis of trunk,L033,0,0
+Infection - cellulitis,Cellulitis,ICD-10,L03,L038,Cellulitis of other sites,L038,0,0
+Infection - cellulitis,Cellulitis,ICD-10,L03,L039,"Cellulitis, unspecified",L039,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A150,"Tuberculosis of lung, confirmed by sputum microscopy with or without culture",A150,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A151,"Tuberculosis of lung, confirmed by culture only",A151,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A152,"Tuberculosis of lung, confirmed histologically",A152,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A153,"Tuberculosis of lung, confirmed by unspecified means",A153,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A154,"Tuberculosis of intrathoracic lymph nodes, confirmed bacteriologically and histologically",A154,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A155,"Tuberculosis of larynx, trachea and bronchus, confirmed bacteriologically and histologically",A155,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A156,"Tuberculous pleurisy, confirmed bacteriologically and histologically",A156,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A157,"Primary respiratory tuberculosis, confirmed bacteriologically and histologically",A157,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A158,"Other respiratory tuberculosis, confirmed bacteriologically and histologically",A158,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,A159,"Respiratory tuberculosis unspecified, confirmed bacteriologically and histologically",A159,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A160,"Tuberculosis of lung, bacteriologically and histologically negative",A160,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A161,"Tuberculosis of lung, bacteriological and histological examination not done",A161,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A162,"Tuberculosis of lung, without mention of bacteriological or histological confirmation",A162,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A163,"Tuberculosis of intrathoracic lymph nodes, without mention of bacteriological or histological confirmation",A163,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A164,"Tuberculosis of larynx, trachea and bronchus, without mention of bacteriological or histological confirmation",A164,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A165,"Tuberculous pleurisy, without mention of bacteriological or histological confirmation",A165,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A167,Primary respiratory tuberculosis without mention of bacteriological or histological confirmation,A167,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A168,"Other respiratory tuberculosis, without mention of bacteriological or histological confirmation",A168,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,A169,"Respiratory tuberculosis unspecified, without mention of bacteriological or histological confirmation",A169,0,0
+Infection - respiratory tract,Tuberculosis of nervous system,ICD-10,A17,A170,Tuberculous meningitis,A170,0,0
+Infection - respiratory tract,Tuberculosis of nervous system,ICD-10,A17,A171,Meningeal tuberculoma,A171,0,0
+Infection - respiratory tract,Tuberculosis of nervous system,ICD-10,A17,A178,Other tuberculosis of nervous system,A178,0,0
+Infection - respiratory tract,Tuberculosis of nervous system,ICD-10,A17,A179,"Tuberculosis of nervous system, unspecified",A179,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A180,Tuberculosis of bones and joints,A180,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A181,Tuberculosis of genitourinary system,A181,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A182,Tuberculous peripheral lymphadenopathy,A182,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A183,"Tuberculosis of intestines, peritoneum and mesenteric glands",A183,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A184,Tuberculosis of skin and subcutaneous tissue,A184,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A185,Tuberculosis of eye,A185,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A186,Tuberculosis of ear,A186,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A187,Tuberculosis of adrenal glands,A187,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,A188,Tuberculosis of other specified organs,A188,0,0
+Infection - respiratory tract,Miliary tuberculosis,ICD-10,A19,A190,Acute miliary tuberculosis of a single specified site,A190,0,0
+Infection - respiratory tract,Miliary tuberculosis,ICD-10,A19,A191,Acute miliary tuberculosis of multiple sites,A191,0,0
+Infection - respiratory tract,Miliary tuberculosis,ICD-10,A19,A192,"Acute miliary tuberculosis, unspecified",A192,0,0
+Infection - respiratory tract,Miliary tuberculosis,ICD-10,A19,A198,Other miliary tuberculosis,A198,0,0
+Infection - respiratory tract,Miliary tuberculosis,ICD-10,A19,A199,"Miliary tuberculosis, unspecified",A199,0,0
+Infection - respiratory tract,Whooping cough,ICD-10,A37,A370,Whooping cough due to Bordetella pertussis,A370,0,0
+Infection - respiratory tract,Whooping cough,ICD-10,A37,A371,Whooping cough due to Bordetella parapertussis,A371,0,0
+Infection - respiratory tract,Whooping cough,ICD-10,A37,A378,Whooping cough due to other Bordetella species,A378,0,0
+Infection - respiratory tract,Whooping cough,ICD-10,A37,A379,"Whooping cough, unspecified",A379,0,0
+Infection - respiratory tract,Q fever,ICD-10,A78,A78X,Q fever,A78X,0,0
+Infection - respiratory tract,Pneumocystosis,ICD-10,B59,B59X,Pneumocystosis,B59X,0,0
+Infection - respiratory tract,Acute nasopharyngitis [common cold],ICD-10,J00,J00X,Acute nasopharyngitis [common cold],J00X,0,0
+Infection - respiratory tract,Acute sinusitis,ICD-10,J01,J010,Acute maxillary sinusitis,J010,0,0
+Infection - respiratory tract,Acute sinusitis,ICD-10,J01,J011,Acute frontal sinusitis,J011,0,0
+Infection - respiratory tract,Acute sinusitis,ICD-10,J01,J012,Acute ethmoidal sinusitis,J012,0,0
+Infection - respiratory tract,Acute sinusitis,ICD-10,J01,J013,Acute sphenoidal sinusitis,J013,0,0
+Infection - respiratory tract,Acute sinusitis,ICD-10,J01,J014,Acute pansinusitis,J014,0,0
+Infection - respiratory tract,Acute sinusitis,ICD-10,J01,J018,Other acute sinusitis,J018,0,0
+Infection - respiratory tract,Acute sinusitis,ICD-10,J01,J019,"Acute sinusitis, unspecified",J019,0,0
+Infection - respiratory tract,Acute pharyngitis,ICD-10,J02,J020,Streptococcal pharyngitis,J020,0,0
+Infection - respiratory tract,Acute pharyngitis,ICD-10,J02,J028,Acute pharyngitis due to other specified organisms,J028,0,0
+Infection - respiratory tract,Acute pharyngitis,ICD-10,J02,J029,"Acute pharyngitis, unspecified",J029,0,0
+Infection - respiratory tract,Acute tonsillitis,ICD-10,J03,J030,Streptococcal tonsillitis,J030,0,0
+Infection - respiratory tract,Acute tonsillitis,ICD-10,J03,J038,Acute tonsillitis due to other specified organisms,J038,0,0
+Infection - respiratory tract,Acute tonsillitis,ICD-10,J03,J039,"Acute tonsillitis, unspecified",J039,0,0
+Infection - respiratory tract,Acute laryngitis and tracheitis,ICD-10,J04,J040,Acute laryngitis,J040,0,0
+Infection - respiratory tract,Acute laryngitis and tracheitis,ICD-10,J04,J041,Acute tracheitis,J041,0,0
+Infection - respiratory tract,Acute laryngitis and tracheitis,ICD-10,J04,J042,Acute laryngotracheitis,J042,0,0
+Infection - respiratory tract,Acute obstructive laryngitis [croup] and epiglottitis,ICD-10,J05,J050,Acute obstructive laryngitis [croup],J050,0,0
+Infection - respiratory tract,Acute obstructive laryngitis [croup] and epiglottitis,ICD-10,J05,J051,Acute epiglottitis,J051,0,0
+Infection - respiratory tract,Acute upper respiratory infections of multiple and unspecified sites,ICD-10,J06,J060,Acute laryngopharyngitis,J060,0,0
+Infection - respiratory tract,Acute upper respiratory infections of multiple and unspecified sites,ICD-10,J06,J068,Other acute upper respiratory infections of multiple sites,J068,0,0
+Infection - respiratory tract,Acute upper respiratory infections of multiple and unspecified sites,ICD-10,J06,J069,"Acute upper respiratory infection, unspecified",J069,0,0
+Infection - respiratory tract,Influenza due to identified zoonotic or pandemic influenza virus,ICD-10,J09,J09X,Influenza due to identified zoonotic or pandemic influenza virus,J09X,0,0
+Infection - respiratory tract,Influenza due to identified seasonal influenza virus,ICD-10,J10,J100,"Influenza with pneumonia, seasonal influenza virus identified",J100,0,0
+Infection - respiratory tract,Influenza due to identified seasonal influenza virus,ICD-10,J10,J101,"Influenza with other respiratory manifestations, seasonal influenza virus identified",J101,0,0
+Infection - respiratory tract,Influenza due to identified seasonal influenza virus,ICD-10,J10,J108,"Influenza with other manifestations, seasonal influenza virus identified",J108,0,0
+Infection - respiratory tract,"Influenza, virus not identified",ICD-10,J11,J110,"Influenza with pneumonia, virus not identified",J110,0,0
+Infection - respiratory tract,"Influenza, virus not identified",ICD-10,J11,J111,"Influenza with other respiratory manifestations, virus not identified",J111,0,0
+Infection - respiratory tract,"Influenza, virus not identified",ICD-10,J11,J118,"Influenza with other manifestations, virus not identified",J118,0,0
+Infection - respiratory tract,"Viral pneumonia, not elsewhere classified",ICD-10,J12,J120,Adenoviral pneumonia,J120,0,0
+Infection - respiratory tract,"Viral pneumonia, not elsewhere classified",ICD-10,J12,J121,Respiratory syncytial virus pneumonia,J121,0,0
+Infection - respiratory tract,"Viral pneumonia, not elsewhere classified",ICD-10,J12,J122,Parainfluenza virus pneumonia,J122,0,0
+Infection - respiratory tract,"Viral pneumonia, not elsewhere classified",ICD-10,J12,J123,Human metapneumovirus pneumonia,J123,0,0
+Infection - respiratory tract,"Viral pneumonia, not elsewhere classified",ICD-10,J12,J128,Other viral pneumonia,J128,0,0
+Infection - respiratory tract,"Viral pneumonia, not elsewhere classified",ICD-10,J12,J129,"Viral pneumonia, unspecified",J129,0,0
+Infection - respiratory tract,Pneumonia due to Streptococcus pneumoniae,ICD-10,J13,J13X,Pneumonia due to Streptococcus pneumoniae,J13X,0,0
+Infection - respiratory tract,Pneumonia due to Haemophilus influenza,ICD-10,J14,J14X,Pneumonia due to Haemophilus influenzae,J14X,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J150,Pneumonia due to Klebsiella pneumoniae,J150,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J151,Pneumonia due to Pseudomonas,J151,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J152,Pneumonia due to staphylococcus,J152,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J153,"Pneumonia due to streptococcus, group B",J153,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J154,Pneumonia due to other streptococci,J154,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J155,Pneumonia due to Escherichia coli,J155,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J156,Pneumonia due to other Gram-negative bacteria,J156,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J157,Pneumonia due to Mycoplasma pneumoniae,J157,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J158,Other bacterial pneumonia,J158,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,J159,"Bacterial pneumonia, unspecified",J159,0,0
+Infection - respiratory tract,"Pneumonia due to other infectious organisms, not elsewhere classified",ICD-10,J16,J160,Chlamydial pneumonia,J160,0,0
+Infection - respiratory tract,"Pneumonia due to other infectious organisms, not elsewhere classified",ICD-10,J16,J168,Pneumonia due to other specified infectious organisms,J168,0,0
+Infection - respiratory tract,Pneumonia in diseases classified elsewhere,ICD-10,J17,J170,Pneumonia in bacterial diseases classified elsewhere,J170,0,0
+Infection - respiratory tract,Pneumonia in diseases classified elsewhere,ICD-10,J17,J171,Pneumonia in viral diseases classified elsewhere,J171,0,0
+Infection - respiratory tract,Pneumonia in diseases classified elsewhere,ICD-10,J17,J172,Pneumonia in mycoses,J172,0,0
+Infection - respiratory tract,Pneumonia in diseases classified elsewhere,ICD-10,J17,J173,Pneumonia in parasitic diseases,J173,0,0
+Infection - respiratory tract,Pneumonia in diseases classified elsewhere,ICD-10,J17,J178,Pneumonia in other diseases classified elsewhere,J178,0,0
+Infection - respiratory tract,"Pneumonia, organism unspecified",ICD-10,J18,J180,"Bronchopneumonia, unspecified",J180,0,0
+Infection - respiratory tract,"Pneumonia, organism unspecified",ICD-10,J18,J181,"Lobar pneumonia, unspecified",J181,0,0
+Infection - respiratory tract,"Pneumonia, organism unspecified",ICD-10,J18,J182,"Hypostatic pneumonia, unspecified",J182,0,0
+Infection - respiratory tract,"Pneumonia, organism unspecified",ICD-10,J18,J188,"Other pneumonia, organism unspecified",J188,0,0
+Infection - respiratory tract,"Pneumonia, organism unspecified",ICD-10,J18,J189,"Pneumonia, unspecified",J189,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J200,Acute bronchitis due to Mycoplasma pneumoniae,J200,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J201,Acute bronchitis due to Haemophilus influenzae,J201,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J202,Acute bronchitis due to streptococcus,J202,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J203,Acute bronchitis due to coxsackievirus,J203,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J204,Acute bronchitis due to parainfluenza virus,J204,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J205,Acute bronchitis due to respiratory syncytial virus,J205,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J206,Acute bronchitis due to rhinovirus,J206,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J207,Acute bronchitis due to echovirus,J207,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J208,Acute bronchitis due to other specified organisms,J208,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,J209,"Acute bronchitis, unspecified",J209,0,0
+Infection - respiratory tract,Acute bronchiolitis,ICD-10,J21,J210,Acute bronchiolitis due to respiratory syncytial virus,J210,0,0
+Infection - respiratory tract,Acute bronchiolitis,ICD-10,J21,J211,Acute bronchiolitis due to human metapneumovirus,J211,0,0
+Infection - respiratory tract,Acute bronchiolitis,ICD-10,J21,J218,Acute bronchiolitis due to other specified organisms,J218,0,0
+Infection - respiratory tract,Acute bronchiolitis,ICD-10,J21,J219,"Acute bronchiolitis, unspecified",J219,0,0
+Infection - respiratory tract,Unspecified acute lower respiratory infection,ICD-10,J22,J22X,Unspecified acute lower respiratory infection,J22X,0,0
+Infection - respiratory tract,"Chronic rhinitis, nasopharyngitis and pharyngitis",ICD-10,J31,J310,Chronic rhinitis,J310,0,0
+Infection - respiratory tract,"Chronic rhinitis, nasopharyngitis and pharyngitis",ICD-10,J31,J311,Chronic nasopharyngitis,J311,0,0
+Infection - respiratory tract,"Chronic rhinitis, nasopharyngitis and pharyngitis",ICD-10,J31,J312,Chronic pharyngitis,J312,0,0
+Infection - respiratory tract,Chronic sinusitis,ICD-10,J32,J320,Chronic maxillary sinusitis,J320,0,0
+Infection - respiratory tract,Chronic sinusitis,ICD-10,J32,J321,Chronic frontal sinusitis,J321,0,0
+Infection - respiratory tract,Chronic sinusitis,ICD-10,J32,J322,Chronic ethmoidal sinusitis,J322,0,0
+Infection - respiratory tract,Chronic sinusitis,ICD-10,J32,J323,Chronic sphenoidal sinusitis,J323,0,0
+Infection - respiratory tract,Chronic sinusitis,ICD-10,J32,J324,Chronic pansinusitis,J324,0,0
+Infection - respiratory tract,Chronic sinusitis,ICD-10,J32,J328,Other chronic sinusitis,J328,0,0
+Infection - respiratory tract,Chronic sinusitis,ICD-10,J32,J329,"Chronic sinusitis, unspecified",J329,0,0
+Infection - respiratory tract,Peritonsillar abscess,ICD-10,J36,J36X,Peritonsillar abscess,J36X,0,0
+Infection - respiratory tract,Pneumoconiosis associated with tuberculosis,ICD-10,J65,J65X,Pneumoconiosis associated with tuberculosis,J65X,0,0
+Infection - respiratory tract,Abscess of lung and mediastinum,ICD-10,J85,J850,Gangrene and necrosis of lung,J850,0,0
+Infection - respiratory tract,Abscess of lung and mediastinum,ICD-10,J85,J851,Abscess of lung with pneumonia,J851,0,0
+Infection - respiratory tract,Abscess of lung and mediastinum,ICD-10,J85,J852,Abscess of lung without pneumonia,J852,0,0
+Infection - respiratory tract,Abscess of lung and mediastinum,ICD-10,J85,J853,Abscess of mediastinum,J853,0,0
+Infection - respiratory tract,Pyothorax,ICD-10,J86,J860,Pyothorax with fistula,J860,0,0
+Infection - respiratory tract,Pyothorax,ICD-10,J86,J869,Pyothorax without fistula,J869,0,0
+Avascular necrosis of the hip,Core decompression of head of femur,OPCS-4,NA,W301,Application of external fixation to bone NEC,W301,1,0
+Avascular necrosis of the hip,Drilling of head of femur,OPCS-4,NA,W302,Adjustment to external fixation of bone NEC,W302,1,0
+Avascular necrosis of the hip,Forage of head of femur,OPCS-4,NA,W303,Removal of external fixation from bone NEC,W303,1,0
+Avascular necrosis of the hip,Other specified operations on head of femur,OPCS-4,NA,W308,Other specified other external fixation of bone,W308,1,0
+Avascular necrosis of the hip,Unspecified operation on head of femur,OPCS-4,NA,W309,Unspecified other external fixation of bone,W309,1,0
+Avascular necrosis of the hip,Bone graft to head of femur,OPCS-4,NA,W311,Inlay autograft to cortex of bone,W311,1,0
+Avascular necrosis of the hip,Other specified reconstruction of head of femur,OPCS-4,NA,W318,Other specified other autograft of bone,W318,1,0
+Avascular necrosis of the hip,Unspecified reconstruction of head of femur,OPCS-4,NA,W319,Unspecified other autograft of bone,W319,1,0
+Cataract,Simple linear extraction of lens,OPCS-4,NA,C711,Simple linear extraction of lens,C711,1,0
+Cataract,Phacoemulsification of lens,OPCS-4,NA,C712,Phacoemulsification of lens,C712,1,0
+Cataract,Aspiration of lens,OPCS-4,NA,C713,Aspiration of lens,C713,1,0
+Cataract,Other specified extracapsular extraction of lens,OPCS-4,NA,C718,Other specified extracapsular extraction of lens,C718,1,0
+Cataract,Unspecified extracapsular extraction of lens,OPCS-4,NA,C719,Unspecified extracapsular extraction of lens,C719,1,0
+Cataract,Forceps extraction of lens,OPCS-4,NA,C721,Forceps extraction of lens,C721,1,0
+Cataract,Suction extraction of lens,OPCS-4,NA,C722,Suction extraction of lens,C722,1,0
+Cataract,Cryoextraction of lens,OPCS-4,NA,C723,Cryoextraction of lens,C723,1,0
+Cataract,Other specified intracapsular extraction of lens,OPCS-4,NA,C728,Other specified intracapsular extraction of lens,C728,1,0
+Cataract,Unspecified intracapsular extraction of lens,OPCS-4,NA,C729,Unspecified intracapsular extraction of lens,C729,1,0
+Cataract,Membranectomy of lens,OPCS-4,NA,C731,Membranectomy of lens,C731,1,0
+Cataract,Capsulotomy of anterior lens capsule,OPCS-4,NA,C732,Capsulotomy of anterior lens capsule,C732,1,0
+Cataract,Capsulotomy of posterior lens capsule,OPCS-4,NA,C733,Capsulotomy of posterior lens capsule,C733,1,0
+Cataract,Capsulotomy of lens NEC,OPCS-4,NA,C734,Capsulotomy of lens NEC,C734,1,0
+Cataract,Other specified incision of capsule of lens,OPCS-4,NA,C738,Other specified incision of capsule of lens,C738,1,0
+Cataract,Unspecified incision of capsule of lens,OPCS-4,NA,C739,Unspecified incision of capsule of lens,C739,1,0
+Cataract,Curettage of lens,OPCS-4,NA,C741,Curettage of lens,C741,1,0
+Cataract,Discission of cataract,OPCS-4,NA,C742,Discission of cataract,C742,1,0
+Cataract,Mechanical lensectomy,OPCS-4,NA,C743,Mechanical lensectomy,C743,1,0
+Cataract,Other specified other extraction of lens,OPCS-4,NA,C748,Other specified other extraction of lens,C748,1,0
+Cataract,Unspecified other extraction of lens,OPCS-4,NA,C749,Unspecified other extraction of lens,C749,1,0
+Cataract,Insertion of prosthetic replacement for lens NEC,OPCS-4,NA,C751,Insertion of prosthetic replacement for lens NEC,C751,1,0
+Cataract,Revision of prosthetic replacement for lens,OPCS-4,NA,C752,Revision of prosthetic replacement for lens,C752,1,0
+Cataract,Removal of prosthetic replacement for lens,OPCS-4,NA,C753,Removal of prosthetic replacement for lens,C753,1,0
+Cataract,Insertion of prosthetic replacement for lens using suture fixation,OPCS-4,NA,C754,Insertion of prosthetic replacement for lens using suture fixation,C754,1,0
+Cataract,Other specified prosthesis of lens,OPCS-4,NA,C758,Other specified prosthesis of lens,C758,1,0
+Cataract,Unspecified prosthesis of lens,OPCS-4,NA,C759,Unspecified prosthesis of lens,C759,1,0
+Cataract,Capsulectomy,OPCS-4,NA,C771,Capsulectomy,C771,1,0
+Cataract,Couching of lens,OPCS-4,NA,C772,Couching of lens,C772,1,0
+Cataract,Insertion of capsule tension ring,OPCS-4,NA,C776,Insertion of capsule tension ring,C776,1,0
+Cataract,Other specified other operations on lens,OPCS-4,NA,C778,Other specified other operations on lens,C778,1,0
+Cataract,Unspecified other operations on lens,OPCS-4,NA,C779,Unspecified other operations on lens,C779,1,0
+Peripheral arterial disease,Percutaneous transluminal angioplasty of iliac artery,OPCS-4,NA,L541,Percutaneous transluminal angioplasty of iliac artery,L541,0,1
+Peripheral arterial disease,Percutaneous transluminal embolectomy of iliac artery,OPCS-4,NA,L542,Percutaneous transluminal embolectomy of iliac artery,L542,0,1
+Peripheral arterial disease,Percutaneous transluminal insertion of stent into iliac artery,OPCS-4,NA,L544,Percutaneous transluminal insertion of stent into iliac artery,L544,0,1
+Peripheral arterial disease,Other specified transluminal operations on iliac artery,OPCS-4,NA,L548,Other specified transluminal operations on iliac artery,L548,0,1
+Peripheral arterial disease,Unspecified transluminal operations on iliac artery,OPCS-4,NA,L549,Unspecified transluminal operations on iliac artery,L549,0,1
+Peripheral arterial disease,Percutaneous transluminal angioplasty of femoral artery,OPCS-4,NA,L631,Percutaneous transluminal angioplasty of femoral artery,L631,0,1
+Peripheral arterial disease,Percutaneous transluminal embolectomy of femoral artery,OPCS-4,NA,L632,Percutaneous transluminal embolectomy of femoral artery,L632,0,1
+Peripheral arterial disease,Percutaneous transluminal embolisation of femoral artery,OPCS-4,NA,L633,Percutaneous transluminal embolisation of femoral artery,L633,0,1
+Peripheral arterial disease,Percutaneous transluminal insertion of stent into femoral artery,OPCS-4,NA,L635,Percutaneous transluminal insertion of stent into femoral artery,L635,0,1
+Peripheral arterial disease,Other specified,OPCS-4,NA,L638,Other specified transluminal operations on femoral artery,L638,0,1
+Peripheral arterial disease,Unspecified,OPCS-4,NA,L639,Unspecified transluminal operations on femoral artery,L639,0,1
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W061,Total excision of cervical rib,W061,1,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W062,Total excision of rib NEC,W062,1,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W063,Total excision of patella,W063,1,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W064,Total excision of sesamoid bone NEC,W064,1,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W065,Total excision of bone of foot NEC,W065,1,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W066,Total excision of coccyx,W066,1,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W067,Total excision of pelvic bones,W067,1,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W068,Other specified total excision of bone,W068,1,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,W069,Unspecified total excision of bone,W069,1,0
+Avascular necrosis of the hip,Other division of bone of hip,OPCS-4,W07,W071,Excision of cross union of bone,W071,1,0
+Avascular necrosis of the hip,Other division of bone of hip,OPCS-4,W07,W072,Excision of periarticular ectopic bone,W072,1,0
+Avascular necrosis of the hip,Other division of bone of hip,OPCS-4,W07,W073,Excision of intramuscular ectopic bone,W073,1,0
+Avascular necrosis of the hip,Other division of bone of hip,OPCS-4,W07,W078,Other specified excision of ectopic bone,W078,1,0
+Avascular necrosis of the hip,Other division of bone of hip,OPCS-4,W07,W079,Unspecified excision of ectopic bone,W079,1,0
+Avascular necrosis of the hip,Primary total prosthetic replacement of hip joint using cement,OPCS-4,W37,W371,Primary total prosthetic replacement of hip joint using cement,W371,1,0
+Avascular necrosis of the hip,Primary total prosthetic replacement of hip joint using cement,OPCS-4,W37,W372,Conversion to total prosthetic replacement of hip joint using cement,W372,1,0
+Avascular necrosis of the hip,Primary total prosthetic replacement of hip joint using cement,OPCS-4,W37,W373,Revision of total prosthetic replacement of hip joint using cement,W373,1,0
+Avascular necrosis of the hip,Primary total prosthetic replacement of hip joint using cement,OPCS-4,W37,W374,Revision of one component of total prosthetic replacement of hip joint using cement,W374,1,0
+Avascular necrosis of the hip,Primary total prosthetic replacement of hip joint using cement,OPCS-4,W37,W378,Other specified total prosthetic replacement of hip joint using cement,W378,1,0
+Avascular necrosis of the hip,Primary total prosthetic replacement of hip joint using cement,OPCS-4,W37,W379,Unspecified total prosthetic replacement of hip joint using cement,W379,1,0
+Avascular necrosis of the hip,Primary total prosthetic replacement of hip joint using cement,OPCS-4,W37,W370,Conversion from previous cemented total prosthetic replacement of hip joint,W370,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, not using cement",OPCS-4,W38,W381,Primary total prosthetic replacement of hip joint not using cement,W381,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, not using cement",OPCS-4,W38,W382,Conversion to total prosthetic replacement of hip joint not using cement,W382,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, not using cement",OPCS-4,W38,W383,Revision of total prosthetic replacement of hip joint not using cement,W383,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, not using cement",OPCS-4,W38,W384,Revision of one component of total prosthetic replacement of hip joint not using cement,W384,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, not using cement",OPCS-4,W38,W388,Other specified total prosthetic replacement of hip joint not using cement,W388,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, not using cement",OPCS-4,W38,W389,Unspecified total prosthetic replacement of hip joint not using cement,W389,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, not using cement",OPCS-4,W38,W380,Conversion from previous uncemented total prosthetic replacement of hip joint,W380,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W391,Primary total prosthetic replacement of hip joint NEC,W391,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W392,Conversion to total prosthetic replacement of hip joint NEC,W392,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W393,Revision of total prosthetic replacement of hip joint NEC,W393,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W394,Attention to total prosthetic replacement of hip joint NEC,W394,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W395,Revision of one component of total prosthetic replacement of hip joint NEC,W395,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W396,Closed reduction of dislocated total prosthetic replacement of hip joint,W396,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W398,Other specified other total prosthetic replacement of hip joint,W398,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W399,Unspecified other total prosthetic replacement of hip joint,W399,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,W390,Conversion from previous total prosthetic replacement of hip joint NEC,W390,1,0
+Avascular necrosis of the hip,Primary prosthetic replacement of head of femur using cement,OPCS-4,W40,W401,Primary total prosthetic replacement of knee joint using cement,W401,1,0
+Avascular necrosis of the hip,Primary prosthetic replacement of head of femur using cement,OPCS-4,W40,W402,Conversion to total prosthetic replacement of knee joint using cement,W402,1,0
+Avascular necrosis of the hip,Primary prosthetic replacement of head of femur using cement,OPCS-4,W40,W403,Revision of total prosthetic replacement of knee joint using cement,W403,1,0
+Avascular necrosis of the hip,Primary prosthetic replacement of head of femur using cement,OPCS-4,W40,W404,Revision of one component of total prosthetic replacement of knee joint using cement,W404,1,0
+Avascular necrosis of the hip,Primary prosthetic replacement of head of femur using cement,OPCS-4,W40,W408,Other specified total prosthetic replacement of knee joint using cement,W408,1,0
+Avascular necrosis of the hip,Primary prosthetic replacement of head of femur using cement,OPCS-4,W40,W409,Unspecified total prosthetic replacement of knee joint using cement,W409,1,0
+Avascular necrosis of the hip,Primary prosthetic replacement of head of femur using cement,OPCS-4,W40,W400,Conversion from previous cemented total prosthetic replacement of knee joint,W400,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, not using cement",OPCS-4,W41,W411,Primary total prosthetic replacement of knee joint not using cement,W411,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, not using cement",OPCS-4,W41,W412,Conversion to total prosthetic replacement of knee joint not using cement,W412,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, not using cement",OPCS-4,W41,W413,Revision of total prosthetic replacement of knee joint not using cement,W413,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, not using cement",OPCS-4,W41,W414,Revision of one component of total prosthetic replacement of knee joint not using cement,W414,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, not using cement",OPCS-4,W41,W418,Other specified total prosthetic replacement of knee joint not using cement,W418,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, not using cement",OPCS-4,W41,W419,Unspecified total prosthetic replacement of knee joint not using cement,W419,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, not using cement",OPCS-4,W41,W410,Conversion from previous uncemented total prosthetic replacement of knee joint,W410,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W421,Primary total prosthetic replacement of knee joint NEC,W421,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W422,Conversion to total prosthetic replacement of knee joint NEC,W422,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W423,Revision of total prosthetic replacement of knee joint NEC,W423,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W424,Attention to total prosthetic replacement of knee joint NEC,W424,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W425,Revision of one component of total prosthetic replacement of knee joint NEC,W425,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W426,Arthrolysis of total prosthetic replacement of knee joint,W426,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W428,Other specified other total prosthetic replacement of knee joint,W428,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W429,Unspecified other total prosthetic replacement of knee joint,W429,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,W420,Conversion from previous total prosthetic replacement of knee joint NEC,W420,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,W511,Primary prosthetic replacement of head of humerus NEC,W511,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,W512,Conversion to prosthetic replacement of head of humerus NEC,W512,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,W513,Revision of prosthetic replacement of head of humerus NEC,W513,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,W514,Attention to prosthetic replacement of head of humerus NEC,W514,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,W515,Resurfacing hemiarthroplasty of head of humerus NEC,W515,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,W518,Other specified other prosthetic replacement of head of humerus,W518,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,W519,Unspecified other prosthetic replacement of head of humerus,W519,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,W510,Conversion from previous prosthetic replacement of head of humerus NEC,W510,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, not using cement",OPCS-4,W52,W521,Primary prosthetic replacement of articulation of bone using cement NEC,W521,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, not using cement",OPCS-4,W52,W522,Conversion to prosthetic replacement of articulation of bone using cement NEC,W522,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, not using cement",OPCS-4,W52,W523,Revision of prosthetic replacement of articulation of bone using cement NEC,W523,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, not using cement",OPCS-4,W52,W528,Other specified prosthetic replacement of articulation of other bone using cement,W528,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, not using cement",OPCS-4,W52,W529,Unspecified prosthetic replacement of articulation of other bone using cement,W529,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, not using cement",OPCS-4,W52,W520,Conversion from previous cemented prosthetic replacement of articulation of bone NEC,W520,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, unspecified fixation",OPCS-4,W53,W531,Primary prosthetic replacement of articulation of bone not using cement NEC,W531,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, unspecified fixation",OPCS-4,W53,W532,Conversion to prosthetic replacement of articulation of bone not using cement NEC,W532,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, unspecified fixation",OPCS-4,W53,W533,Revision of prosthetic replacement of articulation of bone not using cement NEC,W533,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, unspecified fixation",OPCS-4,W53,W538,Other specified prosthetic replacement of articulation of other bone not using cement,W538,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, unspecified fixation",OPCS-4,W53,W539,Unspecified prosthetic replacement of articulation of other bone not using cement,W539,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, unspecified fixation",OPCS-4,W53,W530,Conversion from previous uncemented prosthetic replacement of articulation of bone NEC,W530,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,W031,Excision of heads of multiple lesser metatarsals,W031,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,W032,Osteotomy of multiple metatarsals,W032,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,W033,Total correction of claw toe,W033,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,W034,Transfer of extensor hallucis longus tendon to head of first metatarsal and fusion of interphalangeal joints,W034,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,W035,Localised fusion of joints of midfoot and forefoot,W035,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,W036,Osteotomy of multiple metatarsals and fixation HFQ,W036,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,W038,Other specified complex reconstruction of forefoot,W038,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,W039,Unspecified complex reconstruction of forefoot,W039,1,0
+Avascular necrosis of the hip,Excision of acetabulum,OPCS-4,W04,W041,Localised fusion of joints of hindfoot,W041,1,0
+Avascular necrosis of the hip,Excision of acetabulum,OPCS-4,W04,W042,Triple fusion of joints of hindfoot,W042,1,0
+Avascular necrosis of the hip,Excision of acetabulum,OPCS-4,W04,W043,Subtalar fusion of joints of hindfoot,W043,1,0
+Avascular necrosis of the hip,Excision of acetabulum,OPCS-4,W04,W044,Stripping of muscle from os calcis,W044,1,0
+Avascular necrosis of the hip,Excision of acetabulum,OPCS-4,W04,W045,Release of medial soft tissue of hindfoot and excision of lateral wedge of os calcis and fusion of os calcis,W045,1,0
+Avascular necrosis of the hip,Excision of acetabulum,OPCS-4,W04,W048,Other specified complex reconstruction of hindfoot,W048,1,0
+Avascular necrosis of the hip,Excision of acetabulum,OPCS-4,W04,W049,Unspecified complex reconstruction of hindfoot,W049,1,0
+Avascular necrosis of the hip,Other excision of hip joint,OPCS-4,W05,W051,Articulated prosthetic replacement of bone,W051,1,0
+Avascular necrosis of the hip,Other excision of hip joint,OPCS-4,W05,W052,Implantation massive endoprosthetic replacement of bone,W052,1,0
+Avascular necrosis of the hip,Other excision of hip joint,OPCS-4,W05,W053,Implantation endoprosthetic replacement of bone NEC,W053,1,0
+Avascular necrosis of the hip,Other excision of hip joint,OPCS-4,W05,W054,Attention to massive endoprosthesis of bone,W054,1,0
+Avascular necrosis of the hip,Other excision of hip joint,OPCS-4,W05,W055,Attention to endoprosthesis of bone NEC,W055,1,0
+Avascular necrosis of the hip,Other excision of hip joint,OPCS-4,W05,W058,Other specified prosthetic replacement of bone,W058,1,0
+Avascular necrosis of the hip,Other excision of hip joint,OPCS-4,W05,W059,Unspecified prosthetic replacement of bone,W059,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,L501,Emergency bypass of common iliac artery by anastomosis of aorta to common iliac artery NEC,L501,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,L502,Emergency bypass of iliac artery by anastomosis of aorta to external iliac artery NEC,L502,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,L503,Emergency bypass of artery of leg by anastomosis of aorta to common femoral artery NEC,L503,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,L504,Emergency bypass of artery of leg by anastomosis of aorta to deep femoral artery NEC,L504,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,L505,Emergency bypass of iliac artery by anastomosis of iliac artery to iliac artery NEC,L505,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,L506,Emergency bypass of artery of leg by anastomosis of iliac artery to femoral artery NEC,L506,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,L508,Other specified other emergency bypass of iliac artery,L508,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,L509,Unspecified other emergency bypass of iliac artery,L509,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,L511,Bypass of common iliac artery by anastomosis of aorta to common iliac artery NEC,L511,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,L512,Bypass of iliac artery by anastomosis of aorta to external iliac artery NEC,L512,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,L513,Bypass of artery of leg by anastomosis of aorta to common femoral artery NEC,L513,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,L514,Bypass of artery of leg by anastomosis of aorta to deep femoral artery NEC,L514,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,L515,Bypass of iliac artery by anastomosis of iliac artery to iliac artery NEC,L515,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,L516,Bypass of artery of leg by anastomosis of iliac artery to femoral artery NEC,L516,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,L518,Other specified other bypass of iliac artery,L518,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,L519,Unspecified other bypass of iliac artery,L519,1,0
+Peripheral arterial disease,Reconstruction of iliac artery,OPCS-4,L52,L521,Endarterectomy of iliac artery and patch repair of iliac artery,L521,1,0
+Peripheral arterial disease,Reconstruction of iliac artery,OPCS-4,L52,L522,Endarterectomy of iliac artery NEC,L522,1,0
+Peripheral arterial disease,Reconstruction of iliac artery,OPCS-4,L52,L528,Other specified reconstruction of iliac artery,L528,1,0
+Peripheral arterial disease,Reconstruction of iliac artery,OPCS-4,L52,L529,Unspecified reconstruction of iliac artery,L529,1,0
+Peripheral arterial disease,Other open operations on iliac artery,OPCS-4,L53,L531,Repair of iliac artery NEC,L531,1,0
+Peripheral arterial disease,Other open operations on iliac artery,OPCS-4,L53,L532,Open embolectomy of iliac artery,L532,1,0
+Peripheral arterial disease,Other open operations on iliac artery,OPCS-4,L53,L533,Operations on aneurysm of iliac artery NEC,L533,1,0
+Peripheral arterial disease,Other open operations on iliac artery,OPCS-4,L53,L538,Other specified other open operations on iliac artery,L538,1,0
+Peripheral arterial disease,Other open operations on iliac artery,OPCS-4,L53,L539,Unspecified other open operations on iliac artery,L539,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L561,Emergency replacement of aneurysmal femoral artery by anastomosis of femoral artery to femoral artery,L561,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L562,Emergency replacement of aneurysmal femoral artery by anastomosis of femoral artery to popliteal artery using prosthesis,L562,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L563,Emergency replacement of aneurysmal femoral artery by anastomosis of femoral artery to popliteal artery using vein graft,L563,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L564,Emergency replacement of aneurysmal femoral artery by anastomosis of femoral artery to tibial artery using prosthesis,L564,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L565,Emergency replacement of aneurysmal femoral artery by anastomosis of femoral artery to tibial artery using vein graft,L565,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L566,Emergency replacement of aneurysmal femoral artery by anastomosis of femoral artery to peroneal artery using prosthesis,L566,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L567,Emergency replacement of aneurysmal femoral artery by anastomosis of femoral artery to peroneal artery using vein graft,L567,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L568,Other specified emergency replacement of aneurysmal femoral artery,L568,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,L569,Unspecified emergency replacement of aneurysmal femoral artery,L569,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L571,Replacement of aneurysmal femoral artery by anastomosis of femoral artery to femoral artery NEC,L571,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L572,Replacement of aneurysmal femoral artery by anastomosis of femoral artery to popliteal artery using prosthesis NEC,L572,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L573,Replacement of aneurysmal femoral artery by anastomosis of femoral artery to popliteal artery using vein graft NEC,L573,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L574,Replacement of aneurysmal femoral artery by anastomosis of femoral artery to tibial artery using prosthesis NEC,L574,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L575,Replacement of aneurysmal femoral artery by anastomosis of femoral artery to tibial artery using vein graft NEC,L575,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L576,Replacement of aneurysmal femoral artery by anastomosis of femoral artery to peroneal artery using prosthesis NEC,L576,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L577,Replacement of aneurysmal femoral artery by anastomosis of femoral artery to peroneal artery using vein graft NEC,L577,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L578,Other specified other replacement of aneurysmal femoral artery,L578,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,L579,Unspecified other replacement of aneurysmal femoral artery,L579,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L581,Emergency bypass of femoral artery by anastomosis of femoral artery to femoral artery NEC,L581,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L582,Emergency bypass of femoral artery by anastomosis of femoral artery to popliteal artery using prosthesis NEC,L582,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L583,Emergency bypass of femoral artery by anastomosis of femoral artery to popliteal artery using vein graft NEC,L583,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L584,Emergency bypass of femoral artery by anastomosis of femoral artery to tibial artery using prosthesis NEC,L584,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L585,Emergency bypass of femoral artery by anastomosis of femoral artery to tibial artery using vein graft NEC,L585,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L586,Emergency bypass of femoral artery by anastomosis of femoral artery to peroneal artery using prosthesis NEC,L586,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L587,Emergency bypass of femoral artery by anastomosis of femoral artery to peroneal artery using vein graft NEC,L587,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L588,Other specified other emergency bypass of femoral artery,L588,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,L589,Unspecified other emergency bypass of femoral artery,L589,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L591,Bypass of femoral artery by anastomosis of femoral artery to femoral artery NEC,L591,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L592,Bypass of femoral artery by anastomosis of femoral artery to popliteal artery using prosthesis NEC,L592,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L593,Bypass of femoral artery by anastomosis of femoral artery to popliteal artery using vein graft NEC,L593,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L594,Bypass of femoral artery by anastomosis of femoral artery to tibial artery using prosthesis NEC,L594,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L595,Bypass of femoral artery by anastomosis of femoral artery to tibial artery using vein graft NEC,L595,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L596,Bypass of femoral artery by anastomosis of femoral artery to peroneal artery using prosthesis NEC,L596,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L597,Bypass of femoral artery by anastomosis of femoral artery to peroneal artery using vein graft NEC,L597,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L598,Other specified other bypass of femoral artery,L598,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,L599,Unspecified other bypass of femoral artery,L599,1,0
+Peripheral arterial disease,Reconstruction of femoral artery,OPCS-4,L60,L601,Endarterectomy of femoral artery and patch repair of femoral artery,L601,1,0
+Peripheral arterial disease,Reconstruction of femoral artery,OPCS-4,L60,L602,Endarterectomy of femoral artery NEC,L602,1,0
+Peripheral arterial disease,Reconstruction of femoral artery,OPCS-4,L60,L603,Profundoplasty of femoral artery and patch repair of deep femoral artery,L603,1,0
+Peripheral arterial disease,Reconstruction of femoral artery,OPCS-4,L60,L604,Profundoplasty of femoral artery NEC,L604,1,0
+Peripheral arterial disease,Reconstruction of femoral artery,OPCS-4,L60,L608,Other specified reconstruction of femoral artery,L608,1,0
+Peripheral arterial disease,Reconstruction of femoral artery,OPCS-4,L60,L609,Unspecified reconstruction of femoral artery,L609,1,0
+Peripheral arterial disease,Other open operations on femoral artery,OPCS-4,L62,L621,Repair of femoral artery NEC,L621,1,0
+Peripheral arterial disease,Other open operations on femoral artery,OPCS-4,L62,L622,Open embolectomy of femoral artery,L622,1,0
+Peripheral arterial disease,Other open operations on femoral artery,OPCS-4,L62,L623,Ligation of aneurysm of popliteal artery,L623,1,0
+Peripheral arterial disease,Other open operations on femoral artery,OPCS-4,L62,L624,Operations on aneurysm of femoral artery NEC,L624,1,0
+Peripheral arterial disease,Other open operations on femoral artery,OPCS-4,L62,L628,Other specified other open operations on femoral artery,L628,1,0
+Peripheral arterial disease,Other open operations on femoral artery,OPCS-4,L62,L629,Unspecified other open operations on femoral artery,L629,1,0
+Peripheral arterial disease,Revision of reconstruction of artery,OPCS-4,L65,L651,Revision of reconstruction involving aorta,L651,1,0
+Peripheral arterial disease,Revision of reconstruction of artery,OPCS-4,L65,L652,Revision of reconstruction involving iliac artery,L652,1,0
+Peripheral arterial disease,Revision of reconstruction of artery,OPCS-4,L65,L653,Revision of reconstruction involving femoral artery,L653,1,0
+Peripheral arterial disease,Revision of reconstruction of artery,OPCS-4,L65,L658,Other specified revision of reconstruction of artery,L658,1,0
+Peripheral arterial disease,Revision of reconstruction of artery,OPCS-4,L65,L659,Unspecified revision of reconstruction of artery,L659,1,0
+Avascular necrosis of the hip,Adult osteonecrosis,ICD-10,M87,NA,Adult osteonecrosis,M87,1,0
+Cataract,Senile cataract,ICD-10,H25,NA,Senile cataract,H25,1,0
+Cataract,Cataract and other disorders of lens in diseases classified elsewhere,ICD-10,H28,NA,Cataract and other disorders of lens in diseases classified elsewhere,H28,1,0
+Fracture/Osteoporosis,Osteoporosis with pathological fracture,ICD-10,M80,NA,Osteoporosis with pathological fracture,M80,0,0
+Fracture/Osteoporosis,Fracture of neck,ICD-10,S12,NA,Fracture of neck,S12,0,0
+Fracture/Osteoporosis,"Fracture of rib(s), sternum and thoracic spine",ICD-10,S22,NA,"Fracture of rib(s), sternum and thoracic spine",S22,0,0
+Fracture/Osteoporosis,Fracture of lumbar spine and pelvis,ICD-10,S32,NA,Fracture of lumbar spine and pelvis,S32,0,0
+Fracture/Osteoporosis,Fracture of shoulder and upper arm,ICD-10,S42,NA,Fracture of shoulder and upper arm,S42,0,0
+Fracture/Osteoporosis,Fracture of forearm  ,ICD-10,S52,NA,Fracture of forearm  ,S52,0,0
+Fracture/Osteoporosis,Fracture at wrist and hand level,ICD-10,S62,NA,Fracture at wrist and hand level,S62,0,0
+Fracture/Osteoporosis,Fracture of femur,ICD-10,S72,NA,Fracture of femur,S72,0,0
+Fracture/Osteoporosis,"Fracture of lower leg, including ankle",ICD-10,S82,NA,"Fracture of lower leg, including ankle",S82,0,0
+Fracture/Osteoporosis,"Fracture of foot, except ankle",ICD-10,S92,NA,"Fracture of foot, except ankle",S92,0,0
+Fracture/Osteoporosis,Fractures involving multiple body regions,ICD-10,T02,NA,Fractures involving multiple body regions,T02,0,0
+Fracture/Osteoporosis,Osteoporosis in diseases classified elsewhere,ICD-10,M82,NA,Osteoporosis in diseases classified elsewhere,M82,0,0
+Peripheral arterial disease,Other peripheral vascular diseases,ICD-10,I73,NA,Other peripheral vascular diseases,I73,1,0
+Peripheral arterial disease,Arterial embolism and thrombosis,ICD-10,I74,NA,Arterial embolism and thrombosis,I74,1,0
+Coronary heart disease,Angina pectoris,ICD-10,I20,NA,Angina pectoris,I20,0,0
+Coronary heart disease,Certain current complications following acute myocardial infarction,ICD-10,I23,NA,Certain current complications following acute myocardial infarction,I23,0,0
+Coronary heart disease,Other acute ischaemic heart diseases,ICD-10,I24,NA,Other acute ischaemic heart diseases,I24,0,0
+Myocardial infarction,Cardiac arrest,ICD-10,I46,NA,Cardiac arrest,I46,0,0
+Myocardial infarction,Acute myocardial infarction,ICD-10,I21,NA,Acute myocardial infarction,I21,0,0
+Myocardial infarction,Subsequent myocardial infarction,ICD-10,I22,NA,Subsequent myocardial infarction,I22,0,0
+Arrhythmia,Other conduction disorders,ICD-10,I45,NA,Other conduction disorders,I45,0,0
+Arrhythmia,Paroxysmal tachycardia,ICD-10,I47,NA,Paroxysmal tachycardia,I47,0,0
+Arrhythmia,Atrial fibrillation and flutter,ICD-10,I48,NA,Atrial fibrillation and flutter,I48,0,0
+Arrhythmia,Other cardiac arrhythmias,ICD-10,I49,NA,Other cardiac arrhythmias,I49,0,0
+Arrhythmia,Abnormalities of heart beat,ICD-10,R00,NA,Abnormalities of heart beat,R00,0,0
+Heart failure,Heart failure,ICD-10,I50,NA,Heart failure,I50,0,0
+Cerebrovascular disease,Transient cerebral ischaemic attacks and related syndromes,ICD-10,G45,NA,Transient cerebral ischaemic attacks and related syndromes,G45,0,0
+Cerebrovascular disease,Subarachnoid haemorrhage,ICD-10,I60,NA,Subarachnoid haemorrhage,I60,0,0
+Cerebrovascular disease,Intracerebral haemorrhage,ICD-10,I61,NA,Intracerebral haemorrhage,I61,0,0
+Cerebrovascular disease,Other nontraumatic intracranial haemorrhage,ICD-10,I62,NA,Other nontraumatic intracranial haemorrhage,I62,0,0
+Cerebrovascular disease,Cerebral infarction,ICD-10,I63,NA,Cerebral infarction,I63,0,0
+Cerebrovascular disease,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",ICD-10,I65,NA,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",I65,0,0
+Cerebrovascular disease,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",ICD-10,I66,NA,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",I66,0,0
+Cerebrovascular disease,Other cerebrovascular diseases,ICD-10,I67,NA,Other cerebrovascular diseases,I67,0,0
+Cerebrovascular disease,Cerebrovascular disorders in diseases classified elsewhere,ICD-10,I68,NA,Cerebrovascular disorders in diseases classified elsewhere,I68,0,0
+Cerebrovascular disease,Sequelae of cerebrovascular disease,ICD-10,I69,NA,Sequelae of cerebrovascular disease,I69,0,0
+Cerebrovascular disease,"Stroke, not specified as haemorrhage or infarction",ICD-10,I64,NA,"Stroke, not specified as haemorrhage or infarction",I64,0,0
+Infection - sepsis,Streptococcal sepsis,ICD-10,A40,NA,Streptococcal sepsis,A40,0,0
+Infection - sepsis,Other sepsis,ICD-10,A41,NA,Other sepsis,A41,0,0
+Infection - candidiasis/zoster,Zoster [herpes zoster],ICD-10,B02,NA,Zoster [herpes zoster],B02,0,0
+Infection - cellulitis,Cellulitis,ICD-10,L03,NA,Cellulitis,L03,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, bacteriologically and histologically confirmed",ICD-10,A15,NA,"Respiratory tuberculosis, bacteriologically and histologically confirmed",A15,0,0
+Infection - respiratory tract,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",ICD-10,A16,NA,"Respiratory tuberculosis, not confirmed bacteriologically or histologically",A16,0,0
+Infection - respiratory tract,Tuberculosis of nervous system,ICD-10,A17,NA,Tuberculosis of nervous system,A17,0,0
+Infection - respiratory tract,Tuberculosis of other organs,ICD-10,A18,NA,Tuberculosis of other organs,A18,0,0
+Infection - respiratory tract,Miliary tuberculosis,ICD-10,A19,NA,Miliary tuberculosis,A19,0,0
+Infection - respiratory tract,Whooping cough,ICD-10,A37,NA,Whooping cough,A37,0,0
+Infection - respiratory tract,Q fever,ICD-10,A78,NA,Q fever,A78,0,0
+Infection - respiratory tract,Pneumocystosis,ICD-10,B59,NA,Pneumocystosis,B59,0,0
+Infection - respiratory tract,Acute nasopharyngitis [common cold],ICD-10,J00,NA,Acute nasopharyngitis [common cold],J00,0,0
+Infection - respiratory tract,Acute sinusitis,ICD-10,J01,NA,Acute sinusitis,J01,0,0
+Infection - respiratory tract,Acute pharyngitis,ICD-10,J02,NA,Acute pharyngitis,J02,0,0
+Infection - respiratory tract,Acute tonsillitis,ICD-10,J03,NA,Acute tonsillitis,J03,0,0
+Infection - respiratory tract,Acute laryngitis and tracheitis,ICD-10,J04,NA,Acute laryngitis and tracheitis,J04,0,0
+Infection - respiratory tract,Acute obstructive laryngitis [croup] and epiglottitis,ICD-10,J05,NA,Acute obstructive laryngitis [croup] and epiglottitis,J05,0,0
+Infection - respiratory tract,Acute upper respiratory infections of multiple and unspecified sites,ICD-10,J06,NA,Acute upper respiratory infections of multiple and unspecified sites,J06,0,0
+Infection - respiratory tract,Influenza due to identified zoonotic or pandemic influenza virus,ICD-10,J09,NA,Influenza due to identified zoonotic or pandemic influenza virus,J09,0,0
+Infection - respiratory tract,Influenza due to identified seasonal influenza virus,ICD-10,J10,NA,Influenza due to identified seasonal influenza virus,J10,0,0
+Infection - respiratory tract,"Influenza, virus not identified",ICD-10,J11,NA,"Influenza, virus not identified",J11,0,0
+Infection - respiratory tract,"Viral pneumonia, not elsewhere classified",ICD-10,J12,NA,"Viral pneumonia, not elsewhere classified",J12,0,0
+Infection - respiratory tract,Pneumonia due to Streptococcus pneumoniae,ICD-10,J13,NA,Pneumonia due to Streptococcus pneumoniae,J13,0,0
+Infection - respiratory tract,Pneumonia due to Haemophilus influenza,ICD-10,J14,NA,Pneumonia due to Haemophilus influenza,J14,0,0
+Infection - respiratory tract,"Bacterial pneumonia, not elsewhere classified",ICD-10,J15,NA,"Bacterial pneumonia, not elsewhere classified",J15,0,0
+Infection - respiratory tract,"Pneumonia due to other infectious organisms, not elsewhere classified",ICD-10,J16,NA,"Pneumonia due to other infectious organisms, not elsewhere classified",J16,0,0
+Infection - respiratory tract,Pneumonia in diseases classified elsewhere,ICD-10,J17,NA,Pneumonia in diseases classified elsewhere,J17,0,0
+Infection - respiratory tract,"Pneumonia, organism unspecified",ICD-10,J18,NA,"Pneumonia, organism unspecified",J18,0,0
+Infection - respiratory tract,Acute bronchitis,ICD-10,J20,NA,Acute bronchitis,J20,0,0
+Infection - respiratory tract,Acute bronchiolitis,ICD-10,J21,NA,Acute bronchiolitis,J21,0,0
+Infection - respiratory tract,Unspecified acute lower respiratory infection,ICD-10,J22,NA,Unspecified acute lower respiratory infection,J22,0,0
+Infection - respiratory tract,"Chronic rhinitis, nasopharyngitis and pharyngitis",ICD-10,J31,NA,"Chronic rhinitis, nasopharyngitis and pharyngitis",J31,0,0
+Infection - respiratory tract,Chronic sinusitis,ICD-10,J32,NA,Chronic sinusitis,J32,0,0
+Infection - respiratory tract,Peritonsillar abscess,ICD-10,J36,NA,Peritonsillar abscess,J36,0,0
+Infection - respiratory tract,Pneumoconiosis associated with tuberculosis,ICD-10,J65,NA,Pneumoconiosis associated with tuberculosis,J65,0,0
+Infection - respiratory tract,Abscess of lung and mediastinum,ICD-10,J85,NA,Abscess of lung and mediastinum,J85,0,0
+Infection - respiratory tract,Pyothorax,ICD-10,J86,NA,Pyothorax,J86,0,0
+Avascular necrosis of the hip,Osteotomy of upper femur,OPCS-4,W06,NA,Osteotomy of upper femur,W06,1,0
+Avascular necrosis of the hip,Other division of bone of hip,OPCS-4,W07,NA,Other division of bone of hip,W07,1,0
+Avascular necrosis of the hip,Primary total prosthetic replacement of hip joint using cement,OPCS-4,W37,NA,Primary total prosthetic replacement of hip joint using cement,W37,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, not using cement",OPCS-4,W38,NA,"Primary total prosthetic replacement of hip joint, not using cement",W38,1,0
+Avascular necrosis of the hip,"Primary total prosthetic replacement of hip joint, unspecified fixation",OPCS-4,W39,NA,"Primary total prosthetic replacement of hip joint, unspecified fixation",W39,1,0
+Avascular necrosis of the hip,Primary prosthetic replacement of head of femur using cement,OPCS-4,W40,NA,Primary prosthetic replacement of head of femur using cement,W40,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, not using cement",OPCS-4,W41,NA,"Primary prosthetic replacement of head of femur, not using cement",W41,1,0
+Avascular necrosis of the hip,"Primary prosthetic replacement of head of femur, unspecified fixation",OPCS-4,W42,NA,"Primary prosthetic replacement of head of femur, unspecified fixation",W42,1,0
+Avascular necrosis of the hip,Primary resurfacing of hip joint using cement,OPCS-4,W51,NA,Primary resurfacing of hip joint using cement,W51,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, not using cement",OPCS-4,W52,NA,"Primary resurfacing of hip joint, not using cement",W52,1,0
+Avascular necrosis of the hip,"Primary resurfacing of hip joint, unspecified fixation",OPCS-4,W53,NA,"Primary resurfacing of hip joint, unspecified fixation",W53,1,0
+Avascular necrosis of the hip,Excision of head of femur,OPCS-4,W03,NA,Excision of head of femur,W03,1,0
+Avascular necrosis of the hip,Excision of acetabulum,OPCS-4,W04,NA,Excision of acetabulum,W04,1,0
+Avascular necrosis of the hip,Other excision of hip joint,OPCS-4,W05,NA,Other excision of hip joint,W05,1,0
+Peripheral arterial disease,Other emergency bypass of iliac artery,OPCS-4,L50,NA,Other emergency bypass of iliac artery,L50,1,0
+Peripheral arterial disease,Other bypass of iliac artery,OPCS-4,L51,NA,Other bypass of iliac artery,L51,1,0
+Peripheral arterial disease,Reconstruction of iliac artery,OPCS-4,L52,NA,Reconstruction of iliac artery,L52,1,0
+Peripheral arterial disease,Other open operations on iliac artery,OPCS-4,L53,NA,Other open operations on iliac artery,L53,1,0
+Peripheral arterial disease,Emergency replacement of aneurysmal femoral artery,OPCS-4,L56,NA,Emergency replacement of aneurysmal femoral artery,L56,1,0
+Peripheral arterial disease,Other replacement of aneurysmal femoral artery,OPCS-4,L57,NA,Other replacement of aneurysmal femoral artery,L57,1,0
+Peripheral arterial disease,Other emergency bypass of femoral artery,OPCS-4,L58,NA,Other emergency bypass of femoral artery,L58,1,0
+Peripheral arterial disease,Other bypass of femoral artery,OPCS-4,L59,NA,Other bypass of femoral artery,L59,1,0
+Peripheral arterial disease,Reconstruction of femoral artery,OPCS-4,L60,NA,Reconstruction of femoral artery,L60,1,0
+Peripheral arterial disease,Other open operations on femoral artery,OPCS-4,L62,NA,Other open operations on femoral artery,L62,1,0
+Peripheral arterial disease,Revision of reconstruction of artery,OPCS-4,L65,NA,Revision of reconstruction of artery,L65,1,0
+Infection - other,NA,ICD-10,NA,A000,"Cholera due to Vibrio cholerae 01, biovar cholerae",A000,0,0
+Infection - other,NA,ICD-10,NA,A001,"Cholera due to Vibrio cholerae 01, biovar eltor",A001,0,0
+Infection - other,NA,ICD-10,NA,A009,"Cholera, unspecified",A009,0,0
+Infection - other,NA,ICD-10,NA,A010,Typhoid fever,A010,0,0
+Infection - other,NA,ICD-10,NA,A011,Paratyphoid fever A,A011,0,0
+Infection - other,NA,ICD-10,NA,A012,Paratyphoid fever B,A012,0,0
+Infection - other,NA,ICD-10,NA,A013,Paratyphoid fever C,A013,0,0
+Infection - other,NA,ICD-10,NA,A014,"Paratyphoid fever, unspecified",A014,0,0
+Infection - other,NA,ICD-10,NA,A020,Salmonella enteritis,A020,0,0
+Infection - other,NA,ICD-10,NA,A022,Localized salmonella infections,A022,0,0
+Infection - other,NA,ICD-10,NA,A028,Other specified salmonella infections,A028,0,0
+Infection - other,NA,ICD-10,NA,A029,"Salmonella infection, unspecified",A029,0,0
+Infection - other,NA,ICD-10,NA,A030,Shigellosis due to Shigella dysenteriae,A030,0,0
+Infection - other,NA,ICD-10,NA,A031,Shigellosis due to Shigella flexneri,A031,0,0
+Infection - other,NA,ICD-10,NA,A032,Shigellosis due to Shigella boydii,A032,0,0
+Infection - other,NA,ICD-10,NA,A033,Shigellosis due to Shigella sonnei,A033,0,0
+Infection - other,NA,ICD-10,NA,A038,Other shigellosis,A038,0,0
+Infection - other,NA,ICD-10,NA,A039,"Shigellosis, unspecified",A039,0,0
+Infection - other,NA,ICD-10,NA,A040,Enteropathogenic Escherichia coli infection,A040,0,0
+Infection - other,NA,ICD-10,NA,A041,Enterotoxigenic Escherichia coli infection,A041,0,0
+Infection - other,NA,ICD-10,NA,A042,Enteroinvasive Escherichia coli infection,A042,0,0
+Infection - other,NA,ICD-10,NA,A043,Enterohaemorrhagic Escherichia coli infection,A043,0,0
+Infection - other,NA,ICD-10,NA,A044,Other intestinal Escherichia coli infections,A044,0,0
+Infection - other,NA,ICD-10,NA,A045,Campylobacter enteritis,A045,0,0
+Infection - other,NA,ICD-10,NA,A046,Enteritis due to Yersinia enterocolitica,A046,0,0
+Infection - other,NA,ICD-10,NA,A047,Enterocolitis due to Clostridium difficile,A047,0,0
+Infection - other,NA,ICD-10,NA,A048,Other specified bacterial intestinal infections,A048,0,0
+Infection - other,NA,ICD-10,NA,A049,"Bacterial intestinal infection, unspecified",A049,0,0
+Infection - other,NA,ICD-10,NA,A050,Foodborne staphylococcal intoxication,A050,0,0
+Infection - other,NA,ICD-10,NA,A051,Botulism,A051,0,0
+Infection - other,NA,ICD-10,NA,A052,Foodborne Clostridium perfringens [Clostridium welchii] intoxication,A052,0,0
+Infection - other,NA,ICD-10,NA,A053,Foodborne Vibrio parahaemolyticus intoxication,A053,0,0
+Infection - other,NA,ICD-10,NA,A054,Foodborne Bacillus cereus intoxication,A054,0,0
+Infection - other,NA,ICD-10,NA,A058,Other specified bacterial foodborne intoxications,A058,0,0
+Infection - other,NA,ICD-10,NA,A059,"Bacterial foodborne intoxication, unspecified",A059,0,0
+Infection - other,NA,ICD-10,NA,A060,Acute amoebic dysentery,A060,0,0
+Infection - other,NA,ICD-10,NA,A061,Chronic intestinal amoebiasis,A061,0,0
+Infection - other,NA,ICD-10,NA,A062,Amoebic nondysenteric colitis,A062,0,0
+Infection - other,NA,ICD-10,NA,A063,Amoeboma of intestine,A063,0,0
+Infection - other,NA,ICD-10,NA,A064,Amoebic liver abscess,A064,0,0
+Infection - other,NA,ICD-10,NA,A066,Amoebic brain abscess,A066,0,0
+Infection - other,NA,ICD-10,NA,A067,Cutaneous amoebiasis,A067,0,0
+Infection - other,NA,ICD-10,NA,A068,Amoebic infection of other sites,A068,0,0
+Infection - other,NA,ICD-10,NA,A069,"Amoebiasis, unspecified",A069,0,0
+Infection - other,NA,ICD-10,NA,A070,Balantidiasis,A070,0,0
+Infection - other,NA,ICD-10,NA,A071,Giardiasis [lambliasis],A071,0,0
+Infection - other,NA,ICD-10,NA,A072,Cryptosporidiosis,A072,0,0
+Infection - other,NA,ICD-10,NA,A073,Isosporiasis,A073,0,0
+Infection - other,NA,ICD-10,NA,A078,Other specified protozoal intestinal diseases,A078,0,0
+Infection - other,NA,ICD-10,NA,A079,"Protozoal intestinal disease, unspecified",A079,0,0
+Infection - other,NA,ICD-10,NA,A080,Rotaviral enteritis,A080,0,0
+Infection - other,NA,ICD-10,NA,A081,Acute gastroenteropathy due to Norwalk agent,A081,0,0
+Infection - other,NA,ICD-10,NA,A082,Adenoviral enteritis,A082,0,0
+Infection - other,NA,ICD-10,NA,A083,Other viral enteritis,A083,0,0
+Infection - other,NA,ICD-10,NA,A084,"Viral intestinal infection, unspecified",A084,0,0
+Infection - other,NA,ICD-10,NA,A085,Other specified intestinal infections,A085,0,0
+Infection - other,NA,ICD-10,NA,A090,Other and unspecified gastroenteritis and colitis of infectious origin,A090,0,0
+Infection - other,NA,ICD-10,NA,A099,Gastroenteritis and colitis of unspecified origin,A099,0,0
+Infection - other,NA,ICD-10,NA,A200,Bubonic plague,A200,0,0
+Infection - other,NA,ICD-10,NA,A201,Cellulocutaneous plague,A201,0,0
+Infection - other,NA,ICD-10,NA,A203,Plague meningitis,A203,0,0
+Infection - other,NA,ICD-10,NA,A208,Other forms of plague,A208,0,0
+Infection - other,NA,ICD-10,NA,A209,"Plague, unspecified",A209,0,0
+Infection - other,NA,ICD-10,NA,A210,Ulceroglandular tularaemia,A210,0,0
+Infection - other,NA,ICD-10,NA,A211,Oculoglandular tularaemia,A211,0,0
+Infection - other,NA,ICD-10,NA,A213,Gastrointestinal tularaemia,A213,0,0
+Infection - other,NA,ICD-10,NA,A217,Generalized tularaemia,A217,0,0
+Infection - other,NA,ICD-10,NA,A218,Other forms of tularaemia,A218,0,0
+Infection - other,NA,ICD-10,NA,A219,"Tularaemia, unspecified",A219,0,0
+Infection - other,NA,ICD-10,NA,A220,Cutaneous anthrax,A220,0,0
+Infection - other,NA,ICD-10,NA,A222,Gastrointestinal anthrax,A222,0,0
+Infection - other,NA,ICD-10,NA,A228,Other forms of anthrax,A228,0,0
+Infection - other,NA,ICD-10,NA,A229,"Anthrax, unspecified",A229,0,0
+Infection - other,NA,ICD-10,NA,A230,Brucellosis due to Brucella melitensis,A230,0,0
+Infection - other,NA,ICD-10,NA,A231,Brucellosis due to Brucella abortus,A231,0,0
+Infection - other,NA,ICD-10,NA,A232,Brucellosis due to Brucella suis,A232,0,0
+Infection - other,NA,ICD-10,NA,A233,Brucellosis due to Brucella canis,A233,0,0
+Infection - other,NA,ICD-10,NA,A238,Other brucellosis,A238,0,0
+Infection - other,NA,ICD-10,NA,A239,"Brucellosis, unspecified",A239,0,0
+Infection - other,NA,ICD-10,NA,A240,Glanders,A240,0,0
+Infection - other,NA,ICD-10,NA,A241,Acute and fulminating melioidosis,A241,0,0
+Infection - other,NA,ICD-10,NA,A242,Subacute and chronic melioidosis,A242,0,0
+Infection - other,NA,ICD-10,NA,A243,Other melioidosis,A243,0,0
+Infection - other,NA,ICD-10,NA,A244,"Melioidosis, unspecified",A244,0,0
+Infection - other,NA,ICD-10,NA,A250,Spirillosis,A250,0,0
+Infection - other,NA,ICD-10,NA,A251,Streptobacillosis,A251,0,0
+Infection - other,NA,ICD-10,NA,A259,"Rat-bite fever, unspecified",A259,0,0
+Infection - other,NA,ICD-10,NA,A260,Cutaneous erysipeloid,A260,0,0
+Infection - other,NA,ICD-10,NA,A268,Other forms of erysipeloid,A268,0,0
+Infection - other,NA,ICD-10,NA,A269,"Erysipeloid, unspecified",A269,0,0
+Infection - other,NA,ICD-10,NA,A270,Leptospirosis icterohaemorrhagica,A270,0,0
+Infection - other,NA,ICD-10,NA,A278,Other forms of leptospirosis,A278,0,0
+Infection - other,NA,ICD-10,NA,A279,"Leptospirosis, unspecified",A279,0,0
+Infection - other,NA,ICD-10,NA,A280,Pasteurellosis,A280,0,0
+Infection - other,NA,ICD-10,NA,A281,Cat-scratch disease,A281,0,0
+Infection - other,NA,ICD-10,NA,A282,Extraintestinal yersiniosis,A282,0,0
+Infection - other,NA,ICD-10,NA,A288,"Other specified zoonotic bacterial diseases, not elsewhere classified",A288,0,0
+Infection - other,NA,ICD-10,NA,A289,"Zoonotic bacterial disease, unspecified",A289,0,0
+Infection - other,NA,ICD-10,NA,A300,Indeterminate leprosy,A300,0,0
+Infection - other,NA,ICD-10,NA,A301,Tuberculoid leprosy,A301,0,0
+Infection - other,NA,ICD-10,NA,A302,Borderline tuberculoid leprosy,A302,0,0
+Infection - other,NA,ICD-10,NA,A303,Borderline leprosy,A303,0,0
+Infection - other,NA,ICD-10,NA,A304,Borderline lepromatous leprosy,A304,0,0
+Infection - other,NA,ICD-10,NA,A305,Lepromatous leprosy,A305,0,0
+Infection - other,NA,ICD-10,NA,A308,Other forms of leprosy,A308,0,0
+Infection - other,NA,ICD-10,NA,A309,"Leprosy, unspecified",A309,0,0
+Infection - other,NA,ICD-10,NA,A311,Cutaneous mycobacterial infection,A311,0,0
+Infection - other,NA,ICD-10,NA,A318,Other mycobacterial infections,A318,0,0
+Infection - other,NA,ICD-10,NA,A319,"Mycobacterial infection, unspecified",A319,0,0
+Infection - other,NA,ICD-10,NA,A320,Cutaneous listeriosis,A320,0,0
+Infection - other,NA,ICD-10,NA,A321,Listerial meningitis and meningoencephalitis,A321,0,0
+Infection - other,NA,ICD-10,NA,A328,Other forms of listeriosis,A328,0,0
+Infection - other,NA,ICD-10,NA,A329,"Listeriosis, unspecified",A329,0,0
+Infection - other,NA,ICD-10,NA,A33X,Tetanus neonatorum,A33X,0,0
+Infection - other,NA,ICD-10,NA,A34X,Obstetrical tetanus,A34X,0,0
+Infection - other,NA,ICD-10,NA,A35X,Other tetanus,A35X,0,0
+Infection - other,NA,ICD-10,NA,A360,Pharyngeal diphtheria,A360,0,0
+Infection - other,NA,ICD-10,NA,A361,Nasopharyngeal diphtheria,A361,0,0
+Infection - other,NA,ICD-10,NA,A362,Laryngeal diphtheria,A362,0,0
+Infection - other,NA,ICD-10,NA,A363,Cutaneous diphtheria,A363,0,0
+Infection - other,NA,ICD-10,NA,A368,Other diphtheria,A368,0,0
+Infection - other,NA,ICD-10,NA,A369,"Diphtheria, unspecified",A369,0,0
+Infection - other,NA,ICD-10,NA,A38X,Scarlet fever,A38X,0,0
+Infection - other,NA,ICD-10,NA,A390,Meningococcal meningitis,A390,0,0
+Infection - other,NA,ICD-10,NA,A395,Meningococcal heart disease,A395,0,0
+Infection - other,NA,ICD-10,NA,A398,Other meningococcal infections,A398,0,0
+Infection - other,NA,ICD-10,NA,A399,"Meningococcal infection, unspecified",A399,0,0
+Infection - other,NA,ICD-10,NA,A421,Abdominal actinomycosis,A421,0,0
+Infection - other,NA,ICD-10,NA,A422,Cervicofacial actinomycosis,A422,0,0
+Infection - other,NA,ICD-10,NA,A428,Other forms of actinomycosis,A428,0,0
+Infection - other,NA,ICD-10,NA,A429,"Actinomycosis, unspecified",A429,0,0
+Infection - other,NA,ICD-10,NA,A431,Cutaneous nocardiosis,A431,0,0
+Infection - other,NA,ICD-10,NA,A438,Other forms of nocardiosis,A438,0,0
+Infection - other,NA,ICD-10,NA,A439,"Nocardiosis, unspecified",A439,0,0
+Infection - other,NA,ICD-10,NA,A440,Systemic bartonellosis,A440,0,0
+Infection - other,NA,ICD-10,NA,A441,Cutaneous and mucocutaneous bartonellosis,A441,0,0
+Infection - other,NA,ICD-10,NA,A448,Other forms of bartonellosis,A448,0,0
+Infection - other,NA,ICD-10,NA,A449,"Bartonellosis, unspecified",A449,0,0
+Infection - other,NA,ICD-10,NA,A46X,Erysipelas,A46X,0,0
+Infection - other,NA,ICD-10,NA,A480,Gas gangrene,A480,0,0
+Infection - other,NA,ICD-10,NA,A482,Nonpneumonic Legionnaires disease [Pontiac fever],A482,0,0
+Infection - other,NA,ICD-10,NA,A483,Toxic shock syndrome,A483,0,0
+Infection - other,NA,ICD-10,NA,A484,Brazilian purpuric fever,A484,0,0
+Infection - other,NA,ICD-10,NA,A488,Other specified bacterial diseases,A488,0,0
+Infection - other,NA,ICD-10,NA,A490,"Staphylococcal infection, unspecified site",A490,0,0
+Infection - other,NA,ICD-10,NA,A491,"Streptococcal and enterococcal infection, unspecified site",A491,0,0
+Infection - other,NA,ICD-10,NA,A492,"Haemophilus influenzae infection, unspecified site",A492,0,0
+Infection - other,NA,ICD-10,NA,A493,"Mycoplasma infection, unspecified site",A493,0,0
+Infection - other,NA,ICD-10,NA,A498,Other bacterial infections of unspecified site,A498,0,0
+Infection - other,NA,ICD-10,NA,A499,"Bacterial infection, unspecified",A499,0,0
+Infection - other,NA,ICD-10,NA,A500,"Early congenital syphilis, symptomatic",A500,0,0
+Infection - other,NA,ICD-10,NA,A501,"Early congenital syphilis, latent",A501,0,0
+Infection - other,NA,ICD-10,NA,A502,"Early congenital syphilis, unspecified",A502,0,0
+Infection - other,NA,ICD-10,NA,A503,Late congenital syphilitic oculopathy,A503,0,0
+Infection - other,NA,ICD-10,NA,A504,Late congenital neurosyphilis [juvenile neurosyphilis],A504,0,0
+Infection - other,NA,ICD-10,NA,A505,"Other late congenital syphilis, symptomatic",A505,0,0
+Infection - other,NA,ICD-10,NA,A506,"Late congenital syphilis, latent",A506,0,0
+Infection - other,NA,ICD-10,NA,A507,"Late congenital syphilis, unspecified",A507,0,0
+Infection - other,NA,ICD-10,NA,A509,"Congenital syphilis, unspecified",A509,0,0
+Infection - other,NA,ICD-10,NA,A510,Primary genital syphilis,A510,0,0
+Infection - other,NA,ICD-10,NA,A511,Primary anal syphilis,A511,0,0
+Infection - other,NA,ICD-10,NA,A512,Primary syphilis of other sites,A512,0,0
+Infection - other,NA,ICD-10,NA,A513,Secondary syphilis of skin and mucous membranes,A513,0,0
+Infection - other,NA,ICD-10,NA,A514,Other secondary syphilis,A514,0,0
+Infection - other,NA,ICD-10,NA,A515,"Early syphilis, latent",A515,0,0
+Infection - other,NA,ICD-10,NA,A519,"Early syphilis, unspecified",A519,0,0
+Infection - other,NA,ICD-10,NA,A520,Cardiovascular syphilis,A520,0,0
+Infection - other,NA,ICD-10,NA,A521,Symptomatic neurosyphilis,A521,0,0
+Infection - other,NA,ICD-10,NA,A522,Asymptomatic neurosyphilis,A522,0,0
+Infection - other,NA,ICD-10,NA,A523,"Neurosyphilis, unspecified",A523,0,0
+Infection - other,NA,ICD-10,NA,A527,Other symptomatic late syphilis,A527,0,0
+Infection - other,NA,ICD-10,NA,A528,"Late syphilis, latent",A528,0,0
+Infection - other,NA,ICD-10,NA,A529,"Late syphilis, unspecified",A529,0,0
+Infection - other,NA,ICD-10,NA,A530,"Latent syphilis, unspecified as early or late",A530,0,0
+Infection - other,NA,ICD-10,NA,A539,"Syphilis, unspecified",A539,0,0
+Infection - other,NA,ICD-10,NA,A540,Gonococcal infection of lower genitourinary tract without periurethral or accessory gland abscess,A540,0,0
+Infection - other,NA,ICD-10,NA,A541,Gonococcal infection of lower genitourinary tract with periurethral and accessory gland abscess,A541,0,0
+Infection - other,NA,ICD-10,NA,A542,Gonococcal pelviperitonitis and other gonococcal genitourinary infections,A542,0,0
+Infection - other,NA,ICD-10,NA,A543,Gonococcal infection of eye,A543,0,0
+Infection - other,NA,ICD-10,NA,A544,Gonococcal infection of musculoskeletal system,A544,0,0
+Infection - other,NA,ICD-10,NA,A545,Gonococcal pharyngitis,A545,0,0
+Infection - other,NA,ICD-10,NA,A546,Gonococcal infection of anus and rectum,A546,0,0
+Infection - other,NA,ICD-10,NA,A548,Other gonococcal infections,A548,0,0
+Infection - other,NA,ICD-10,NA,A549,"Gonococcal infection, unspecified",A549,0,0
+Infection - other,NA,ICD-10,NA,A55X,Chlamydial lymphogranuloma (venereum),A55X,0,0
+Infection - other,NA,ICD-10,NA,A560,Chlamydial infection of lower genitourinary tract,A560,0,0
+Infection - other,NA,ICD-10,NA,A561,Chlamydial infection of pelviperitoneum and other genitourinary organs,A561,0,0
+Infection - other,NA,ICD-10,NA,A562,"Chlamydial infection of genitourinary tract, unspecified",A562,0,0
+Infection - other,NA,ICD-10,NA,A563,Chlamydial infection of anus and rectum,A563,0,0
+Infection - other,NA,ICD-10,NA,A564,Chlamydial infection of pharynx,A564,0,0
+Infection - other,NA,ICD-10,NA,A568,Sexually transmitted chlamydial infection of other sites,A568,0,0
+Infection - other,NA,ICD-10,NA,A57X,Chancroid,A57X,0,0
+Infection - other,NA,ICD-10,NA,A58X,Granuloma inguinale,A58X,0,0
+Infection - other,NA,ICD-10,NA,A590,Urogenital trichomoniasis,A590,0,0
+Infection - other,NA,ICD-10,NA,A598,Trichomoniasis of other sites,A598,0,0
+Infection - other,NA,ICD-10,NA,A599,"Trichomoniasis, unspecified",A599,0,0
+Infection - other,NA,ICD-10,NA,A600,Herpesviral infection of genitalia and urogenital tract,A600,0,0
+Infection - other,NA,ICD-10,NA,A601,Herpesviral infection of perianal skin and rectum,A601,0,0
+Infection - other,NA,ICD-10,NA,A609,"Anogenital herpesviral infection, unspecified",A609,0,0
+Infection - other,NA,ICD-10,NA,A630,Anogenital (venereal) warts,A630,0,0
+Infection - other,NA,ICD-10,NA,A638,Other specified predominantly sexually transmitted diseases,A638,0,0
+Infection - other,NA,ICD-10,NA,A64X,Unspecified sexually transmitted disease,A64X,0,0
+Infection - other,NA,ICD-10,NA,A65X,Nonvenereal syphilis,A65X,0,0
+Infection - other,NA,ICD-10,NA,A660,Initial lesions of yaws,A660,0,0
+Infection - other,NA,ICD-10,NA,A661,Multiple papillomata and wet crab yaws,A661,0,0
+Infection - other,NA,ICD-10,NA,A662,Other early skin lesions of yaws,A662,0,0
+Infection - other,NA,ICD-10,NA,A663,Hyperkeratosis of yaws,A663,0,0
+Infection - other,NA,ICD-10,NA,A664,Gummata and ulcers of yaws,A664,0,0
+Infection - other,NA,ICD-10,NA,A665,Gangosa,A665,0,0
+Infection - other,NA,ICD-10,NA,A666,Bone and joint lesions of yaws,A666,0,0
+Infection - other,NA,ICD-10,NA,A667,Other manifestations of yaws,A667,0,0
+Infection - other,NA,ICD-10,NA,A668,Latent yaws,A668,0,0
+Infection - other,NA,ICD-10,NA,A669,"Yaws, unspecified",A669,0,0
+Infection - other,NA,ICD-10,NA,A670,Primary lesions of pinta,A670,0,0
+Infection - other,NA,ICD-10,NA,A671,Intermediate lesions of pinta,A671,0,0
+Infection - other,NA,ICD-10,NA,A672,Late lesions of pinta,A672,0,0
+Infection - other,NA,ICD-10,NA,A673,Mixed lesions of pinta,A673,0,0
+Infection - other,NA,ICD-10,NA,A679,"Pinta, unspecified",A679,0,0
+Infection - other,NA,ICD-10,NA,A680,Louse-borne relapsing fever,A680,0,0
+Infection - other,NA,ICD-10,NA,A681,Tick-borne relapsing fever,A681,0,0
+Infection - other,NA,ICD-10,NA,A689,"Relapsing fever, unspecified",A689,0,0
+Infection - other,NA,ICD-10,NA,A690,Necrotizing ulcerative stomatitis,A690,0,0
+Infection - other,NA,ICD-10,NA,A691,Other Vincent infections,A691,0,0
+Infection - other,NA,ICD-10,NA,A692,Lyme disease,A692,0,0
+Infection - other,NA,ICD-10,NA,A698,Other specified spirochaetal infections,A698,0,0
+Infection - other,NA,ICD-10,NA,A699,"Spirochaetal infection, unspecified",A699,0,0
+Infection - other,NA,ICD-10,NA,A70X,Chlamydia psittaci infection,A70X,0,0
+Infection - other,NA,ICD-10,NA,A710,Initial stage of trachoma,A710,0,0
+Infection - other,NA,ICD-10,NA,A711,Active stage of trachoma,A711,0,0
+Infection - other,NA,ICD-10,NA,A719,"Trachoma, unspecified",A719,0,0
+Infection - other,NA,ICD-10,NA,A740,Chlamydial conjunctivitis,A740,0,0
+Infection - other,NA,ICD-10,NA,A748,Other chlamydial diseases,A748,0,0
+Infection - other,NA,ICD-10,NA,A749,"Chlamydial infection, unspecified",A749,0,0
+Infection - other,NA,ICD-10,NA,A750,Epidemic louse-borne typhus fever due to Rickettsia prowazekii,A750,0,0
+Infection - other,NA,ICD-10,NA,A751,Recrudescent typhus [Brill disease],A751,0,0
+Infection - other,NA,ICD-10,NA,A752,Typhus fever due to Rickettsia typhi,A752,0,0
+Infection - other,NA,ICD-10,NA,A753,Typhus fever due to Rickettsia tsutsugamushi,A753,0,0
+Infection - other,NA,ICD-10,NA,A759,"Typhus fever, unspecified",A759,0,0
+Infection - other,NA,ICD-10,NA,A770,Spotted fever due to Rickettsia rickettsii,A770,0,0
+Infection - other,NA,ICD-10,NA,A771,Spotted fever due to Rickettsia conorii,A771,0,0
+Infection - other,NA,ICD-10,NA,A772,Spotted fever due to Rickettsia sibirica,A772,0,0
+Infection - other,NA,ICD-10,NA,A773,Spotted fever due to Rickettsia australis,A773,0,0
+Infection - other,NA,ICD-10,NA,A778,Other spotted fevers,A778,0,0
+Infection - other,NA,ICD-10,NA,A779,"Spotted fever, unspecified",A779,0,0
+Infection - other,NA,ICD-10,NA,A790,Trench fever,A790,0,0
+Infection - other,NA,ICD-10,NA,A791,Rickettsialpox due to Rickettsia akari,A791,0,0
+Infection - other,NA,ICD-10,NA,A798,Other specified rickettsioses,A798,0,0
+Infection - other,NA,ICD-10,NA,A799,"Rickettsiosis, unspecified",A799,0,0
+Infection - other,NA,ICD-10,NA,A800,"Acute paralytic poliomyelitis, vaccine-associated",A800,0,0
+Infection - other,NA,ICD-10,NA,A801,"Acute paralytic poliomyelitis, wild virus, imported",A801,0,0
+Infection - other,NA,ICD-10,NA,A802,"Acute paralytic poliomyelitis, wild virus, indigenous",A802,0,0
+Infection - other,NA,ICD-10,NA,A803,"Acute paralytic poliomyelitis, other and unspecified",A803,0,0
+Infection - other,NA,ICD-10,NA,A804,Acute nonparalytic poliomyelitis,A804,0,0
+Infection - other,NA,ICD-10,NA,A809,"Acute poliomyelitis, unspecified",A809,0,0
+Infection - other,NA,ICD-10,NA,A810,Creutzfeldt-Jakob disease,A810,0,0
+Infection - other,NA,ICD-10,NA,A811,Subacute sclerosing panencephalitis,A811,0,0
+Infection - other,NA,ICD-10,NA,A812,Progressive multifocal leukoencephalopathy,A812,0,0
+Infection - other,NA,ICD-10,NA,A818,Other atypical virus infections of central nervous system,A818,0,0
+Infection - other,NA,ICD-10,NA,A819,"Atypical virus infection of central nervous system, unspecified",A819,0,0
+Infection - other,NA,ICD-10,NA,A820,Sylvatic rabies,A820,0,0
+Infection - other,NA,ICD-10,NA,A821,Urban rabies,A821,0,0
+Infection - other,NA,ICD-10,NA,A829,"Rabies, unspecified",A829,0,0
+Infection - other,NA,ICD-10,NA,A830,Japanese encephalitis,A830,0,0
+Infection - other,NA,ICD-10,NA,A831,Western equine encephalitis,A831,0,0
+Infection - other,NA,ICD-10,NA,A832,Eastern equine encephalitis,A832,0,0
+Infection - other,NA,ICD-10,NA,A833,St Louis encephalitis,A833,0,0
+Infection - other,NA,ICD-10,NA,A834,Australian encephalitis,A834,0,0
+Infection - other,NA,ICD-10,NA,A835,California encephalitis,A835,0,0
+Infection - other,NA,ICD-10,NA,A836,Rocio virus disease,A836,0,0
+Infection - other,NA,ICD-10,NA,A838,Other mosquito-borne viral encephalitis,A838,0,0
+Infection - other,NA,ICD-10,NA,A839,"Mosquito-borne viral encephalitis, unspecified",A839,0,0
+Infection - other,NA,ICD-10,NA,A840,Far Eastern tick-borne encephalitis [Russian spring-summer encephalitis],A840,0,0
+Infection - other,NA,ICD-10,NA,A841,Central European tick-borne encephalitis,A841,0,0
+Infection - other,NA,ICD-10,NA,A848,Other tick-borne viral encephalitis,A848,0,0
+Infection - other,NA,ICD-10,NA,A849,"Tick-borne viral encephalitis, unspecified",A849,0,0
+Infection - other,NA,ICD-10,NA,A850,Enteroviral encephalitis,A850,0,0
+Infection - other,NA,ICD-10,NA,A851,Adenoviral encephalitis,A851,0,0
+Infection - other,NA,ICD-10,NA,A852,"Arthropod-borne viral encephalitis, unspecified",A852,0,0
+Infection - other,NA,ICD-10,NA,A858,Other specified viral encephalitis,A858,0,0
+Infection - other,NA,ICD-10,NA,A86X,Unspecified viral encephalitis,A86X,0,0
+Infection - other,NA,ICD-10,NA,A870,Enteroviral meningitis,A870,0,0
+Infection - other,NA,ICD-10,NA,A871,Adenoviral meningitis,A871,0,0
+Infection - other,NA,ICD-10,NA,A872,Lymphocytic choriomeningitis,A872,0,0
+Infection - other,NA,ICD-10,NA,A878,Other viral meningitis,A878,0,0
+Infection - other,NA,ICD-10,NA,A879,"Viral meningitis, unspecified",A879,0,0
+Infection - other,NA,ICD-10,NA,A880,Enteroviral exanthematous fever [Boston exanthem],A880,0,0
+Infection - other,NA,ICD-10,NA,A881,Epidemic vertigo,A881,0,0
+Infection - other,NA,ICD-10,NA,A888,Other specified viral infections of central nervous system,A888,0,0
+Infection - other,NA,ICD-10,NA,A89X,Unspecified viral infection of central nervous system,A89X,0,0
+Infection - other,NA,ICD-10,NA,A920,Chikungunya virus disease,A920,0,0
+Infection - other,NA,ICD-10,NA,A921,O'nyong-nyong fever,A921,0,0
+Infection - other,NA,ICD-10,NA,A922,Venezuelan equine fever,A922,0,0
+Infection - other,NA,ICD-10,NA,A923,West Nile virus infection,A923,0,0
+Infection - other,NA,ICD-10,NA,A924,Rift Valley fever,A924,0,0
+Infection - other,NA,ICD-10,NA,A928,Other specified mosquito-borne viral fevers,A928,0,0
+Infection - other,NA,ICD-10,NA,A929,"Mosquito-borne viral fever, unspecified",A929,0,0
+Infection - other,NA,ICD-10,NA,A930,Oropouche virus disease,A930,0,0
+Infection - other,NA,ICD-10,NA,A931,Sandfly fever,A931,0,0
+Infection - other,NA,ICD-10,NA,A932,Colorado tick fever,A932,0,0
+Infection - other,NA,ICD-10,NA,A938,Other specified arthropod-borne viral fevers,A938,0,0
+Infection - other,NA,ICD-10,NA,A94X,Unspecified arthropod-borne viral fever,A94X,0,0
+Infection - other,NA,ICD-10,NA,A950,Sylvatic yellow fever,A950,0,0
+Infection - other,NA,ICD-10,NA,A951,Urban yellow fever,A951,0,0
+Infection - other,NA,ICD-10,NA,A959,"Yellow fever, unspecified",A959,0,0
+Infection - other,NA,ICD-10,NA,A960,Junin haemorrhagic fever,A960,0,0
+Infection - other,NA,ICD-10,NA,A961,Machupo haemorrhagic fever,A961,0,0
+Infection - other,NA,ICD-10,NA,A962,Lassa fever,A962,0,0
+Infection - other,NA,ICD-10,NA,A968,Other arenaviral haemorrhagic fevers,A968,0,0
+Infection - other,NA,ICD-10,NA,A969,"Arenaviral haemorrhagic fever, unspecified",A969,0,0
+Infection - other,NA,ICD-10,NA,A970,Dengue without warning signs,A970,0,0
+Infection - other,NA,ICD-10,NA,A971,Dengue with warning signs,A971,0,0
+Infection - other,NA,ICD-10,NA,A972,Severe Dengue,A972,0,0
+Infection - other,NA,ICD-10,NA,A979,"Dengue, unspecified",A979,0,0
+Infection - other,NA,ICD-10,NA,A980,Crimean-Congo haemorrhagic fever,A980,0,0
+Infection - other,NA,ICD-10,NA,A981,Omsk haemorrhagic fever,A981,0,0
+Infection - other,NA,ICD-10,NA,A982,Kyasanur Forest disease,A982,0,0
+Infection - other,NA,ICD-10,NA,A983,Marburg virus disease,A983,0,0
+Infection - other,NA,ICD-10,NA,A984,Ebola virus disease,A984,0,0
+Infection - other,NA,ICD-10,NA,A985,Haemorrhagic fever with renal syndrome,A985,0,0
+Infection - other,NA,ICD-10,NA,A988,Other specified viral haemorrhagic fevers,A988,0,0
+Infection - other,NA,ICD-10,NA,A99X,Unspecified viral haemorrhagic fever,A99X,0,0
+Infection - other,NA,ICD-10,NA,B000,Eczema herpeticum,B000,0,0
+Infection - other,NA,ICD-10,NA,B001,Herpesviral vesicular dermatitis,B001,0,0
+Infection - other,NA,ICD-10,NA,B002,Herpesviral gingivostomatitis and pharyngotonsillitis,B002,0,0
+Infection - other,NA,ICD-10,NA,B003,Herpesviral meningitis,B003,0,0
+Infection - other,NA,ICD-10,NA,B004,Herpesviral encephalitis,B004,0,0
+Infection - other,NA,ICD-10,NA,B005,Herpesviral ocular disease,B005,0,0
+Infection - other,NA,ICD-10,NA,B007,Disseminated herpesviral disease,B007,0,0
+Infection - other,NA,ICD-10,NA,B008,Other forms of herpesviral infection,B008,0,0
+Infection - other,NA,ICD-10,NA,B009,"Herpesviral infection, unspecified",B009,0,0
+Infection - other,NA,ICD-10,NA,B010,Varicella meningitis,B010,0,0
+Infection - other,NA,ICD-10,NA,B011,Varicella encephalitis,B011,0,0
+Infection - other,NA,ICD-10,NA,B018,Varicella with other complications,B018,0,0
+Infection - other,NA,ICD-10,NA,B019,Varicella without complication,B019,0,0
+Infection - other,NA,ICD-10,NA,B03X,Smallpox,B03X,0,0
+Infection - other,NA,ICD-10,NA,B04X,Monkeypox,B04X,0,0
+Infection - other,NA,ICD-10,NA,B050,Measles complicated by encephalitis,B050,0,0
+Infection - other,NA,ICD-10,NA,B051,Measles complicated by meningitis,B051,0,0
+Infection - other,NA,ICD-10,NA,B053,Measles complicated by otitis media,B053,0,0
+Infection - other,NA,ICD-10,NA,B054,Measles with intestinal complications,B054,0,0
+Infection - other,NA,ICD-10,NA,B058,Measles with other complications,B058,0,0
+Infection - other,NA,ICD-10,NA,B059,Measles without complication,B059,0,0
+Infection - other,NA,ICD-10,NA,B060,Rubella with neurological complications,B060,0,0
+Infection - other,NA,ICD-10,NA,B068,Rubella with other complications,B068,0,0
+Infection - other,NA,ICD-10,NA,B069,Rubella without complication,B069,0,0
+Infection - other,NA,ICD-10,NA,B07X,Viral warts,B07X,0,0
+Infection - other,NA,ICD-10,NA,B080,Other orthopoxvirus infections,B080,0,0
+Infection - other,NA,ICD-10,NA,B081,Molluscum contagiosum,B081,0,0
+Infection - other,NA,ICD-10,NA,B082,Exanthema subitum [sixth disease],B082,0,0
+Infection - other,NA,ICD-10,NA,B083,Erythema infectiosum [fifth disease],B083,0,0
+Infection - other,NA,ICD-10,NA,B084,Enteroviral vesicular stomatitis with exanthem,B084,0,0
+Infection - other,NA,ICD-10,NA,B085,Enteroviral vesicular pharyngitis,B085,0,0
+Infection - other,NA,ICD-10,NA,B088,Other specified viral infections characterized by skin and mucous membrane lesions,B088,0,0
+Infection - other,NA,ICD-10,NA,B09X,Unspecified viral infection characterized by skin and mucous membrane lesions,B09X,0,0
+Infection - other,NA,ICD-10,NA,B150,Hepatitis A with hepatic coma,B150,0,0
+Infection - other,NA,ICD-10,NA,B159,Hepatitis A without hepatic coma,B159,0,0
+Infection - other,NA,ICD-10,NA,B160,Acute hepatitis B with delta-agent (coinfection) with hepatic coma,B160,0,0
+Infection - other,NA,ICD-10,NA,B161,Acute hepatitis B with delta-agent (coinfection) without hepatic coma,B161,0,0
+Infection - other,NA,ICD-10,NA,B162,Acute hepatitis B without delta-agent with hepatic coma,B162,0,0
+Infection - other,NA,ICD-10,NA,B169,Acute hepatitis B without delta-agent and without hepatic coma,B169,0,0
+Infection - other,NA,ICD-10,NA,B170,Acute delta-(super)infection of hepatitis B carrier,B170,0,0
+Infection - other,NA,ICD-10,NA,B171,Acute hepatitis C,B171,0,0
+Infection - other,NA,ICD-10,NA,B172,Acute hepatitis E,B172,0,0
+Infection - other,NA,ICD-10,NA,B178,Other specified acute viral hepatitis,B178,0,0
+Infection - other,NA,ICD-10,NA,B179,"Acute viral hepatitis, unspecified",B179,0,0
+Infection - other,NA,ICD-10,NA,B180,Chronic viral hepatitis B with delta-agent,B180,0,0
+Infection - other,NA,ICD-10,NA,B181,Chronic viral hepatitis B without delta-agent,B181,0,0
+Infection - other,NA,ICD-10,NA,B182,Chronic viral hepatitis C,B182,0,0
+Infection - other,NA,ICD-10,NA,B188,Other chronic viral hepatitis,B188,0,0
+Infection - other,NA,ICD-10,NA,B189,"Chronic viral hepatitis, unspecified",B189,0,0
+Infection - other,NA,ICD-10,NA,B190,Unspecified viral hepatitis with hepatic coma,B190,0,0
+Infection - other,NA,ICD-10,NA,B199,Unspecified viral hepatitis without hepatic coma,B199,0,0
+Infection - other,NA,ICD-10,NA,B200,HIV disease resulting in mycobacterial infection,B200,0,0
+Infection - other,NA,ICD-10,NA,B201,HIV disease resulting in other bacterial infections,B201,0,0
+Infection - other,NA,ICD-10,NA,B202,HIV disease resulting in cytomegaloviral disease,B202,0,0
+Infection - other,NA,ICD-10,NA,B203,HIV disease resulting in other viral infections,B203,0,0
+Infection - other,NA,ICD-10,NA,B204,HIV disease resulting in candidiasis,B204,0,0
+Infection - other,NA,ICD-10,NA,B205,HIV disease resulting in other mycoses,B205,0,0
+Infection - other,NA,ICD-10,NA,B206,HIV disease resulting in Pneumocystis jirovecii pneumonia,B206,0,0
+Infection - other,NA,ICD-10,NA,B207,HIV disease resulting in multiple infections,B207,0,0
+Infection - other,NA,ICD-10,NA,B208,HIV disease resulting in other infectious and parasitic diseases,B208,0,0
+Infection - other,NA,ICD-10,NA,B209,HIV disease resulting in unspecified infectious or parasitic disease,B209,0,0
+Infection - other,NA,ICD-10,NA,B210,HIV disease resulting in Kaposi sarcoma,B210,0,0
+Infection - other,NA,ICD-10,NA,B211,HIV disease resulting in Burkitt lymphoma,B211,0,0
+Infection - other,NA,ICD-10,NA,B212,HIV disease resulting in other types of non-Hodgkin lymphoma,B212,0,0
+Infection - other,NA,ICD-10,NA,B213,"HIV disease resulting in other malignant neoplasms of lymphoid, haematopoietic and related tissue",B213,0,0
+Infection - other,NA,ICD-10,NA,B217,HIV disease resulting in multiple malignant neoplasms,B217,0,0
+Infection - other,NA,ICD-10,NA,B218,HIV disease resulting in other malignant neoplasms,B218,0,0
+Infection - other,NA,ICD-10,NA,B219,HIV disease resulting in unspecified malignant neoplasm,B219,0,0
+Infection - other,NA,ICD-10,NA,B220,HIV disease resulting in encephalopathy,B220,0,0
+Infection - other,NA,ICD-10,NA,B221,HIV disease resulting in lymphoid interstitial pneumonitis,B221,0,0
+Infection - other,NA,ICD-10,NA,B222,HIV disease resulting in wasting syndrome,B222,0,0
+Infection - other,NA,ICD-10,NA,B227,HIV disease resulting in multiple diseases classified elsewhere,B227,0,0
+Infection - other,NA,ICD-10,NA,B230,Acute HIV infection syndrome,B230,0,0
+Infection - other,NA,ICD-10,NA,B231,HIV disease resulting in (persistent) generalized lymphadenopathy,B231,0,0
+Infection - other,NA,ICD-10,NA,B232,"HIV disease resulting in haematological and immunological abnormalities, not elsewhere classified",B232,0,0
+Infection - other,NA,ICD-10,NA,B238,HIV disease resulting in other specified conditions,B238,0,0
+Infection - other,NA,ICD-10,NA,B24X,Unspecified human immunodeficiency virus [HIV] disease,B24X,0,0
+Infection - other,NA,ICD-10,NA,B251,Cytomegaloviral hepatitis,B251,0,0
+Infection - other,NA,ICD-10,NA,B252,Cytomegaloviral pancreatitis,B252,0,0
+Infection - other,NA,ICD-10,NA,B258,Other cytomegaloviral diseases,B258,0,0
+Infection - other,NA,ICD-10,NA,B259,"Cytomegaloviral disease, unspecified",B259,0,0
+Infection - other,NA,ICD-10,NA,B260,Mumps orchitis,B260,0,0
+Infection - other,NA,ICD-10,NA,B261,Mumps meningitis,B261,0,0
+Infection - other,NA,ICD-10,NA,B262,Mumps encephalitis,B262,0,0
+Infection - other,NA,ICD-10,NA,B263,Mumps pancreatitis,B263,0,0
+Infection - other,NA,ICD-10,NA,B268,Mumps with other complications,B268,0,0
+Infection - other,NA,ICD-10,NA,B269,Mumps without complication,B269,0,0
+Infection - other,NA,ICD-10,NA,B270,Gammaherpesviral mononucleosis,B270,0,0
+Infection - other,NA,ICD-10,NA,B271,Cytomegaloviral mononucleosis,B271,0,0
+Infection - other,NA,ICD-10,NA,B278,Other infectious mononucleosis,B278,0,0
+Infection - other,NA,ICD-10,NA,B279,"Infectious mononucleosis, unspecified",B279,0,0
+Infection - other,NA,ICD-10,NA,B300,Keratoconjunctivitis due to adenovirus,B300,0,0
+Infection - other,NA,ICD-10,NA,B301,Conjunctivitis due to adenovirus,B301,0,0
+Infection - other,NA,ICD-10,NA,B302,Viral pharyngoconjunctivitis,B302,0,0
+Infection - other,NA,ICD-10,NA,B303,Acute epidemic haemorrhagic conjunctivitis (enteroviral),B303,0,0
+Infection - other,NA,ICD-10,NA,B308,Other viral conjunctivitis,B308,0,0
+Infection - other,NA,ICD-10,NA,B309,"Viral conjunctivitis, unspecified",B309,0,0
+Infection - other,NA,ICD-10,NA,B330,Epidemic myalgia,B330,0,0
+Infection - other,NA,ICD-10,NA,B331,Ross River disease,B331,0,0
+Infection - other,NA,ICD-10,NA,B332,Viral carditis,B332,0,0
+Infection - other,NA,ICD-10,NA,B333,"Retrovirus infections, not elsewhere classified",B333,0,0
+Infection - other,NA,ICD-10,NA,B334,Hantavirus (cardio-)pulmonary syndrome [HPS] [HCPS],B334,0,0
+Infection - other,NA,ICD-10,NA,B338,Other specified viral diseases,B338,0,0
+Infection - other,NA,ICD-10,NA,B340,"Adenovirus infection, unspecified site",B340,0,0
+Infection - other,NA,ICD-10,NA,B341,"Enterovirus infection, unspecified site",B341,0,0
+Infection - other,NA,ICD-10,NA,B342,"Coronavirus infection, unspecified site",B342,0,0
+Infection - other,NA,ICD-10,NA,B343,"Parvovirus infection, unspecified site",B343,0,0
+Infection - other,NA,ICD-10,NA,B344,"Papovavirus infection, unspecified site",B344,0,0
+Infection - other,NA,ICD-10,NA,B348,Other viral infections of unspecified site,B348,0,0
+Infection - other,NA,ICD-10,NA,B349,"Viral infection, unspecified",B349,0,0
+Infection - other,NA,ICD-10,NA,B350,Tinea barbae and tinea capitis,B350,0,0
+Infection - other,NA,ICD-10,NA,B351,Tinea unguium,B351,0,0
+Infection - other,NA,ICD-10,NA,B352,Tinea manuum,B352,0,0
+Infection - other,NA,ICD-10,NA,B353,Tinea pedis,B353,0,0
+Infection - other,NA,ICD-10,NA,B354,Tinea corporis,B354,0,0
+Infection - other,NA,ICD-10,NA,B355,Tinea imbricata,B355,0,0
+Infection - other,NA,ICD-10,NA,B356,Tinea inguinalis [Tinea cruris],B356,0,0
+Infection - other,NA,ICD-10,NA,B358,Other dermatophytoses,B358,0,0
+Infection - other,NA,ICD-10,NA,B359,"Dermatophytosis, unspecified",B359,0,0
+Infection - other,NA,ICD-10,NA,B360,Pityriasis versicolor,B360,0,0
+Infection - other,NA,ICD-10,NA,B361,Tinea nigra,B361,0,0
+Infection - other,NA,ICD-10,NA,B362,White piedra,B362,0,0
+Infection - other,NA,ICD-10,NA,B363,Black piedra,B363,0,0
+Infection - other,NA,ICD-10,NA,B368,Other specified superficial mycoses,B368,0,0
+Infection - other,NA,ICD-10,NA,B369,"Superficial mycosis, unspecified",B369,0,0
+Infection - other,NA,ICD-10,NA,B372,Candidiasis of skin and nail,B372,0,0
+Infection - other,NA,ICD-10,NA,B374,Candidiasis of other urogenital sites,B374,0,0
+Infection - other,NA,ICD-10,NA,B375,Candidal meningitis,B375,0,0
+Infection - other,NA,ICD-10,NA,B376,Candidal endocarditis,B376,0,0
+Infection - other,NA,ICD-10,NA,B378,Candidiasis of other sites,B378,0,0
+Infection - other,NA,ICD-10,NA,B379,"Candidiasis, unspecified",B379,0,0
+Infection - other,NA,ICD-10,NA,B383,Cutaneous coccidioidomycosis,B383,0,0
+Infection - other,NA,ICD-10,NA,B384,Coccidioidomycosis meningitis,B384,0,0
+Infection - other,NA,ICD-10,NA,B387,Disseminated coccidioidomycosis,B387,0,0
+Infection - other,NA,ICD-10,NA,B388,Other forms of coccidioidomycosis,B388,0,0
+Infection - other,NA,ICD-10,NA,B389,"Coccidioidomycosis, unspecified",B389,0,0
+Infection - other,NA,ICD-10,NA,B393,Disseminated histoplasmosis capsulati,B393,0,0
+Infection - other,NA,ICD-10,NA,B394,"Histoplasmosis capsulati, unspecified",B394,0,0
+Infection - other,NA,ICD-10,NA,B395,Histoplasmosis duboisii,B395,0,0
+Infection - other,NA,ICD-10,NA,B399,"Histoplasmosis, unspecified",B399,0,0
+Infection - other,NA,ICD-10,NA,B403,Cutaneous blastomycosis,B403,0,0
+Infection - other,NA,ICD-10,NA,B407,Disseminated blastomycosis,B407,0,0
+Infection - other,NA,ICD-10,NA,B408,Other forms of blastomycosis,B408,0,0
+Infection - other,NA,ICD-10,NA,B409,"Blastomycosis, unspecified",B409,0,0
+Infection - other,NA,ICD-10,NA,B417,Disseminated paracoccidioidomycosis,B417,0,0
+Infection - other,NA,ICD-10,NA,B418,Other forms of paracoccidioidomycosis,B418,0,0
+Infection - other,NA,ICD-10,NA,B419,"Paracoccidioidomycosis, unspecified",B419,0,0
+Infection - other,NA,ICD-10,NA,B421,Lymphocutaneous sporotrichosis,B421,0,0
+Infection - other,NA,ICD-10,NA,B427,Disseminated sporotrichosis,B427,0,0
+Infection - other,NA,ICD-10,NA,B428,Other forms of sporotrichosis,B428,0,0
+Infection - other,NA,ICD-10,NA,B429,"Sporotrichosis, unspecified",B429,0,0
+Infection - other,NA,ICD-10,NA,B430,Cutaneous chromomycosis,B430,0,0
+Infection - other,NA,ICD-10,NA,B431,Phaeomycotic brain abscess,B431,0,0
+Infection - other,NA,ICD-10,NA,B432,Subcutaneous phaeomycotic abscess and cyst,B432,0,0
+Infection - other,NA,ICD-10,NA,B438,Other forms of chromomycosis,B438,0,0
+Infection - other,NA,ICD-10,NA,B439,"Chromomycosis, unspecified",B439,0,0
+Infection - other,NA,ICD-10,NA,B442,Tonsillar aspergillosis,B442,0,0
+Infection - other,NA,ICD-10,NA,B447,Disseminated aspergillosis,B447,0,0
+Infection - other,NA,ICD-10,NA,B448,Other forms of aspergillosis,B448,0,0
+Infection - other,NA,ICD-10,NA,B449,"Aspergillosis, unspecified",B449,0,0
+Infection - other,NA,ICD-10,NA,B451,Cerebral cryptococcosis,B451,0,0
+Infection - other,NA,ICD-10,NA,B452,Cutaneous cryptococcosis,B452,0,0
+Infection - other,NA,ICD-10,NA,B453,Osseous cryptococcosis,B453,0,0
+Infection - other,NA,ICD-10,NA,B457,Disseminated cryptococcosis,B457,0,0
+Infection - other,NA,ICD-10,NA,B458,Other forms of cryptococcosis,B458,0,0
+Infection - other,NA,ICD-10,NA,B459,"Cryptococcosis, unspecified",B459,0,0
+Infection - other,NA,ICD-10,NA,B461,Rhinocerebral mucormycosis,B461,0,0
+Infection - other,NA,ICD-10,NA,B462,Gastrointestinal mucormycosis,B462,0,0
+Infection - other,NA,ICD-10,NA,B463,Cutaneous mucormycosis,B463,0,0
+Infection - other,NA,ICD-10,NA,B464,Disseminated mucormycosis,B464,0,0
+Infection - other,NA,ICD-10,NA,B465,"Mucormycosis, unspecified",B465,0,0
+Infection - other,NA,ICD-10,NA,B468,Other zygomycoses,B468,0,0
+Infection - other,NA,ICD-10,NA,B469,"Zygomycosis, unspecified",B469,0,0
+Infection - other,NA,ICD-10,NA,B470,Eumycetoma,B470,0,0
+Infection - other,NA,ICD-10,NA,B471,Actinomycetoma,B471,0,0
+Infection - other,NA,ICD-10,NA,B479,"Mycetoma, unspecified",B479,0,0
+Infection - other,NA,ICD-10,NA,B480,Lobomycosis,B480,0,0
+Infection - other,NA,ICD-10,NA,B481,Rhinosporidiosis,B481,0,0
+Infection - other,NA,ICD-10,NA,B482,Allescheriasis,B482,0,0
+Infection - other,NA,ICD-10,NA,B483,Geotrichosis,B483,0,0
+Infection - other,NA,ICD-10,NA,B484,Penicillosis,B484,0,0
+Infection - other,NA,ICD-10,NA,B487,Opportunistic mycoses,B487,0,0
+Infection - other,NA,ICD-10,NA,B488,Other specified mycoses,B488,0,0
+Infection - other,NA,ICD-10,NA,B49X,Unspecified mycosis,B49X,0,0
+Infection - other,NA,ICD-10,NA,B500,Plasmodium falciparum malaria with cerebral complications,B500,0,0
+Infection - other,NA,ICD-10,NA,B508,Other severe and complicated Plasmodium falciparum malaria,B508,0,0
+Infection - other,NA,ICD-10,NA,B509,"Plasmodium falciparum malaria, unspecified",B509,0,0
+Infection - other,NA,ICD-10,NA,B510,Plasmodium vivax malaria with rupture of spleen,B510,0,0
+Infection - other,NA,ICD-10,NA,B518,Plasmodium vivax malaria with other complications,B518,0,0
+Infection - other,NA,ICD-10,NA,B519,Plasmodium vivax malaria without complication,B519,0,0
+Infection - other,NA,ICD-10,NA,B520,Plasmodium malariae malaria with nephropathy,B520,0,0
+Infection - other,NA,ICD-10,NA,B528,Plasmodium malariae malaria with other complications,B528,0,0
+Infection - other,NA,ICD-10,NA,B529,Plasmodium malariae malaria without complication,B529,0,0
+Infection - other,NA,ICD-10,NA,B530,Plasmodium ovale malaria,B530,0,0
+Infection - other,NA,ICD-10,NA,B531,Malaria due to simian plasmodia,B531,0,0
+Infection - other,NA,ICD-10,NA,B538,"Other parasitologically confirmed malaria, not elsewhere classified",B538,0,0
+Infection - other,NA,ICD-10,NA,B54X,Unspecified malaria,B54X,0,0
+Infection - other,NA,ICD-10,NA,B550,Visceral leishmaniasis,B550,0,0
+Infection - other,NA,ICD-10,NA,B551,Cutaneous leishmaniasis,B551,0,0
+Infection - other,NA,ICD-10,NA,B552,Mucocutaneous leishmaniasis,B552,0,0
+Infection - other,NA,ICD-10,NA,B559,"Leishmaniasis, unspecified",B559,0,0
+Infection - other,NA,ICD-10,NA,B560,Gambiense trypanosomiasis,B560,0,0
+Infection - other,NA,ICD-10,NA,B561,Rhodesiense trypanosomiasis,B561,0,0
+Infection - other,NA,ICD-10,NA,B569,"African trypanosomiasis, unspecified",B569,0,0
+Infection - other,NA,ICD-10,NA,B570,Acute Chagas disease with heart involvement,B570,0,0
+Infection - other,NA,ICD-10,NA,B571,Acute Chagas disease without heart involvement,B571,0,0
+Infection - other,NA,ICD-10,NA,B572,Chagas disease (chronic) with heart involvement,B572,0,0
+Infection - other,NA,ICD-10,NA,B573,Chagas disease (chronic) with digestive system involvement,B573,0,0
+Infection - other,NA,ICD-10,NA,B574,Chagas disease (chronic) with nervous system involvement,B574,0,0
+Infection - other,NA,ICD-10,NA,B575,Chagas disease (chronic) with other organ involvement,B575,0,0
+Infection - other,NA,ICD-10,NA,B580,Toxoplasma oculopathy,B580,0,0
+Infection - other,NA,ICD-10,NA,B581,Toxoplasma hepatitis,B581,0,0
+Infection - other,NA,ICD-10,NA,B582,Toxoplasma meningoencephalitis,B582,0,0
+Infection - other,NA,ICD-10,NA,B588,Toxoplasmosis with other organ involvement,B588,0,0
+Infection - other,NA,ICD-10,NA,B589,"Toxoplasmosis, unspecified",B589,0,0
+Infection - other,NA,ICD-10,NA,B600,Babesiosis,B600,0,0
+Infection - other,NA,ICD-10,NA,B601,Acanthamoebiasis,B601,0,0
+Infection - other,NA,ICD-10,NA,B602,Naegleriasis,B602,0,0
+Infection - other,NA,ICD-10,NA,B608,Other specified protozoal diseases,B608,0,0
+Infection - other,NA,ICD-10,NA,B64X,Unspecified protozoal disease,B64X,0,0
+Infection - other,NA,ICD-10,NA,B650,Schistosomiasis due to Schistosoma haematobium [urinary schistosomiasis],B650,0,0
+Infection - other,NA,ICD-10,NA,B651,Schistosomiasis due to Schistosoma mansoni [intestinal schistosomiasis],B651,0,0
+Infection - other,NA,ICD-10,NA,B652,Schistosomiasis due to Schistosoma japonicum,B652,0,0
+Infection - other,NA,ICD-10,NA,B653,Cercarial dermatitis,B653,0,0
+Infection - other,NA,ICD-10,NA,B658,Other schistosomiases,B658,0,0
+Infection - other,NA,ICD-10,NA,B659,"Schistosomiasis, unspecified",B659,0,0
+Infection - other,NA,ICD-10,NA,B660,Opisthorchiasis,B660,0,0
+Infection - other,NA,ICD-10,NA,B661,Clonorchiasis,B661,0,0
+Infection - other,NA,ICD-10,NA,B662,Dicrocoeliasis,B662,0,0
+Infection - other,NA,ICD-10,NA,B663,Fascioliasis,B663,0,0
+Infection - other,NA,ICD-10,NA,B664,Paragonimiasis,B664,0,0
+Infection - other,NA,ICD-10,NA,B665,Fasciolopsiasis,B665,0,0
+Infection - other,NA,ICD-10,NA,B668,Other specified fluke infections,B668,0,0
+Infection - other,NA,ICD-10,NA,B669,"Fluke infection, unspecified",B669,0,0
+Infection - other,NA,ICD-10,NA,B670,Echinococcus granulosus infection of liver,B670,0,0
+Infection - other,NA,ICD-10,NA,B672,Echinococcus granulosus infection of bone,B672,0,0
+Infection - other,NA,ICD-10,NA,B673,"Echinococcus granulosus infection, other and multiple sites",B673,0,0
+Infection - other,NA,ICD-10,NA,B674,"Echinococcus granulosus infection, unspecified",B674,0,0
+Infection - other,NA,ICD-10,NA,B675,Echinococcus multilocularis infection of liver,B675,0,0
+Infection - other,NA,ICD-10,NA,B676,"Echinococcus multilocularis infection, other and multiple sites",B676,0,0
+Infection - other,NA,ICD-10,NA,B677,"Echinococcus multilocularis infection, unspecified",B677,0,0
+Infection - other,NA,ICD-10,NA,B678,"Echinococcosis, unspecified, of liver",B678,0,0
+Infection - other,NA,ICD-10,NA,B679,"Echinococcosis, other and unspecified",B679,0,0
+Infection - other,NA,ICD-10,NA,B680,Taenia solium taeniasis,B680,0,0
+Infection - other,NA,ICD-10,NA,B681,Taenia saginata taeniasis,B681,0,0
+Infection - other,NA,ICD-10,NA,B689,"Taeniasis, unspecified",B689,0,0
+Infection - other,NA,ICD-10,NA,B690,Cysticercosis of central nervous system,B690,0,0
+Infection - other,NA,ICD-10,NA,B691,Cysticercosis of eye,B691,0,0
+Infection - other,NA,ICD-10,NA,B698,Cysticercosis of other sites,B698,0,0
+Infection - other,NA,ICD-10,NA,B699,"Cysticercosis, unspecified",B699,0,0
+Infection - other,NA,ICD-10,NA,B700,Diphyllobothriasis,B700,0,0
+Infection - other,NA,ICD-10,NA,B701,Sparganosis,B701,0,0
+Infection - other,NA,ICD-10,NA,B710,Hymenolepiasis,B710,0,0
+Infection - other,NA,ICD-10,NA,B711,Dipylidiasis,B711,0,0
+Infection - other,NA,ICD-10,NA,B718,Other specified cestode infections,B718,0,0
+Infection - other,NA,ICD-10,NA,B719,"Cestode infection, unspecified",B719,0,0
+Infection - other,NA,ICD-10,NA,B72X,Dracunculiasis,B72X,0,0
+Infection - other,NA,ICD-10,NA,B73X,Onchocerciasis,B73X,0,0
+Infection - other,NA,ICD-10,NA,B740,Filariasis due to Wuchereria bancrofti,B740,0,0
+Infection - other,NA,ICD-10,NA,B741,Filariasis due to Brugia malayi,B741,0,0
+Infection - other,NA,ICD-10,NA,B742,Filariasis due to Brugia timori,B742,0,0
+Infection - other,NA,ICD-10,NA,B743,Loiasis,B743,0,0
+Infection - other,NA,ICD-10,NA,B744,Mansonelliasis,B744,0,0
+Infection - other,NA,ICD-10,NA,B748,Other filariases,B748,0,0
+Infection - other,NA,ICD-10,NA,B749,"Filariasis, unspecified",B749,0,0
+Infection - other,NA,ICD-10,NA,B75X,Trichinellosis,B75X,0,0
+Infection - other,NA,ICD-10,NA,B760,Ancylostomiasis,B760,0,0
+Infection - other,NA,ICD-10,NA,B761,Necatoriasis,B761,0,0
+Infection - other,NA,ICD-10,NA,B768,Other hookworm diseases,B768,0,0
+Infection - other,NA,ICD-10,NA,B769,"Hookworm disease, unspecified",B769,0,0
+Infection - other,NA,ICD-10,NA,B770,Ascariasis with intestinal complications,B770,0,0
+Infection - other,NA,ICD-10,NA,B778,Ascariasis with other complications,B778,0,0
+Infection - other,NA,ICD-10,NA,B779,"Ascariasis, unspecified",B779,0,0
+Infection - other,NA,ICD-10,NA,B780,Intestinal strongyloidiasis,B780,0,0
+Infection - other,NA,ICD-10,NA,B781,Cutaneous strongyloidiasis,B781,0,0
+Infection - other,NA,ICD-10,NA,B787,Disseminated strongyloidiasis,B787,0,0
+Infection - other,NA,ICD-10,NA,B789,"Strongyloidiasis, unspecified",B789,0,0
+Infection - other,NA,ICD-10,NA,B79X,Trichuriasis,B79X,0,0
+Infection - other,NA,ICD-10,NA,B80X,Enterobiasis,B80X,0,0
+Infection - other,NA,ICD-10,NA,B810,Anisakiasis,B810,0,0
+Infection - other,NA,ICD-10,NA,B811,Intestinal capillariasis,B811,0,0
+Infection - other,NA,ICD-10,NA,B812,Trichostrongyliasis,B812,0,0
+Infection - other,NA,ICD-10,NA,B813,Intestinal angiostrongyliasis,B813,0,0
+Infection - other,NA,ICD-10,NA,B814,Mixed intestinal helminthiases,B814,0,0
+Infection - other,NA,ICD-10,NA,B818,Other specified intestinal helminthiases,B818,0,0
+Infection - other,NA,ICD-10,NA,B820,"Intestinal helminthiasis, unspecified",B820,0,0
+Infection - other,NA,ICD-10,NA,B829,"Intestinal parasitism, unspecified",B829,0,0
+Infection - other,NA,ICD-10,NA,B830,Visceral larva migrans,B830,0,0
+Infection - other,NA,ICD-10,NA,B831,Gnathostomiasis,B831,0,0
+Infection - other,NA,ICD-10,NA,B832,Angiostrongyliasis due to Parastrongylus cantonensis,B832,0,0
+Infection - other,NA,ICD-10,NA,B833,Syngamiasis,B833,0,0
+Infection - other,NA,ICD-10,NA,B834,Internal hirudiniasis,B834,0,0
+Infection - other,NA,ICD-10,NA,B838,Other specified helminthiases,B838,0,0
+Infection - other,NA,ICD-10,NA,B839,"Helminthiasis, unspecified",B839,0,0
+Infection - other,NA,ICD-10,NA,B850,Pediculosis due to Pediculus humanus capitis,B850,0,0
+Infection - other,NA,ICD-10,NA,B851,Pediculosis due to Pediculus humanus corporis,B851,0,0
+Infection - other,NA,ICD-10,NA,B852,"Pediculosis, unspecified",B852,0,0
+Infection - other,NA,ICD-10,NA,B853,Phthiriasis,B853,0,0
+Infection - other,NA,ICD-10,NA,B854,Mixed pediculosis and phthiriasis,B854,0,0
+Infection - other,NA,ICD-10,NA,B86X,Scabies,B86X,0,0
+Infection - other,NA,ICD-10,NA,B870,Cutaneous myiasis,B870,0,0
+Infection - other,NA,ICD-10,NA,B871,Wound myiasis,B871,0,0
+Infection - other,NA,ICD-10,NA,B872,Ocular myiasis,B872,0,0
+Infection - other,NA,ICD-10,NA,B873,Nasopharyngeal myiasis,B873,0,0
+Infection - other,NA,ICD-10,NA,B874,Aural myiasis,B874,0,0
+Infection - other,NA,ICD-10,NA,B878,Myiasis of other sites,B878,0,0
+Infection - other,NA,ICD-10,NA,B879,"Myiasis, unspecified",B879,0,0
+Infection - other,NA,ICD-10,NA,B880,Other acariasis,B880,0,0
+Infection - other,NA,ICD-10,NA,B881,Tungiasis [sandflea infestation],B881,0,0
+Infection - other,NA,ICD-10,NA,B882,Other arthropod infestations,B882,0,0
+Infection - other,NA,ICD-10,NA,B883,External hirudiniasis,B883,0,0
+Infection - other,NA,ICD-10,NA,B888,Other specified infestations,B888,0,0
+Infection - other,NA,ICD-10,NA,B889,"Infestation, unspecified",B889,0,0
+Infection - other,NA,ICD-10,NA,B89X,Unspecified parasitic disease,B89X,0,0
+Infection - other,NA,ICD-10,NA,B900,Sequelae of central nervous system tuberculosis,B900,0,0
+Infection - other,NA,ICD-10,NA,B901,Sequelae of genitourinary tuberculosis,B901,0,0
+Infection - other,NA,ICD-10,NA,B902,Sequelae of tuberculosis of bones and joints,B902,0,0
+Infection - other,NA,ICD-10,NA,B908,Sequelae of tuberculosis of other organs,B908,0,0
+Infection - other,NA,ICD-10,NA,B91X,Sequelae of poliomyelitis,B91X,0,0
+Infection - other,NA,ICD-10,NA,B92X,Sequelae of leprosy,B92X,0,0
+Infection - other,NA,ICD-10,NA,B940,Sequelae of trachoma,B940,0,0
+Infection - other,NA,ICD-10,NA,B941,Sequelae of viral encephalitis,B941,0,0
+Infection - other,NA,ICD-10,NA,B942,Sequelae of viral hepatitis,B942,0,0
+Infection - other,NA,ICD-10,NA,B948,Sequelae of other specified infectious and parasitic diseases,B948,0,0
+Infection - other,NA,ICD-10,NA,B949,Sequelae of unspecified infectious or parasitic disease,B949,0,0
+Infection - other,NA,ICD-10,NA,B950,"Streptococcus, group A, as the cause of diseases classified to other chapters",B950,0,0
+Infection - other,NA,ICD-10,NA,B951,"Streptococcus, group B, as the cause of diseases classified to other chapters",B951,0,0
+Infection - other,NA,ICD-10,NA,B952,Streptococcus group D and enterococcus as the cause of diseases classified to other chapters,B952,0,0
+Infection - other,NA,ICD-10,NA,B953,Streptococcus pneumoniae as the cause of diseases classified to other chapters,B953,0,0
+Infection - other,NA,ICD-10,NA,B954,Other streptococcus as the cause of diseases classified to other chapters,B954,0,0
+Infection - other,NA,ICD-10,NA,B955,Unspecified streptococcus as the cause of diseases classified to other chapters,B955,0,0
+Infection - other,NA,ICD-10,NA,B956,Staphylococcus aureus as the cause of diseases classified to other chapters,B956,0,0
+Infection - other,NA,ICD-10,NA,B957,Other staphylococcus as the cause of diseases classified to other chapters,B957,0,0
+Infection - other,NA,ICD-10,NA,B958,Unspecified staphylococcus as the cause of diseases classified to other chapters,B958,0,0
+Infection - other,NA,ICD-10,NA,B960,Mycoplasma pneumoniae [M. pneumoniae] as the cause of diseases classified to other chapters,B960,0,0
+Infection - other,NA,ICD-10,NA,B961,Klebsiella pneumoniae [K. pneumoniae] as the cause of diseases classified to other chapters,B961,0,0
+Infection - other,NA,ICD-10,NA,B962,Escherichia coli [E. coli] as the cause of diseases classified to other chapters,B962,0,0
+Infection - other,NA,ICD-10,NA,B963,Haemophilus influenzae [H. influenzae] as the cause of diseases classified to other chapters,B963,0,0
+Infection - other,NA,ICD-10,NA,B964,Proteus (mirabilis)(morganii) as the cause of diseases classified to other chapters,B964,0,0
+Infection - other,NA,ICD-10,NA,B965,Pseudomonas (aeruginosa) as the cause of diseases classified to other chapters,B965,0,0
+Infection - other,NA,ICD-10,NA,B966,Bacillus fragilis [B. fragilis] as the cause of diseases classified to other chapters,B966,0,0
+Infection - other,NA,ICD-10,NA,B967,Clostridium perfringens [C. perfringens] as the cause of diseases classified to other chapters,B967,0,0
+Infection - other,NA,ICD-10,NA,B968,Other specified bacterial agents as the cause of diseases classified to other chapters,B968,0,0
+Infection - other,NA,ICD-10,NA,B970,Adenovirus as the cause of diseases classified to other chapters,B970,0,0
+Infection - other,NA,ICD-10,NA,B971,Enterovirus as the cause of diseases classified to other chapters,B971,0,0
+Infection - other,NA,ICD-10,NA,B972,Coronavirus as the cause of diseases classified to other chapters,B972,0,0
+Infection - other,NA,ICD-10,NA,B973,Retrovirus as the cause of diseases classified to other chapters,B973,0,0
+Infection - other,NA,ICD-10,NA,B974,Respiratory syncytial virus as the cause of diseases classified to other chapters,B974,0,0
+Infection - other,NA,ICD-10,NA,B975,Reovirus as the cause of diseases classified to other chapters,B975,0,0
+Infection - other,NA,ICD-10,NA,B976,Parvovirus as the cause of diseases classified to other chapters,B976,0,0
+Infection - other,NA,ICD-10,NA,B977,Papillomavirus as the cause of diseases classified to other chapters,B977,0,0
+Infection - other,NA,ICD-10,NA,B978,Other viral agents as the cause of diseases classified to other chapters,B978,0,0
+Infection - other,NA,ICD-10,NA,B980,Helicobacter pylori [H.pylori] as the cause of diseases classified to other chapters,B980,0,0
+Infection - other,NA,ICD-10,NA,B981,Vibrio vulnificus as the cause of diseases classified to other chapters,B981,0,0
+Infection - other,NA,ICD-10,NA,B99X,Other and unspecified infectious diseases,B99X,0,0
+Infection - other,NA,ICD-10,A00,NA,Cholera,A00,0,0
+Infection - other,NA,ICD-10,A01,NA,Typhoid and paratyphoid fevers,A01,0,0
+Infection - other,NA,ICD-10,A02,NA,Other salmonella infections,A02,0,0
+Infection - other,NA,ICD-10,A03,NA,Shigellosis,A03,0,0
+Infection - other,NA,ICD-10,A04,NA,Other bacterial intestinal infections,A04,0,0
+Infection - other,NA,ICD-10,A05,NA,"Other bacterial foodborne intoxications, not elsewhere classified",A05,0,0
+Infection - other,NA,ICD-10,A06,NA,Amoebiasis,A06,0,0
+Infection - other,NA,ICD-10,A07,NA,Other protozoal intestinal diseases,A07,0,0
+Infection - other,NA,ICD-10,A08,NA,Viral and other specified intestinal infections,A08,0,0
+Infection - other,NA,ICD-10,A09,NA,Other gastroenteritis and colitis of infectious and unspecified origin,A09,0,0
+Infection - other,NA,ICD-10,A20,NA,Plague,A20,0,0
+Infection - other,NA,ICD-10,A21,NA,Tularaemia,A21,0,0
+Infection - other,NA,ICD-10,A22,NA,Anthrax,A22,0,0
+Infection - other,NA,ICD-10,A23,NA,Brucellosis,A23,0,0
+Infection - other,NA,ICD-10,A24,NA,Glanders and melioidosis,A24,0,0
+Infection - other,NA,ICD-10,A25,NA,Rat-bite fevers,A25,0,0
+Infection - other,NA,ICD-10,A26,NA,Erysipeloid,A26,0,0
+Infection - other,NA,ICD-10,A27,NA,Leptospirosis,A27,0,0
+Infection - other,NA,ICD-10,A28,NA,"Other zoonotic bacterial diseases, not elsewhere classified",A28,0,0
+Infection - other,NA,ICD-10,A30,NA,Leprosy [Hansen disease],A30,0,0
+Infection - other,NA,ICD-10,A31,NA,Infection due to other mycobacteria,A31,0,0
+Infection - other,NA,ICD-10,A32,NA,Listeriosis,A32,0,0
+Infection - other,NA,ICD-10,A36,NA,Diphtheria,A36,0,0
+Infection - other,NA,ICD-10,A39,NA,Meningococcal infection,A39,0,0
+Infection - other,NA,ICD-10,A42,NA,Actinomycosis,A42,0,0
+Infection - other,NA,ICD-10,A43,NA,Nocardiosis,A43,0,0
+Infection - other,NA,ICD-10,A44,NA,Bartonellosis,A44,0,0
+Infection - other,NA,ICD-10,A48,NA,"Other bacterial diseases, not elsewhere classified",A48,0,0
+Infection - other,NA,ICD-10,A49,NA,Bacterial infection of unspecified site,A49,0,0
+Infection - other,NA,ICD-10,A50,NA,Congenital syphilis,A50,0,0
+Infection - other,NA,ICD-10,A51,NA,Early syphilis,A51,0,0
+Infection - other,NA,ICD-10,A52,NA,Late syphilis,A52,0,0
+Infection - other,NA,ICD-10,A53,NA,Other and unspecified syphilis,A53,0,0
+Infection - other,NA,ICD-10,A54,NA,Gonococcal infection,A54,0,0
+Infection - other,NA,ICD-10,A56,NA,Other sexually transmitted chlamydial diseases,A56,0,0
+Infection - other,NA,ICD-10,A59,NA,Trichomoniasis,A59,0,0
+Infection - other,NA,ICD-10,A60,NA,Anogenital herpesviral [herpes simplex] infection,A60,0,0
+Infection - other,NA,ICD-10,A63,NA,"Other predominantly sexually transmitted diseases, not elsewhere classified",A63,0,0
+Infection - other,NA,ICD-10,A66,NA,Yaws,A66,0,0
+Infection - other,NA,ICD-10,A67,NA,Pinta [carate],A67,0,0
+Infection - other,NA,ICD-10,A68,NA,Relapsing fevers,A68,0,0
+Infection - other,NA,ICD-10,A69,NA,Other spirochaetal infections,A69,0,0
+Infection - other,NA,ICD-10,A71,NA,Trachoma,A71,0,0
+Infection - other,NA,ICD-10,A74,NA,Other diseases caused by chlamydiae,A74,0,0
+Infection - other,NA,ICD-10,A75,NA,Typhus fever,A75,0,0
+Infection - other,NA,ICD-10,A77,NA,Spotted fever [tick-borne rickettsioses],A77,0,0
+Infection - other,NA,ICD-10,A79,NA,Other rickettsioses,A79,0,0
+Infection - other,NA,ICD-10,A80,NA,Acute poliomyelitis,A80,0,0
+Infection - other,NA,ICD-10,A81,NA,Atypical virus infections of central nervous system,A81,0,0
+Infection - other,NA,ICD-10,A82,NA,Rabies,A82,0,0
+Infection - other,NA,ICD-10,A83,NA,Mosquito-borne viral encephalitis,A83,0,0
+Infection - other,NA,ICD-10,A84,NA,Tick-borne viral encephalitis,A84,0,0
+Infection - other,NA,ICD-10,A85,NA,"Other viral encephalitis, not elsewhere classified",A85,0,0
+Infection - other,NA,ICD-10,A87,NA,Viral meningitis,A87,0,0
+Infection - other,NA,ICD-10,A88,NA,"Other viral infections of central nervous system, not elsewhere classified",A88,0,0
+Infection - other,NA,ICD-10,A92,NA,Other mosquito-borne viral fevers,A92,0,0
+Infection - other,NA,ICD-10,A93,NA,"Other arthropod-borne viral fevers, not elsewhere classified",A93,0,0
+Infection - other,NA,ICD-10,A95,NA,Yellow fever,A95,0,0
+Infection - other,NA,ICD-10,A96,NA,Arenaviral haemorrhagic fever,A96,0,0
+Infection - other,NA,ICD-10,A97,NA,Dengue,A97,0,0
+Infection - other,NA,ICD-10,A98,NA,"Other viral haemorrhagic fevers, not elsewhere classified",A98,0,0
+Infection - other,NA,ICD-10,B00,NA,Herpesviral [herpes simplex] infections,B00,0,0
+Infection - other,NA,ICD-10,B01,NA,Varicella [chickenpox],B01,0,0
+Infection - other,NA,ICD-10,B05,NA,Measles,B05,0,0
+Infection - other,NA,ICD-10,B06,NA,Rubella [German measles],B06,0,0
+Infection - other,NA,ICD-10,B08,NA,"Other viral infections characterized by skin and mucous membrane lesions, not elsewhere classified",B08,0,0
+Infection - other,NA,ICD-10,B15,NA,Acute hepatitis A,B15,0,0
+Infection - other,NA,ICD-10,B16,NA,Acute hepatitis B,B16,0,0
+Infection - other,NA,ICD-10,B17,NA,Other acute viral hepatitis,B17,0,0
+Infection - other,NA,ICD-10,B18,NA,Chronic viral hepatitis,B18,0,0
+Infection - other,NA,ICD-10,B19,NA,Unspecified viral hepatitis,B19,0,0
+Infection - other,NA,ICD-10,B20,NA,Human immunodeficiency virus [HIV] disease resulting in infectious and parasitic diseases,B20,0,0
+Infection - other,NA,ICD-10,B21,NA,Human immunodeficiency virus [HIV] disease resulting in malignant neoplasms,B21,0,0
+Infection - other,NA,ICD-10,B22,NA,Human immunodeficiency virus [HIV] disease resulting in other specified diseases,B22,0,0
+Infection - other,NA,ICD-10,B23,NA,Human immunodeficiency virus [HIV] disease resulting in other conditions,B23,0,0
+Infection - other,NA,ICD-10,B25,NA,Cytomegaloviral disease,B25,0,0
+Infection - other,NA,ICD-10,B26,NA,Mumps,B26,0,0
+Infection - other,NA,ICD-10,B27,NA,Infectious mononucleosis,B27,0,0
+Infection - other,NA,ICD-10,B30,NA,Viral conjunctivitis,B30,0,0
+Infection - other,NA,ICD-10,B33,NA,"Other viral diseases, not elsewhere classified",B33,0,0
+Infection - other,NA,ICD-10,B34,NA,Viral infection of unspecified site,B34,0,0
+Infection - other,NA,ICD-10,B35,NA,Dermatophytosis,B35,0,0
+Infection - other,NA,ICD-10,B36,NA,Other superficial mycoses,B36,0,0
+Infection - other,NA,ICD-10,B37,NA,Candidiasis,B37,0,0
+Infection - other,NA,ICD-10,B38,NA,Coccidioidomycosis,B38,0,0
+Infection - other,NA,ICD-10,B39,NA,Histoplasmosis,B39,0,0
+Infection - other,NA,ICD-10,B40,NA,Blastomycosis,B40,0,0
+Infection - other,NA,ICD-10,B41,NA,Paracoccidioidomycosis,B41,0,0
+Infection - other,NA,ICD-10,B42,NA,Sporotrichosis,B42,0,0
+Infection - other,NA,ICD-10,B43,NA,Chromomycosis and phaeomycotic abscess,B43,0,0
+Infection - other,NA,ICD-10,B44,NA,Aspergillosis,B44,0,0
+Infection - other,NA,ICD-10,B45,NA,Cryptococcosis,B45,0,0
+Infection - other,NA,ICD-10,B46,NA,Zygomycosis,B46,0,0
+Infection - other,NA,ICD-10,B47,NA,Mycetoma,B47,0,0
+Infection - other,NA,ICD-10,B48,NA,"Other mycoses, not elsewhere classified",B48,0,0
+Infection - other,NA,ICD-10,B50,NA,Plasmodium falciparum malaria,B50,0,0
+Infection - other,NA,ICD-10,B51,NA,Plasmodium vivax malaria,B51,0,0
+Infection - other,NA,ICD-10,B52,NA,Plasmodium malariae malaria,B52,0,0
+Infection - other,NA,ICD-10,B53,NA,Other parasitologically confirmed malaria,B53,0,0
+Infection - other,NA,ICD-10,B55,NA,Leishmaniasis,B55,0,0
+Infection - other,NA,ICD-10,B56,NA,African trypanosomiasis,B56,0,0
+Infection - other,NA,ICD-10,B57,NA,Chagas disease,B57,0,0
+Infection - other,NA,ICD-10,B58,NA,Toxoplasmosis,B58,0,0
+Infection - other,NA,ICD-10,B60,NA,"Other protozoal diseases, not elsewhere classified",B60,0,0
+Infection - other,NA,ICD-10,B65,NA,Schistosomiasis [bilharziasis],B65,0,0
+Infection - other,NA,ICD-10,B66,NA,Other fluke infections,B66,0,0
+Infection - other,NA,ICD-10,B67,NA,Echinococcosis,B67,0,0
+Infection - other,NA,ICD-10,B68,NA,Taeniasis,B68,0,0
+Infection - other,NA,ICD-10,B69,NA,Cysticercosis,B69,0,0
+Infection - other,NA,ICD-10,B70,NA,Diphyllobothriasis and sparganosis,B70,0,0
+Infection - other,NA,ICD-10,B71,NA,Other cestode infections,B71,0,0
+Infection - other,NA,ICD-10,B74,NA,Filariasis,B74,0,0
+Infection - other,NA,ICD-10,B76,NA,Hookworm diseases,B76,0,0
+Infection - other,NA,ICD-10,B77,NA,Ascariasis,B77,0,0
+Infection - other,NA,ICD-10,B78,NA,Strongyloidiasis,B78,0,0
+Infection - other,NA,ICD-10,B81,NA,"Other intestinal helminthiases, not elsewhere classified",B81,0,0
+Infection - other,NA,ICD-10,B82,NA,Unspecified intestinal parasitism,B82,0,0
+Infection - other,NA,ICD-10,B83,NA,Other helminthiases,B83,0,0
+Infection - other,NA,ICD-10,B85,NA,Pediculosis and phthiriasis,B85,0,0
+Infection - other,NA,ICD-10,B87,NA,Myiasis,B87,0,0
+Infection - other,NA,ICD-10,B88,NA,Other infestations,B88,0,0
+Infection - other,NA,ICD-10,B90,NA,Sequelae of tuberculosis,B90,0,0
+Infection - other,NA,ICD-10,B94,NA,Sequelae of other and unspecified infectious and parasitic diseases,B94,0,0
+Infection - other,NA,ICD-10,B95,NA,Streptococcus and staphylococcus as the cause of diseases classified to other chapters,B95,0,0
+Infection - other,NA,ICD-10,B96,NA,Other specified bacterial agents as the cause of diseases classified to other chapters,B96,0,0
+Infection - other,NA,ICD-10,B97,NA,Viral agents as the cause of diseases classified to other chapters,B97,0,0
+Infection - other,NA,ICD-10,B98,NA,Other specified infectious agents as the cause of diseases classified to other chapters,B98,0,0

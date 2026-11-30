@@ -1,0 +1,123 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: UNION of LSOA at pandemic (apc and op)
+# MAGIC
+# MAGIC Description: The notebook combines LSOA11 from both sources for the TAK cohort.
+# MAGIC
+# MAGIC Authors: Mehrdad Mizani, Stephanie Lax
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load functions
+
+# COMMAND ----------
+
+# MAGIC %run [redacted]/functions
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load the datasets and parameters from the previous netobook
+# MAGIC
+
+# COMMAND ----------
+
+# MAGIC %run ./02_load_datasets
+
+# COMMAND ----------
+
+print(db)
+print(db_corporate)
+print(df_byod)
+print(dbc)
+print(dbc_write)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load  previous cohort file and LSOA during pandemic from HES APC and HES OP
+
+# COMMAND ----------
+
+df_cohort = spark.table(f'{dbc_write}.ccu075_01_df_final_20240822_updated')
+
+# COMMAND ----------
+
+display(df_cohort.limit(10))
+
+# COMMAND ----------
+
+count_var(df_cohort, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+# Pandemic LSOA from HES APC
+lsoa_apc = spark.table(f'{dbc_write}.ccu075_02_lsoa11_apc_pre_pandemic')
+
+# COMMAND ----------
+
+count_var(lsoa_apc, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+# Pandemic LSOA from HES OP
+lsoa_op = spark.table(f'{dbc_write}.ccu075_02_lsoa11_op_pre_pandemic')
+
+# COMMAND ----------
+
+count_var(lsoa_op, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+display(lsoa_apc.limit(10))
+
+# COMMAND ----------
+
+display(lsoa_op.limit(10))
+
+# COMMAND ----------
+
+lsoa_apc = (lsoa_apc
+            .withColumn("m314_source", f.lit("HES APC"))
+            .withColumnRenamed("APC_m314_event_date", "m314_event_date")
+            )
+
+lsoa_op = (lsoa_op
+            .withColumn("m314_source", f.lit("HES OP"))
+            .withColumnRenamed("OP_m314_event_date", "m314_event_date")
+            .withColumnRenamed("LSOA11_source", "pre_pandemic_LSOA11_source")
+            )
+
+# COMMAND ----------
+
+lsoa_union = lsoa_apc.union(lsoa_op)
+
+# COMMAND ----------
+
+count_var(lsoa_union, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+lsoa_union.columns
+
+# COMMAND ----------
+
+display(lsoa_union.groupBy("m314_source", "pre_pandemic_LSOA11_source").agg(f.count("*")))
+
+# COMMAND ----------
+
+lsoa_union = lsoa_union.withColumn("pre_pandemic_lsoa_1st_letter", f.substring(f.col("LSOA11_pre_pandemic"), 1, 3))
+
+# COMMAND ----------
+
+display(lsoa_union.groupBy( "pre_pandemic_LSOA11_source", "pre_pandemic_lsoa_1st_letter").agg(f.count("*")))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Save
+
+# COMMAND ----------
+
+lsoa_union.write.mode('overwrite').saveAsTable(f'{dbc_write}.ccu075_02_lsoa11_union_pre_pandemic')

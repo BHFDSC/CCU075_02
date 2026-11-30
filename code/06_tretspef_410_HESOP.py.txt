@@ -1,0 +1,186 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: TRETSPEF 410 in HES OP
+# MAGIC
+# MAGIC The notebook finds patient in the TAK cohort with more than one visit to the TRETSPEF=410 specialty in HES OP 
+# MAGIC a) all time
+# MAGIC b) before TAK index date
+# MAGIC
+# MAGIC Authors: Mehrdad Mizani, Stephanie Lax
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load functions
+
+# COMMAND ----------
+
+# MAGIC %run [redacted]/functions
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load the datasets and parameters from the previous netobook
+# MAGIC
+
+# COMMAND ----------
+
+# MAGIC %run ./02_load_datasets
+
+# COMMAND ----------
+
+print(db)
+print(db_corporate)
+print(df_byod)
+print(dbc)
+print(dbc_write)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load  previous cohort file and HES OP
+
+# COMMAND ----------
+
+df_cohort = spark.table(f'{dbc_write}.ccu075_01_df_final_20240822_updated')
+
+# COMMAND ----------
+
+display(df_cohort.limit(10))
+
+# COMMAND ----------
+
+count_var(df_cohort, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+for item in np.sort(df_cohort.columns):
+    print(item)
+
+# COMMAND ----------
+
+# HES OP
+display(df_hes_op.limit(2))
+
+# COMMAND ----------
+
+count_var(df_hes_op, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+# Keep TRETSPEF = 410 and non-null event dates only. Also keep unique combination of tretspef and apptdate
+df_hes_op_410 = df_hes_op.filter(f.col("TRETSPEF")==410).filter(f.col("APPTDATE").isNotNull())
+
+#partiotion by ID, Tretspef, and APPTDATE to ensure their unique combinations. If we don't partition by APTDATE, then only the first APTDATE will remain
+w_410 = Window.partitionBy("PERSON_ID_DEID", "TRETSPEF", "APPTDATE").orderBy(f.col("APPTDATE").asc())
+df_hes_op_410 = df_hes_op_410.withColumn("rank", f.row_number().over(w_410)).filter(f.col("rank")==1).drop("rank")
+
+# COMMAND ----------
+
+count_var(df_hes_op_410, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+# Keep selected columns 
+df_410_sel = df_hes_op_410.select(["PERSON_ID_DEID", "TRETSPEF", "APPTDATE"]).withColumnRenamed("TRETSPEF", "HESOP_tretspef_410").withColumnRenamed("APPTDATE", "TRETSPEF_410_APPTDATE")
+
+# COMMAND ----------
+
+#Link with cohort_ids
+cohort_ids = df_cohort.select("PERSON_ID_DEID", "adjusted_diag_date")
+count_var(cohort_ids, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+cohort_op_410 = (cohort_ids
+                .join(df_410_sel
+                      , on="PERSON_ID_DEID"
+                      , how= "inner"
+                      )
+             
+              
+                )
+count_var(cohort_op_410, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+display(cohort_op_410)
+
+# COMMAND ----------
+
+display(cohort_op_410.filter(f.col("TRETSPEF_410_APPTDATE").isNull()))
+
+# COMMAND ----------
+
+# divide into two dataframes, one for all time and one for pre-tak 
+w_patient = Window.partitionBy("PERSON_ID_DEID")
+df_all_time = (cohort_op_410
+               .withColumn("num_410_all", 
+                             f.count("TRETSPEF_410_APPTDATE").over(w_patient))
+               .withColumn("flag_410_over_1_all_time", f.when(f.col("num_410_all")>1, f.lit(1)).otherwise(f.lit(0)))
+               .select(["PERSON_ID_DEID", "flag_410_over_1_all_time"])
+               .dropDuplicates(["PERSON_ID_DEID", "flag_410_over_1_all_time"])
+            
+               )
+
+# COMMAND ----------
+
+display(df_all_time)
+
+# COMMAND ----------
+
+count_var(df_all_time, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+display(cohort_op_410
+              .filter(f.col("TRETSPEF_410_APPTDATE")<f.col("adjusted_diag_date")))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC
+# MAGIC Is adjusted_diag_date based on the earleist TRETSPEF=410?
+
+# COMMAND ----------
+
+# 
+df_pre_tak = (cohort_op_410
+              .filter(f.col("TRETSPEF_410_APPTDATE")<f.col("adjusted_diag_date"))
+               .withColumn("num_410_pre_tak", 
+                             f.count("TRETSPEF_410_APPTDATE").over(w_patient))
+               .withColumn("flag_410_over_1_pre_tak", f.when(f.col("num_410_pre_tak")==1, f.lit(1)).otherwise(f.lit(0)))
+               .select(["PERSON_ID_DEID", "flag_410_over_1_pre_tak"])
+               .dropDuplicates(["PERSON_ID_DEID", "flag_410_over_1_pre_tak"])
+            
+               )
+
+# COMMAND ----------
+
+display(df_pre_tak)
+
+# COMMAND ----------
+
+# add cohort id and save
+display(cohort_ids)
+
+# COMMAND ----------
+
+df_out = cohort_ids.select("PERSON_ID_DEID").join(df_all_time, on= "PERSON_ID_DEID", how="left").fillna({"flag_410_over_1_all_time":0})
+
+# COMMAND ----------
+
+display(df_out.groupBy("flag_410_over_1_all_time").agg(f.count("*")))
+
+# COMMAND ----------
+
+count_var(df_out, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Save
+
+# COMMAND ----------
+
+df_out.write.mode('overwrite').saveAsTable(f'{dbc_write}.ccu075_02_tretspef_410_over_1_all_time')

@@ -1,0 +1,108 @@
+---
+title: "Code to generate counts and rates of hospitalisations due to cardiovascular disease in people diagnosed with Takayasu arteritis in England"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load outcomes
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+outcomes_ICD10 = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_Events__tak_cohort_events
+                           ')
+DBI::dbDisconnect(con)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv")
+
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Explore/clean the data
+
+```{r explore}
+#get required cohort data
+overall_consistency <- overall_consistency_periods %>%
+  select(-c(Period, CategoryExposurePeriod)) %>%
+  mutate(personTime = as.numeric(difftime(OverallEnd, OverallStart))/365.25) %>%
+  distinct() 
+
+cv_phenotypes <- c("Arrhythmia", "Cerebrovascular disease", "Heart failure", "Myocardial infarction", "Coronary heart disease", "Peripheral arterial disease")
+
+# get CVD events and merge cohort data to exclude anything outside observation period
+CVD_events <- outcomes_ICD10 %>%
+  filter(Phenotype %in% cv_phenotypes) %>%
+  rename(PERSON_ID_DEID = person_id)
+
+events_ID <- full_join(CVD_events, overall_consistency, by="PERSON_ID_DEID")
+
+CVD_events_ID <- events_ID %>%
+  filter(!is.na(OverallStart),
+         event_date >= OverallStart & event_date <= OverallEnd, # removes anyone or events not included in the observation period
+         position == 1)
+
+PAD_events_ID <- events_ID %>%
+  filter(!is.na(OverallStart),
+         event_date >= OverallStart & event_date <= OverallEnd, # removes anyone or events not included in the observation period
+         Phenotype == "Peripheral arterial disease",
+         data_source == "hes_apc_diagnosis_OR_procedure") %>%
+  mutate(first_position = as.numeric(sub("-.*$", "", position))) %>%
+  filter(first_position <= 2) %>%
+  select(-c(first_position))
+  
+all_CVD_events <- rbind(CVD_events_ID, PAD_events_ID) %>% 
+  select(-c(position, event_type, data_source, n_hospital_visits, hosp_visit_dates, n_gp_visits, gp_visit_dates))
+
+CVD_events_codes <- all_CVD_events %>%
+  group_by(PERSON_ID_DEID, code, event_date) %>%
+  distinct(.keep_all = TRUE) %>% # makes one line per code per date per person
+  ungroup() 
+
+CVD_events_phenotypes <- CVD_events_codes %>% # then summarises at the phenotype level
+  distinct(PERSON_ID_DEID, Phenotype, event_date, OverallStart, OverallEnd, CategoryExposureOverall, personTime, Baseline, .keep_all=FALSE)
+
+counts_per_person <- CVD_events_phenotypes %>%
+  group_by(PERSON_ID_DEID, Phenotype) %>%
+  summarise(Events_per_person=n()) %>%
+  ungroup() 
+
+counts_overall <- counts_per_person %>%
+  group_by(Phenotype) %>%
+  summarise(Cases = 5*round(n()/5),
+            Events = 5*round(sum(Events_per_person)/5))
+
+colnames(counts_overall) <- c("Event", "Cases")
+
+# write.csv(counts_overall, "/ccu075_02_frequency_of_CVD_types_20260408.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

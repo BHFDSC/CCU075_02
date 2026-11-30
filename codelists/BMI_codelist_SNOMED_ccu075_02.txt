@@ -1,0 +1,240 @@
+Code,Description,nhsd_bmi,nhsd_ndaheight,nhsd_ndaweight,os_height,os_weight,Total
+1153596006,Body mass index for age z-score,1,0,0,0,0,1
+1153602009,Body mass index for age percentile,1,0,0,0,0,1
+162690006,On examination - obese,1,0,1,0,0,2
+162863004,Body mass index 25-29 - overweight,1,0,0,0,0,1
+162864005,Body mass index 30+ - obesity,1,0,0,0,0,1
+190966007,Extreme obesity with alveolar hypoventilation,1,0,0,0,0,1
+301331008,Finding of body mass index,1,0,0,0,0,1
+310252000,Body mass index less than 20,1,0,0,0,0,1
+35425004,Normal body mass index,1,0,0,0,0,1
+408512008,Body mass index 40+ - severely obese,1,0,0,0,0,1
+412768003,Body mass index 20-24 - normal,1,0,0,0,0,1
+414915002,Obese,1,0,1,0,0,2
+427090001,Body mass index less than 16.5,1,0,0,0,0,1
+443371000124107,Obese class I,1,0,1,0,0,2
+443381000124105,Obese class II,1,0,1,0,0,2
+48499001,Increased body mass index,1,0,0,0,0,1
+60621009,Body mass index,1,0,0,0,0,1
+6497000,Decreased body mass index,1,0,0,0,0,1
+722595002,Overweight in adulthood with body mass index of 25 or more but less than 30,1,0,0,0,0,1
+788996008,Obesity in adolescence,1,0,0,0,0,1
+819948005,Obese class III,1,0,1,0,0,2
+846931000000101,Baseline body mass index,1,0,0,0,0,1
+914721000000105,Obese class I (body mass index 30.0 - 34.9),1,0,1,0,0,2
+914731000000107,Obese class II (body mass index 35.0 - 39.9),1,0,1,0,0,2
+914741000000103,Obese class III (body mass index equal to or greater than 40.0),1,0,1,0,0,2
+920141000000102,Child body mass index less than 0.4th centile,1,0,0,0,0,1
+920161000000101,Child body mass index 0.4th-1.9th centile,1,0,0,0,0,1
+920181000000105,Child body mass index on 2nd centile,1,0,0,0,0,1
+920201000000109,Child body mass index 3rd-8th centile,1,0,0,0,0,1
+920231000000103,Child body mass index on 9th centile,1,0,0,0,0,1
+920251000000105,Child body mass index 10th-24th centile,1,0,0,0,0,1
+920271000000101,Child body mass index on 25th centile,1,0,0,0,0,1
+920291000000102,Child body mass index 26th-49th centile,1,0,0,0,0,1
+920311000000101,Child body mass index on 50th centile,1,0,0,0,0,1
+920841000000108,Child body mass index 51st-74th centile,1,0,0,0,0,1
+920931000000108,Child body mass index on 75th centile,1,0,0,0,0,1
+920951000000101,Child body mass index 76th-90th centile,1,0,0,0,0,1
+920971000000105,Child body mass index on 91st centile,1,0,0,0,0,1
+920991000000109,Child body mass index 92nd-97th centile,1,0,0,0,0,1
+921011000000105,Child body mass index on 98th centile,1,0,0,0,0,1
+921031000000102,Child body mass index 98.1st-99.6th centile,1,0,0,0,0,1
+921051000000109,Child body mass index greater than 99.6th centile,1,0,0,0,0,1
+162755006,On examination - height,0,1,0,1,0,2
+162756007,On examination - height greater than 20% below average,0,1,0,0,0,1
+162757003,On examination - height 10-20% below average,0,1,0,0,0,1
+162758008,On examination - height within 10% average,0,1,0,0,0,1
+162759000,On examination - height 10-20% over average,0,1,0,0,0,1
+162760005,On examination - height greater than 20% over average,0,1,0,0,0,1
+248333004,Standing height,0,1,0,1,0,2
+50373000,Body height measure,0,1,0,1,0,2
+102492002,Failure to maintain weight,0,0,1,0,0,1
+104301000000104,[D]Underweight,0,0,1,0,0,1
+1153592008,Weight for age percentile,0,0,1,0,0,1
+1153593003,Weight for age z-score,0,0,1,0,0,1
+1153599004,Weight for length percentile,0,0,1,0,0,1
+1153600001,Weight for height z-score,0,0,1,0,0,1
+1153601002,Weight for height percentile,0,0,1,0,0,1
+1162388008,Dosing body weight,0,0,1,0,0,1
+1162416001,Pre-amputation measured body weight,0,0,1,0,0,1
+139087009,Weight steady,0,0,1,0,0,1
+139088004,Weight increasing,0,0,1,0,0,1
+139089007,Weight decreasing,0,0,1,0,0,1
+139090003,Abnormal weight gain,0,0,1,0,0,1
+139917004,O/E - obese,0,0,1,0,0,1
+139987007,O/E - weight greater than 20% below ideal,0,0,1,0,0,1
+139988002,O/E -weight 10-20% below ideal,0,0,1,0,0,1
+139990001,O/E - overweight (& [weight 10-20% over ideal]),0,0,1,0,0,1
+139991002,O/E weight: [>20% over ideal] or [obese],0,0,1,0,0,1
+140096001,Height and Weight,0,0,1,0,0,1
+147237000,Child weight less than third centile,0,0,1,0,0,1
+147238005,Child weight=3rd-9th centile,0,0,1,0,0,1
+147239002,Child weight=10th-24th centile,0,0,1,0,0,1
+147240000,Child weight=25th-49th centile,0,0,1,0,0,1
+147241001,Child weight=50th-74th centile,0,0,1,0,0,1
+147242008,Child weight=75th-89th centile,0,0,1,0,0,1
+147243003,Child weight=90th-96th centile,0,0,1,0,0,1
+147244009,Child weight greater than 97th centile,0,0,1,0,0,1
+147245005,Child weight < 0.4th centile,0,0,1,0,0,1
+147246006,Child weight = 0.4th centile,0,0,1,0,0,1
+147247002,Child weight 0.5th - 1.9th centile,0,0,1,0,0,1
+147248007,Child weight = 2nd centile,0,0,1,0,0,1
+147249004,Child weight 3rd - 8th centile,0,0,1,0,0,1
+147250004,Child weight 9th centile,0,0,1,0,0,1
+147251000,Child weight 10th - 24th centile,0,0,1,0,0,1
+147252007,Child weight = 25th centile,0,0,1,0,0,1
+147253002,Child weight 26th - 49th centile,0,0,1,0,0,1
+147254008,Child weight = 50th centile,0,0,1,0,0,1
+147255009,Child weight 51st - 74th centile,0,0,1,0,0,1
+147256005,Child weight = 75th centile,0,0,1,0,0,1
+147257001,Child weight 76th - 90th centile,0,0,1,0,0,1
+147259003,Child weight = 91st centile,0,0,1,0,0,1
+147260008,Child weight 92nd - 97th centile,0,0,1,0,0,1
+147261007,Child weight = 98th centile,0,0,1,0,0,1
+147262000,Child weight 98.1st - 99.6th centile,0,0,1,0,0,1
+147263005,Child weight > 99.6th centile,0,0,1,0,0,1
+1556521000000100,Estimated creatinine clearance calculated using adjusted body weight Cockcroft-Gault formula,0,0,1,0,0,1
+158270004,[D]Abnormal weight gain,0,0,1,0,0,1
+158271000,[D]Abnormal loss of weight,0,0,1,0,0,1
+161831008,Weight increasing,0,0,1,0,0,1
+161832001,Weight decreasing,0,0,1,0,0,1
+161833006,Abnormal weight gain,0,0,1,0,0,1
+162763007,On examination - weight,0,0,1,0,1,2
+162764001,On examination - weight greater than 20% below ideal,0,0,1,0,0,1
+162765000,On examination - weight 10-20% below ideal,0,0,1,0,0,1
+162766004,On examination - weight within 10% ideal,0,0,1,0,0,1
+162767008,O/E - overweight (& [weight 10-20% over ideal]),0,0,1,0,0,1
+162768003,O/E weight: [>20% over ideal] or [obese],0,0,1,0,0,1
+162769006,On examination - Underweight,0,0,1,0,0,1
+162879003,Height and weight,0,0,1,0,0,1
+170006002,Child weight less than third centile,0,0,1,0,0,1
+170007006,Child weight equal to third-ninth centile,0,0,1,0,0,1
+170008001,Child weight=10th-24th centile,0,0,1,0,0,1
+170009009,Child weight=25th-49th centile,0,0,1,0,0,1
+170010004,Child weight=50th-74th centile,0,0,1,0,0,1
+170011000,Child weight=75th-89th centile,0,0,1,0,0,1
+170012007,Child weight=90th-96th centile,0,0,1,0,0,1
+170013002,Child weight greater than 97th centile,0,0,1,0,0,1
+170014008,Child weight < 0.4th centile,0,0,1,0,0,1
+170015009,Child weight = 0.4th centile,0,0,1,0,0,1
+170016005,Child weight 0.5th - 1.9th centile,0,0,1,0,0,1
+170017001,Child weight = 2nd centile,0,0,1,0,0,1
+170018006,Child weight 3rd - 8th centile,0,0,1,0,0,1
+170019003,Child weight 9th centile,0,0,1,0,0,1
+170020009,Child weight 10th - 24th centile,0,0,1,0,0,1
+170021008,Child weight = 25th centile,0,0,1,0,0,1
+170022001,Child weight 26th - 49th centile,0,0,1,0,0,1
+170023006,Child weight = 50th centile,0,0,1,0,0,1
+170024000,Child weight 51st - 74th centile,0,0,1,0,0,1
+170025004,Child weight = 75th centile,0,0,1,0,0,1
+170026003,Child weight 76th - 90th centile,0,0,1,0,0,1
+170027007,Child weight = 91st centile,0,0,1,0,0,1
+170028002,Child weight 92nd - 97th centile,0,0,1,0,0,1
+170029005,Child weight = 98th centile,0,0,1,0,0,1
+170030000,Child weight 98.1st - 99.6th centile,0,0,1,0,0,1
+170031001,Child weight > 99.6th centile,0,0,1,0,0,1
+197941000000107,Target weight reached,0,0,1,0,0,1
+206918008,[D]Abnormal weight gain,0,0,1,0,0,1
+206919000,[D]Abnormal loss of weight,0,0,1,0,0,1
+206926000,[D]Failure to gain weight,0,0,1,0,0,1
+212681000000106,Target weight reached,0,0,1,0,0,1
+212691000000108,Target weight reached,0,0,1,0,0,1
+22495007,Abnormal weight,0,0,1,0,0,1
+224994002,Excessive weight gain,0,0,1,0,0,1
+225171007,Weight and body mass assessment procedure,0,0,1,0,0,1
+23712001,Abnormal decrease in weight,0,0,1,0,0,1
+238131007,Overweight,0,0,1,0,0,1
+248332009,Weight fluctuates,0,0,1,0,0,1
+248342006,Underweight,0,0,1,0,0,1
+248344007,Weight static,0,0,1,0,0,1
+248345008,Body weight,0,0,1,0,1,2
+248347000,Percentage change in weight,0,0,1,0,0,1
+248348005,Percentage weight gain,0,0,1,0,0,1
+248349002,Percentage weight loss,0,0,1,0,0,1
+248350002,Reference weight,0,0,1,0,0,1
+248353000,Percentage of reference weight,0,0,1,0,0,1
+248354006,Percentage overweight,0,0,1,0,0,1
+248355007,Percentage underweight,0,0,1,0,0,1
+248357004,Trend in weight centile,0,0,1,0,0,1
+248358009,Weight for height,0,0,1,0,0,1
+248360006,Weight for height,0,0,1,0,0,1
+262285001,Weight decreased,0,0,1,0,0,1
+262286000,Weight increased,0,0,1,0,0,1
+267024001,Abnormal weight loss,0,0,1,0,0,1
+267158006,Weight loss (& abnormal),0,0,1,0,0,1
+268915006,On examination - weight 10-20% over ideal,0,0,1,0,0,1
+268916007,On examination - weight greater than 20% over ideal,0,0,1,0,0,1
+27113001,Body weight,0,0,1,0,1,2
+271398006,Weight steady,0,0,1,0,0,1
+275947003,On examination - overweight,0,0,1,0,0,1
+276355006,Weight centile velocity,0,0,1,0,0,1
+309257005,Excessive weight loss,0,0,1,0,0,1
+314669003,Child weight < 0.4th centile,0,0,1,0,0,1
+314670002,Child weight = 0.4th centile,0,0,1,0,0,1
+314671003,Child weight 0.5th - 1.9th centile,0,0,1,0,0,1
+314672005,Child weight = 2nd centile,0,0,1,0,0,1
+314673000,Child weight third - eighth centile,0,0,1,0,0,1
+314674006,Child weight 9th centile,0,0,1,0,0,1
+314675007,Child weight 10th - 24th centile,0,0,1,0,0,1
+314676008,Child weight = 25th centile,0,0,1,0,0,1
+314677004,Child weight 26th - 49th centile,0,0,1,0,0,1
+314678009,Child weight = 50th centile,0,0,1,0,0,1
+314679001,Child weight 51st - 74th centile,0,0,1,0,0,1
+314680003,Child weight = 75th centile,0,0,1,0,0,1
+314681004,Child weight 76th - 90th centile,0,0,1,0,0,1
+314682006,Child weight = 91st centile,0,0,1,0,0,1
+314683001,Child weight 92nd - 97th centile,0,0,1,0,0,1
+314684007,Child weight = 98th centile,0,0,1,0,0,1
+314685008,Child weight 98.1st - 99.6th centile,0,0,1,0,0,1
+314686009,Child weight > 99.6th centile,0,0,1,0,0,1
+351000119100,Childhood failure to gain weight,0,0,1,0,0,1
+363805003,Weight gain (amount),0,0,1,0,0,1
+363806002,Weight loss (amount),0,0,1,0,0,1
+363808001,Measured body weight,0,0,1,0,1,2
+36440009,Failure to gain weight,0,0,1,0,0,1
+392758003,O/E - Underweight (context-dependent category),0,0,1,0,0,1
+39857003,Weighing patient,0,0,1,0,0,1
+400967004,Baseline weight,0,0,1,0,0,1
+401003006,Weight loss from baseline weight,0,0,1,0,0,1
+408388001,[D]Underweight,0,0,1,0,0,1
+422503008,Abnormal weight in relation to growth / age standard,0,0,1,0,0,1
+42287000,Abnormal increase in weight,0,0,1,0,0,1
+424927000,Body weight with shoes,0,0,1,0,1,2
+425024002,Body weight without shoes,0,0,1,0,1,2
+430237002,Abnormal intentional weight loss,0,0,1,0,0,1
+43664005,Normal weight,0,0,1,0,0,1
+445541000,Dry body weight,0,0,1,0,0,1
+450451007,Overweight in childhood,0,0,1,0,0,1
+47961000000105,Baseline weight,0,0,1,0,0,1
+496891000000106,[D]Abnormal weight gain,0,0,1,0,0,1
+496901000000107,[D]Abnormal loss of weight,0,0,1,0,0,1
+496961000000106,[D]Failure to gain weight,0,0,1,0,0,1
+503001000000108,[D]Underweight,0,0,1,0,0,1
+516391000000108,Dry weight,0,0,1,0,0,1
+55491000237100,Patient weight,0,0,1,0,0,1
+698094009,Measurement of body mass index,0,0,1,0,0,1
+707471000000104,Percentage weight loss,0,0,1,0,0,1
+717923002,Moderate underweight in infancy childhood and adolescence,0,0,1,0,0,1
+734435008,Body weight abnormal for age,0,0,1,0,0,1
+735395000,Current body weight,0,0,1,0,1,2
+75061000000102,Baseline weight,0,0,1,0,0,1
+75071000000109,Weight loss from baseline weight,0,0,1,0,0,1
+758931000000104,Height and weight measurement for National Child Measurement Programme,0,0,1,0,0,1
+783549006,Obesity due to centrosomal protein 19 deficiency,0,0,1,0,0,1
+783719006,Obesity due to SIM bHLH transcription factor 1 deficiency,0,0,1,0,0,1
+784399000,Self reported body weight,0,0,1,0,1,2
+785722006,Obesity due to leptin receptor gene deficiency,0,0,1,0,0,1
+79311000000104,Weight loss from baseline weight,0,0,1,0,0,1
+808051000000101,Overweight,0,0,1,0,0,1
+816159004,Measured weight gain,0,0,1,0,0,1
+816160009,Measured weight loss,0,0,1,0,0,1
+83421005,Failure to lose weight,0,0,1,0,0,1
+840358001,High body weight,0,0,1,0,0,1
+89362005,Weight loss,0,0,1,0,0,1
+8943002,Weight gain,0,0,1,0,0,1
+917151000000106,Obese class I (body mass index 30.0 - 34.9),0,0,1,0,0,1
+917161000000109,Obese class II (body mass index 35.0 - 39.9),0,0,1,0,0,1
+917171000000102,Obese class III (body mass index equal to or greater than 40.0),0,0,1,0,0,1
+139977008,O/E - height,0,0,0,1,0,1
+14456009,Measuring height of patient,0,0,0,1,0,1

@@ -1,0 +1,163 @@
+Phenotype,Description,Coding_system,Code
+BP,Sitting systolic blood pressure,SNOMED,100151000000109
+BP,Sitting diastolic blood pressure,SNOMED,100161000000107
+BP,Lying systolic blood pressure,SNOMED,100171000000100
+BP,Lying diastolic blood pressure,SNOMED,100181000000103
+BP,Preoperative blood pressure measurement (procedure),SNOMED,1034101000000100
+BP,Pre-operative blood pressure measurement ,SNOMED,1034111000000100
+BP,Postoperative blood pressure measurement (procedure),SNOMED,1034121000000100
+BP,Post-operative blood pressure measurement ,SNOMED,1034131000000100
+BP,Diastolic arterial pressure (observable entity),SNOMED,1091811000000100
+BP,Blood pressure measurement using oscillometric monitoring device with opportunistic atrial fibrillation detection (procedure),SNOMED,1105331000000100
+BP,Self reported diastolic blood pressure (observable entity),SNOMED,1162735000
+BP,Self reported systolic blood pressure (observable entity),SNOMED,1162737008
+BP,Blood pressure recorded by patient at home,SNOMED,116711000000107
+BP,Blood pressure recorded by patient at home,SNOMED,121281000000107
+BP,Blood pressure below reference range (finding),SNOMED,12763006
+BP,Average home blood pressure (observable entity),SNOMED,1285115008
+BP,Systolic arterial pressure within reference range (finding),SNOMED,12929001
+BP,O/E - BP reading normal (finding),SNOMED,140238008
+BP,O/E - BP reading raised (finding),SNOMED,140240003
+BP,O/E - BP reading very high (finding),SNOMED,140241004
+BP,O/E - BP stable (finding),SNOMED,140245008
+BP,Lying blood pressure reading (observable entity),SNOMED,140246009
+BP,Standing blood pressure reading (observable entity),SNOMED,140247000
+BP,Sitting blood pressure reading (observable entity),SNOMED,140248005
+BP,O/E - BP labile (finding),SNOMED,140250002
+BP,Ambulatory blood pressure recording (procedure),SNOMED,141947003
+BP,Pre-treatment BP reading (finding),SNOMED,147827001
+BP,O/E - initial high BP (finding),SNOMED,147835003
+BP,O/E - check high BP (finding),SNOMED,147836002
+BP,24 hr blood pressure monitoring (procedure),SNOMED,147845001
+BP,Borderline blood pressure (finding),SNOMED,147850007
+BP,Normal blood pressure (finding),SNOMED,147851006
+BP,On examination - blood pressure reading (finding),SNOMED,163020007
+BP,On examination - blood pressure reading very low (disorder),SNOMED,163022004
+BP,On examination - blood pressure reading low (disorder),SNOMED,163023009
+BP,On examination - blood pressure borderline low (disorder),SNOMED,163024003
+BP,On examination - blood pressure reading normal (finding),SNOMED,163025002
+BP,On examination - blood pressure borderline raised (finding),SNOMED,163026001
+BP,On examination - blood pressure reading raised (finding),SNOMED,163027005
+BP,On examination - blood pressure reading very high (finding),SNOMED,163028000
+BP,On examination - blood pressure reading: postural drop (finding),SNOMED,163029008
+BP,On examination - Systolic blood pressure reading (finding),SNOMED,163030003
+BP,On examination - Diastolic blood pressure reading (finding),SNOMED,163031004
+BP,On examination - blood pressure stable (finding),SNOMED,163032006
+BP,Lying blood pressure (observable entity),SNOMED,163033001
+BP,Standing blood pressure (observable entity),SNOMED,163034007
+BP,Sitting blood pressure (observable entity),SNOMED,163035008
+BP,On examination - blood pressure decreased (finding),SNOMED,163036009
+BP,On examination - blood pressure labile (finding),SNOMED,163037000
+BP,Ambulatory blood pressure recording (procedure),SNOMED,164783007
+BP,Pre-treatment blood pressure reading (regime/therapy),SNOMED,170573004
+BP,On examination - initial high blood pressure (finding),SNOMED,170581003
+BP,On examination - check high blood pressure (finding),SNOMED,170582005
+BP,24 hr blood pressure monitoring (regime/therapy),SNOMED,170599006
+BP,Borderline blood pressure (finding),SNOMED,170604000
+BP,Normal blood pressure (finding),SNOMED,170605004
+BP,Non-invasive diastolic arterial pressure (observable entity),SNOMED,174255007
+BP,Systolic arterial pressure above reference range (finding),SNOMED,18050000
+BP,Systolic arterial pressure outside reference range (finding),SNOMED,18352002
+BP,Ambulatory systolic blood pressure (observable entity),SNOMED,198081000000101
+BP,Ambulatory diastolic blood pressure (observable entity),SNOMED,198091000000104
+BP,Blood pressure within reference range (finding),SNOMED,2004005
+BP,Ambulatory systolic blood pressure,SNOMED,213031000000105
+BP,Ambulatory systolic blood pressure,SNOMED,213041000000101
+BP,Ambulatory diastolic blood pressure,SNOMED,213051000000103
+BP,Ambulatory diastolic blood pressure,SNOMED,213061000000100
+BP,Diastolic arterial pressure above reference range (finding),SNOMED,23154005
+BP,Blood pressure above reference range (finding),SNOMED,24184005
+BP,Non-invasive systolic arterial pressure (observable entity),SNOMED,251070002
+BP,Non-invasive arterial pressure (observable entity),SNOMED,251076008
+BP,Post-vasodilatation arterial pressure (observable entity),SNOMED,251078009
+BP,Labile blood pressure (finding),SNOMED,251080003
+BP,Raised blood pressure (finding),SNOMED,271647008
+BP,Systolic blood pressure (observable entity),SNOMED,271649006
+BP,Diastolic blood pressure (observable entity),SNOMED,271650006
+BP,Stable blood pressure (finding),SNOMED,271651005
+BP,Raised blood pressure reading (disorder),SNOMED,271869003
+BP,Low blood pressure reading (disorder),SNOMED,271870002
+BP,Blood pressure reading labile (finding),SNOMED,271871003
+BP,Elevated blood-pressure reading w/out diagn of hypertension (disorder),SNOMED,274722000
+BP,On examination - blood pressure reading: no postural drop (situation),SNOMED,313005002
+BP,Minimum systolic blood pressure (observable entity),SNOMED,314438006
+BP,Average systolic blood pressure (observable entity),SNOMED,314440001
+BP,Minimum day interval systolic blood pressure (observable entity),SNOMED,314441002
+BP,Minimum night interval systolic blood pressure (observable entity),SNOMED,314442009
+BP,Average night interval systolic blood pressure (observable entity),SNOMED,314445006
+BP,Average day interval systolic blood pressure (observable entity),SNOMED,314446007
+BP,Minimum 24 hour systolic blood pressure (observable entity),SNOMED,314447003
+BP,Average 24 hour systolic blood pressure (observable entity),SNOMED,314449000
+BP,Minimum diastolic blood pressure (observable entity),SNOMED,314451001
+BP,Average diastolic blood pressure (observable entity),SNOMED,314453003
+BP,Minimum day interval diastolic blood pressure (observable entity),SNOMED,314454009
+BP,Minimum night interval diastolic blood pressure (observable entity),SNOMED,314455005
+BP,Minimum 24 hour diastolic blood pressure (observable entity),SNOMED,314456006
+BP,Average night interval diastolic blood pressure (observable entity),SNOMED,314460009
+BP,Average day interval diastolic blood pressure (observable entity),SNOMED,314461008
+BP,Average 24 hour diastolic blood pressure (observable entity),SNOMED,314462001
+BP,24 hour blood pressure (observable entity),SNOMED,314463006
+BP,24 hour systolic blood pressure (observable entity),SNOMED,314464000
+BP,24 hour diastolic blood pressure (observable entity),SNOMED,314465004
+BP,Borderline blood pressure (finding),SNOMED,314956000
+BP,Self measured blood pressure reading (observable entity),SNOMED,335661000000109
+BP,Self measured blood pressure reading,SNOMED,337061000000109
+BP,Self measured blood pressure reading,SNOMED,337501000000104
+BP,Elevated blood pressure reading without diagnosis of hypertension (situation),SNOMED,371622005
+BP,Measurement of blood pressure using cuff method (procedure),SNOMED,371911009
+BP,Arterial blood pressure (observable entity),SNOMED,386534000
+BP,Systemic blood pressure (observable entity),SNOMED,386536003
+BP,Blood pressure outside reference range (finding),SNOMED,38936003
+BP,Standing systolic blood pressure (observable entity),SNOMED,400974009
+BP,Standing diastolic blood pressure (observable entity),SNOMED,400975005
+BP,Sitting systolic blood pressure (observable entity),SNOMED,407554009
+BP,Sitting diastolic blood pressure (observable entity),SNOMED,407555005
+BP,Lying systolic blood pressure (observable entity),SNOMED,407556006
+BP,Lying diastolic blood pressure (observable entity),SNOMED,407557002
+BP,Blood pressure recorded by patient at home (procedure),SNOMED,413153004
+BP,Average home diastolic blood pressure (observable entity),SNOMED,413605002
+BP,Average home systolic blood pressure (observable entity),SNOMED,413606001
+BP,Diastolic arterial pressure below reference range (finding),SNOMED,42689008
+BP,Diastolic arterial pressure outside reference range (finding),SNOMED,49844009
+BP,Diastolic arterial pressure within reference range (finding),SNOMED,53813002
+BP,Diastolic arterial pressure (observable entity),SNOMED,67726005
+BP,Mean blood pressure (observable entity),SNOMED,6797001
+BP,Post exercise systolic blood pressure response outside reference range (finding),SNOMED,707303003
+BP,Post exercise systolic blood pressure response within reference range (finding),SNOMED,707304009
+BP,Baseline systolic blood pressure (observable entity),SNOMED,716579001
+BP,Baseline diastolic blood pressure (observable entity),SNOMED,716632005
+BP,Preoperative blood pressure measurement (procedure),SNOMED,722500002
+BP,Postoperative blood pressure measurement (procedure),SNOMED,722502005
+BP,Systolic arterial pressure (observable entity),SNOMED,72313002
+BP,Average blood pressure (observable entity),SNOMED,723232008
+BP,Minimum blood pressure (observable entity),SNOMED,723236006
+BP,Non-invasive blood pressure (observable entity),SNOMED,723237002
+BP,Standing systolic blood pressure,SNOMED,75131000000106
+BP,Standing diastolic blood pressure,SNOMED,75141000000102
+BP,Blood pressure (observable entity),SNOMED,75367002
+BP,Post exercise systolic blood pressure response normal (finding),SNOMED,775671000000104
+BP,Standing systolic blood pressure,SNOMED,79401000000106
+BP,Standing diastolic blood pressure,SNOMED,79411000000108
+BP,Measurement of blood pressure using manual sphygmomanometer by auscultation over brachial artery (procedure),SNOMED,810061000000102
+BP,Systolic arterial pressure below reference range (finding),SNOMED,81010002
+BP,Measurement of blood pressure using non-invasive blood pressure monitor (procedure),SNOMED,816161000000103
+BP,Minimum mean blood pressure (observable entity),SNOMED,852301000000109
+BP,Unusual variability in blood pressure (finding),SNOMED,862121000000109
+BP,Baseline blood pressure (observable entity),SNOMED,928021000000108
+BP,Baseline blood pressure ,SNOMED,928031000000105
+BP,Baseline diastolic blood pressure (observable entity),SNOMED,945851000000103
+BP,Baseline diastolic blood pressure ,SNOMED,945861000000100
+BP,Baseline systolic blood pressure (observable entity),SNOMED,945871000000107
+BP,Baseline systolic blood pressure ,SNOMED,945881000000109
+BP,Sitting systolic blood pressure,SNOMED,95281000000109
+BP,Sitting diastolic blood pressure,SNOMED,95291000000106
+BP,Lying systolic blood pressure,SNOMED,95301000000105
+BP,Lying diastolic blood pressure,SNOMED,95311000000107
+BP,Blood pressure using automatic blood pressure monitor (observable entity),SNOMED,95691000146106
+BP,Measurement of blood pressure in left arm (procedure),SNOMED,990141000000106
+BP,Measurement of blood pressure in right arm (procedure),SNOMED,990151000000109
+BP,Measurement of blood pressure using manual sphygmomanometer by palpation (procedure),SNOMED,990161000000107
+BP,Measurement of blood pressure using large adult size blood pressure cuff (procedure),SNOMED,990231000000105
+BP,Measurement of blood pressure using standard adult size blood pressure cuff (procedure),SNOMED,990241000000101
+BP,Measurement of blood pressure using small adult size blood pressure cuff (procedure),SNOMED,990251000000103
+BP,Measurement of blood pressure using paediatric size blood pressure cuff (procedure),SNOMED,990261000000100

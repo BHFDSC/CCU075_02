@@ -1,0 +1,45 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC ### CCU075_02: Data Checks
+# MAGIC ****
+# MAGIC This notebook helps you evaluate the **quality and completeness of the datasets you plan to use** by running a series of data checks across available archive versions. It supports key decisions such as selecting an appropriate study start and end date, based on data coverage, consistency, and lag.
+# MAGIC
+# MAGIC Author: Laura Sherlock
+
+# COMMAND ----------
+
+# MAGIC %run ./project_config
+
+# COMMAND ----------
+
+from functions.table_monitoring import data_quality_report, get_latest_archive
+from functions import read_json_file, load_table
+from pyspark.sql import functions as f
+
+# COMMAND ----------
+
+# DBTITLE 1,USER INPUT
+###############################################################
+# USER INPUT REQUIRED                                         #
+# Please list the datasets you will be using in your analysis #
+# Example: table_name_list = ["hes_ae", "chess"]              #
+# You can view all dataset names using:                       #
+# list((read_json_file(table_mapping_path)).keys())           #
+###############################################################
+
+list((read_json_file(table_mapping_path)).keys())
+
+table_name_list = ["hes_apc","gdppr", "primary_care_meds", "deaths"]
+
+# COMMAND ----------
+
+get_latest_archive(archive_folders)
+
+# COMMAND ----------
+
+data_quality_report(
+    table_name_list = table_name_list,
+    outputs_folder = f'{archived_base_path}/{get_latest_archive(archive_folders)}',
+    figsize=(20, 20),
+    include_text = True
+)

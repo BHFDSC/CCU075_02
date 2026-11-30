@@ -1,0 +1,363 @@
+---
+title: "People diagnosed with Takayasu arteritis in England alive from April 2018: alternative to 20260910 script where withdrawals are not permitted to overlap into subsequent periods"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  distinct(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name)
+```
+
+## Withdrawals from treatment (excluding initial periods of non-treatment): Overall
+
+```{r norecordexp}
+stops_overall <- read.csv("/ccu075_02_m314_stops_overall_20260910.csv")
+
+lookup <- c(
+  First_trx = NULL,
+  Withdrawn = "Relapsed"
+)
+
+stops_overall_dev <- stops_overall %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>% # keeps first period if trx and any subsequent periods (as if non-trx may indicate a stop)
+  mutate(
+    first_group = min(grp),
+    first_obs_period = if_else(grp == first_group, "Yes", "No") # updates first period of trx for each person where original first period was non-trx
+  ) %>%
+  mutate(Status = case_when(BinaryExposure == "No" & group_length >= 6 & months_since_status_change >= 6 ~ "Withdrawn", 
+                            first_obs_period == "Yes" ~ "First_trx",
+                            .default = NA)) %>%
+  arrange(MonthTaken) %>%
+  mutate(
+    trigger = tidyr::fill(tibble(v = Status), v)$v,
+    fill_first = is.na(Status) & !is.na(lag(Status))
+  ) %>%
+  mutate(
+    Status = if_else(fill_first, lookup[trigger], Status)
+  ) %>%
+  ungroup() %>%
+  group_by(PERSON_ID_DEID, grp) %>%
+  mutate(min_month = min(months_since_status_change)) %>%
+  ungroup() %>%
+  mutate(Status = if_else(Status == "Withdrawn" & min_month != 1, NA, Status))
+
+stops_overall_distinct <- stops_overall_dev %>%
+  distinct(PERSON_ID_DEID, final_diag_date, REG_DATE_OF_DEATH_2025_batch, OverallStart, OverallEnd, 
+           BinaryExposure, grp, group_length, min_month, Status)
+
+wd_rl <- stops_overall_distinct %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(Withdrawals=sum(Status == "Withdrawn", na.rm=TRUE)) %>%
+  ungroup() %>%
+  distinct(PERSON_ID_DEID, Withdrawals) 
+
+stops_summary <- wd_rl %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)), # other previous exposure data is fine
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "Overall",
+            Group = "Overall",
+            years_since_diagnosis = "All") 
+```
+
+### Breakdown of stops data by demographics (overall)
+
+```{r stops_by_demographics}
+stops_by_demographics <- left_join(wd_rl, cohort_refined, by = "PERSON_ID_DEID")
+
+stops_summary_age <- stops_by_demographics %>%
+  group_by(age_group) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "age_group",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = age_group)
+
+stops_summary_sex <- stops_by_demographics %>%
+  group_by(sex) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "sex",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = sex)
+
+stops_summary_ethnicity <- stops_by_demographics %>%
+  group_by(Eth_grouped) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "Eth_grouped",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = Eth_grouped)
+
+stops_summary_imd <- stops_by_demographics %>%
+  group_by(QUINTILE) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "QUINTILE",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = QUINTILE)
+
+stops_summary_region <- stops_by_demographics %>%
+  group_by(region_name) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "region_name",
+            years_since_diagnosis = "All") %>% 
+  rename(Group = region_name)
+
+stops_summary <- rbind(stops_summary,
+                       stops_summary_age,
+                       stops_summary_sex,
+                       stops_summary_ethnicity,
+                       stops_summary_imd,
+                       stops_summary_region)
+```
+
+# Overall: less than 2 years after diag
+
+```{r norecordexp2}
+stops_overall_dev <- stops_overall %>%
+  filter(years_since_diagnosis < 2) %>% 
+  mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>% # keeps first period if trx and any subsequent periods (as if non-trx may indicate a stop)
+  mutate(
+    first_group = min(grp),
+    first_obs_period = if_else(grp == first_group, "Yes", "No") # updates first period of trx for each person where original first period was non-trx
+  ) %>%
+  mutate(Status = case_when(BinaryExposure == "No" & group_length >= 6 & months_since_status_change >= 6 ~ "Withdrawn", 
+                            first_obs_period == "Yes" ~ "First_trx",
+                            .default = NA)) %>%
+  arrange(MonthTaken) %>%
+  mutate(
+    trigger = tidyr::fill(tibble(v = Status), v)$v,
+    fill_first = is.na(Status) & !is.na(lag(Status))
+  ) %>%
+  mutate(
+    Status = if_else(fill_first, lookup[trigger], Status)
+  ) %>%
+  ungroup() %>%
+  group_by(PERSON_ID_DEID, grp) %>%
+  mutate(min_month = min(months_since_status_change)) %>%
+  ungroup() %>%
+  mutate(Status = if_else(Status == "Withdrawn" & min_month != 1, NA, Status))
+
+stops_overall_distinct <- stops_overall_dev %>%
+  distinct(PERSON_ID_DEID, final_diag_date, REG_DATE_OF_DEATH_2025_batch, OverallStart, OverallEnd, 
+           BinaryExposure, grp, group_length, min_month, Status)
+
+wd_rl <- stops_overall_distinct %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(Withdrawals=sum(Status == "Withdrawn", na.rm=TRUE)) %>%
+  ungroup() %>%
+  distinct(PERSON_ID_DEID, Withdrawals) 
+
+stops_summary_lt2 <- wd_rl %>%
+ summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "Overall",
+            Group = "Overall",
+            years_since_diagnosis = "< 2")
+
+stops_summary <- rbind(stops_summary, stops_summary_lt2)
+```
+
+### Summary of successful stopping: by COVID period
+
+```{r stopping_by_period}
+stops_overall_dev <- stops_overall %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+  mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>% # keeps first period if trx and any subsequent periods (as if non-trx may indicate a stop)
+  mutate(
+    first_group = min(grp),
+    first_obs_period = if_else(grp == first_group, "Yes", "No") # updates first period of trx for each person where original first period was non-trx
+  ) %>%
+  mutate(Status = case_when(BinaryExposure == "No" & group_length >= 6 & months_since_status_change >= 6 ~ "Withdrawn", 
+                            first_obs_period == "Yes" ~ "First_trx",
+                            .default = NA)) %>%
+  arrange(MonthTaken) %>%
+  mutate(
+    trigger = tidyr::fill(tibble(v = Status), v)$v,
+    fill_first = is.na(Status) & !is.na(lag(Status))
+  ) %>%
+  mutate(
+    Status = if_else(fill_first, lookup[trigger], Status)
+  ) %>%
+  ungroup() %>%
+  group_by(PERSON_ID_DEID, Period, grp) %>%
+  mutate(min_month = min(months_since_status_change)) %>%
+  ungroup() %>%
+  mutate(Status = if_else(Status == "Withdrawn" & min_month != 1, NA, Status))
+
+stops_overall_distinct <- stops_overall_dev %>%
+  distinct(PERSON_ID_DEID, final_diag_date, REG_DATE_OF_DEATH_2025_batch, OverallStart, OverallEnd, 
+           Period, BinaryExposure, grp, group_length, min_month, Status)
+
+wd_rl <- stops_overall_distinct %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+  mutate(Withdrawals=sum(Status == "Withdrawn", na.rm=TRUE)) %>%
+  ungroup() %>%
+  rename(Group = Period) %>%
+  distinct(PERSON_ID_DEID, Group, Withdrawals) 
+
+stops_summary_by_COVID <- wd_rl %>%
+  group_by(Group) %>%
+ summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "Period",
+            years_since_diagnosis = "All")
+
+stops_summary <- rbind(stops_summary, stops_summary_by_COVID)
+
+## then by COVID and less than 2 years since diagnosis
+
+stops_overall_dev <- stops_overall %>%
+  filter(years_since_diagnosis < 2) %>% 
+  group_by(PERSON_ID_DEID, Period) %>%
+  mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>% # keeps first period if trx and any subsequent periods (as if non-trx may indicate a stop)
+  mutate(
+    first_group = min(grp),
+    first_obs_period = if_else(grp == first_group, "Yes", "No") # updates first period of trx for each person where original first period was non-trx
+  ) %>%
+  mutate(Status = case_when(BinaryExposure == "No" & group_length >= 6 & months_since_status_change >= 6 ~ "Withdrawn", 
+                            first_obs_period == "Yes" ~ "First_trx",
+                            .default = NA)) %>%
+  arrange(MonthTaken) %>%
+  mutate(
+    trigger = tidyr::fill(tibble(v = Status), v)$v,
+    fill_first = is.na(Status) & !is.na(lag(Status))
+  ) %>%
+  mutate(
+    Status = if_else(fill_first, lookup[trigger], Status)
+  ) %>%
+  ungroup() %>%
+  group_by(PERSON_ID_DEID, Period, grp) %>%
+  mutate(min_month = min(months_since_status_change)) %>%
+  ungroup() %>%
+  mutate(Status = if_else(Status == "Withdrawn" & min_month != 1, NA, Status))
+
+stops_overall_distinct <- stops_overall_dev %>%
+  distinct(PERSON_ID_DEID, final_diag_date, REG_DATE_OF_DEATH_2025_batch, OverallStart, OverallEnd, 
+           Period, BinaryExposure, grp, group_length, min_month, Status)
+
+wd_rl <- stops_overall_distinct %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+  mutate(Withdrawals=sum(Status == "Withdrawn", na.rm=TRUE)) %>%
+  ungroup() %>%
+  rename(Group = Period) %>%
+  distinct(PERSON_ID_DEID, Group, Withdrawals) 
+
+stops_summary_by_COVID_lt2 <- wd_rl %>%
+  group_by(Group) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "Period",
+            years_since_diagnosis = "< 2")
+
+stops_summary <- rbind(stops_summary, stops_summary_by_COVID_lt2)
+```
+
+### By year since diagnosis
+
+```{r}
+stops_overall_dev <- stops_overall %>%
+  group_by(PERSON_ID_DEID, years_since_diagnosis) %>%
+  mutate(
+    first_group = min(grp), # finds first period of trx/non-trx for each person within each period
+    first_obs_period = if_else(grp == first_group, "Yes", "No")
+  ) %>%
+  filter(first_obs_period == "Yes" & BinaryExposure == "Yes" |
+           first_obs_period == "No")  %>% # keeps first period if trx and any subsequent periods (as if non-trx may indicate a stop)
+  mutate(
+    first_group = min(grp),
+    first_obs_period = if_else(grp == first_group, "Yes", "No") # updates first period of trx for each person where original first period was non-trx
+  ) %>%
+  mutate(Status = case_when(BinaryExposure == "No" & group_length >= 6 & months_since_status_change >= 6 ~ "Withdrawn", 
+                            first_obs_period == "Yes" ~ "First_trx",
+                            .default = NA)) %>%
+  arrange(MonthTaken) %>%
+  mutate(
+    trigger = tidyr::fill(tibble(v = Status), v)$v,
+    fill_first = is.na(Status) & !is.na(lag(Status))
+  ) %>%
+  mutate(
+    Status = if_else(fill_first, lookup[trigger], Status)
+  ) %>%
+  ungroup() %>%
+  group_by(PERSON_ID_DEID, years_since_diagnosis, grp) %>%
+  mutate(min_month = min(months_since_status_change)) %>%
+  ungroup() %>%
+  mutate(Status = if_else(Status == "Withdrawn" & min_month != 1, NA, Status))
+
+stops_overall_distinct <- stops_overall_dev %>%
+  distinct(PERSON_ID_DEID, final_diag_date, REG_DATE_OF_DEATH_2025_batch, OverallStart, OverallEnd, 
+           years_since_diagnosis, BinaryExposure, grp, group_length, min_month, Status)
+
+wd_rl <- stops_overall_distinct %>%
+  group_by(PERSON_ID_DEID, years_since_diagnosis) %>%
+  mutate(Withdrawals=sum(Status == "Withdrawn", na.rm=TRUE)) %>%
+  ungroup() %>%
+  distinct(PERSON_ID_DEID, years_since_diagnosis, Withdrawals) 
+
+stops_summary_by_year <- wd_rl %>%
+  group_by(years_since_diagnosis) %>%
+  summarise(cases_treated=if_else(n() < 10, NA, 5*round(n()/5)),
+            n_withdrawals=if_else(sum(Withdrawals) < 10, NA, 5*round(sum(Withdrawals)/5)),
+            cases_withdrawals=if_else(sum(Withdrawals >= 1) < 10, NA, 5*round(sum(Withdrawals >= 1)/5)),
+            Variable = "Overall",
+            Group = "Overall")
+
+
+stops_summary <- rbind(stops_summary, stops_summary_by_year)
+
+# write.csv(stops_summary, "/ccu075_02_m314_stops_summary_20260924.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

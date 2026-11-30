@@ -1,0 +1,248 @@
+Phenotype,BNF_Code,Description
+Antidiabetic medication,0601011A0,Insulin aspart
+Antidiabetic medication,0601011P0,Insulin glulisine
+Antidiabetic medication,0601011R0,Insulin human
+Antidiabetic medication,0601011L0,Insulin Lispro
+Antidiabetic medication,0601011N0,Soluble insulin (Neutral insulin)
+Antidiabetic medication,0601012W0,Biphasic insulin aspart
+Antidiabetic medication,0601012F0,Biphasic insulin lispro
+Antidiabetic medication,0601012D0,Biphasic isophane insulin
+Antidiabetic medication,0601012Z0,Insulin degludec
+Antidiabetic medication,0601012X0,Insulin detemir
+Antidiabetic medication,0601012V0,Insulin glargine
+Antidiabetic medication,0601012AB,Insulin glargine/lixisenatide
+Antidiabetic medication,0601012G0,Insulin zinc suspension
+Antidiabetic medication,0601012S0,Isophane insulin
+Antidiabetic medication,0601012U0,Protamine zinc insulin
+Antidiabetic medication,0601021E0,Chlorpropamide
+Antidiabetic medication,0601021H0,Glibenclamide
+Antidiabetic medication,0601021M0,Gliclazide
+Antidiabetic medication,0601021A0,Glimepiride
+Antidiabetic medication,0601021P0,Glipizide
+Antidiabetic medication,0601021X0,Tolbutamide
+Antidiabetic medication,0601022B0,Metformin hydrochloride
+Antidiabetic medication,0601023A0,Acarbose
+Antidiabetic medication,0601023AS,Albiglutide
+Antidiabetic medication,0601023AK,Alogliptin
+Antidiabetic medication,0601023AJ,Alogliptin/metformin
+Antidiabetic medication,0601023AM,Canagliflozin
+Antidiabetic medication,0601023AP,Canagliflozin/metformin
+Antidiabetic medication,0601023AG,Dapagliflozin
+Antidiabetic medication,0601023AL,Dapagliflozin/metformin
+Antidiabetic medication,0601023AQ,Dulaglutide
+Antidiabetic medication,0601023AN,Empagliflozin
+Antidiabetic medication,0601023AY,Empagliflozin/linagliptin
+Antidiabetic medication,0601023AR,Empagliflozin/metformin
+Antidiabetic medication,0601023AX,Ertugliflozin
+Antidiabetic medication,0601023Y0,Exenatide
+Antidiabetic medication,0601023I0,Guar gum
+Antidiabetic medication,0601023AU,Ins degludec/liraglutide
+Antidiabetic medication,0601023AE,Linagliptin
+Antidiabetic medication,0601023AF,Linagliptin/metformin
+Antidiabetic medication,0601023AB,Liraglutide
+Antidiabetic medication,0601023AI,Lixisenatide
+Antidiabetic medication,0601023W0,Metformin hydrochloride/pioglitazone
+Antidiabetic medication,0601023V0,Metformin hydrochloride/rosiglitazone
+Antidiabetic medication,0601023AD,Metformin hydrochloride/sitagliptin
+Antidiabetic medication,0601023Z0,Metformin hydrochloride/vildagliptin
+Antidiabetic medication,0601023U0,Nateglinide
+Antidiabetic medication,0601023B0,Pioglitazone hydrochloride
+Antidiabetic medication,0601023R0,Repaglinide
+Antidiabetic medication,0601023S0,Rosiglitazone
+Antidiabetic medication,0601023AC,Saxagliptin
+Antidiabetic medication,0601023AV,Saxagliptin/dapagliflozin
+Antidiabetic medication,0601023AH,Saxagliptin/metformin
+Antidiabetic medication,0601023AW,Semaglutide
+Antidiabetic medication,0601023X0,Sitagliptin
+Antidiabetic medication,0601023AZ,Tirzepatide
+Antidiabetic medication,0601023AA,Vildagliptin
+Lipid-regulating drugs,0212000A0,Acipimox
+Lipid-regulating drugs,0212000AI,Alirocumab
+Lipid-regulating drugs,0212000B0,Atorvastatin
+Lipid-regulating drugs,0212000AK,Bempedoic acid
+Lipid-regulating drugs,0212000AL,Bempedoic acid/Ezetimibe
+Lipid-regulating drugs,0212000D0,Bezafibrate
+Lipid-regulating drugs,0212000C0,Cerivastatin
+Lipid-regulating drugs,021200010,Ciprofibrate
+Lipid-regulating drugs,0212000AD,Colesevelam hydrochloride
+Lipid-regulating drugs,0212000K0,Colestipol hydrochloride
+Lipid-regulating drugs,0212000F0,Colestyramine
+Lipid-regulating drugs,0212000AH,Evolocumab
+Lipid-regulating drugs,0212000L0,Ezetimibe
+Lipid-regulating drugs,0212000P0,Fenofibrate
+Lipid-regulating drugs,0212000AJ,Fenofibrate/simvastatin
+Lipid-regulating drugs,0212000M0,Fluvastatin sodium
+Lipid-regulating drugs,0212000Q0,Gemfibrozil
+Lipid-regulating drugs,0212000AN,Icosapent
+Lipid-regulating drugs,0212000AM,Inclisiran
+Lipid-regulating drugs,0212000J0,Ispaghula husk
+Lipid-regulating drugs,0212000U0,Nicotinic acid
+Lipid-regulating drugs,0212000AE,Nicotinic acid/laropiprant
+Lipid-regulating drugs,0212000AB,Omega-3-acid ethyl esters
+Lipid-regulating drugs,0212000V0,Omega-3 marine triglycerides
+Lipid-regulating drugs,021200000,Other Lipid-Regulating Preps
+Lipid-regulating drugs,0212000AG,Policosanol
+Lipid-regulating drugs,0212000X0,Pravastatin sodium
+Lipid-regulating drugs,0212000AA,Rosuvastatin calcium
+Lipid-regulating drugs,0212000Y0,Simvastatin
+Lipid-regulating drugs,0212000AC,Simvastatin and ezetimibe
+Antihypertensive medication,0205020M0,Moxonidine
+Antihypertensive medication,0205020H0,Methyldopa
+Antihypertensive medication,0205020G0,Guanfacine hydrochloride
+Antihypertensive medication,0205020E0,Clonidine hydrochloride
+Antihypertensive medication,0205030N0,Guanethidine monosulfate
+Antihypertensive medication,0205040V0,Terazosin hydrochloride
+Antihypertensive medication,0205040S0,Prazosin hydrochloride
+Antihypertensive medication,0205040P0,Phentolamine mesilate
+Antihypertensive medication,0205040M0,Phenoxybenzamine hydrochloride
+Antihypertensive medication,0205040I0,Indoramin
+Antihypertensive medication,0205040D0,Doxazosin mesilate
+Antihypertensive medication,0205053A0,Aliskiren
+Antihypertensive medication,0205052Y0,Olmesartan medoxomil/hydrochlorothiazide
+Antihypertensive medication,0205052X0,Valsartan with diuretic
+Antihypertensive medication,0205052W0,Eprosartan
+Antihypertensive medication,0205052V0,Valsartan
+Antihypertensive medication,0205052R0,Telmisartan with diuretic
+Antihypertensive medication,0205052Q0,Telmisartan
+Antihypertensive medication,0205052P0,Losartan potassium with diuretic
+Antihypertensive medication,0205052N0,Losartan potassium
+Antihypertensive medication,0205052I0,Irbesartan
+Antihypertensive medication,0205052C0,Candesartan cilexetil
+Antihypertensive medication,0205052B0,Olmesartan medoxomil
+Antihypertensive medication,0205052AE,Sacubitril/valsartan
+Antihypertensive medication,0205052AD,Azilsartan medoxomil
+Antihypertensive medication,0205052AC,Olmesartan medoxomil/amlodipine/hydrochlorothiazide
+Antihypertensive medication,0205052AB,Olmesartan medoxomil/amlodipine
+Antihypertensive medication,0205052A0,Irbesartan with diuretic
+Antihypertensive medication,0205051Z0,Perindopril arginine with diuretic
+Antihypertensive medication,0205051Y0,Perindopril arginine
+Antihypertensive medication,0205051W0,Imidapril hydrochloride
+Antihypertensive medication,0205051V0,Trandolapril with calcium channel blocker
+Antihypertensive medication,0205051U0,Trandolapril
+Antihypertensive medication,0205051S0,Ramipril with calcium channel blocker
+Antihypertensive medication,0205051R0,Ramipril
+Antihypertensive medication,0205051Q0,Quinapril hydrochloride
+Antihypertensive medication,0205051P0,Quinapril hydrochloride with diuretic
+Antihypertensive medication,0205051N0,Perindopril erbumine with diuretic
+Antihypertensive medication,0205051M0,Perindopril erbumine
+Antihypertensive medication,0205051L0,Lisinopril
+Antihypertensive medication,0205051K0,Lisinopril with diuretic
+Antihypertensive medication,0205051J0,Fosinopril sodium
+Antihypertensive medication,0205051I0,Enalapril maleate
+Antihypertensive medication,0205051H0,Enalapril maleate with diuretic
+Antihypertensive medication,0205051G0,Co-zidocapt
+Antihypertensive medication,0205051F0,Captopril
+Antihypertensive medication,0205051C0,Moexipril hydrochloride
+Antihypertensive medication,0205051AC,Perindopril with calcium channel blocker
+Antihypertensive medication,0205051AB,Perindopril tosilate/indapamide
+Antihypertensive medication,0205051AA,Perindopril tosilate
+Antihypertensive medication,0205051E0,Cilazapril
+Antihypertensive medication,0205080A0,Ketanserin
+Antibiotic medication,0501013B0,Amoxicillin
+Antibiotic medication,0501013C0,Amoxicillin sodium
+Antibiotic medication,0501013E0,Ampicillin
+Antibiotic medication,0501011J0,Benzylpenicillin sodium
+Antibiotic medication,0501013K0,Co-amoxiclav
+Antibiotic medication,0501013L0,Co-fluampicil(Flucloxacillin/ampicillin)
+Antibiotic medication,0501012H0,Flucloxacillin magnesium
+Antibiotic medication,0501012G0,Flucloxacillin sodium
+Antibiotic medication,0501011P0,Phenoxymethylpenicillin
+Antibiotic medication,0501014S0,Piperacillin sodium/tazobactam sodium
+Antibiotic medication,0501015P0,Pivmecillinam hydrochloride
+Antibiotic medication,0501012U0,Temocillin sodium
+Antibiotic medication,0501014N0,Ticarcillin with clavulanic acid
+Antibiotic medication,0501100C0,Clofazimine
+Antibiotic medication,0501100H0,Dapsone
+Antibiotic medication,0501100J0,Thalidomide
+Antibiotic medication,0501110C0,Metronidazole
+Antibiotic medication,0501110G0,Tinidazole
+Antibiotic medication,0501120L0,Ciprofloxacin
+Antibiotic medication,0501120X0,Levofloxacin
+Antibiotic medication,0501120Y0,Moxifloxacin
+Antibiotic medication,0501120N0,Nalidixic acid
+Antibiotic medication,0501120Q0,Norfloxacin
+Antibiotic medication,0501120P0,Ofloxacin
+Antibiotic medication,0501130S0,Fosfomycin calcium
+Antibiotic medication,0501130D0,Fosfomycin Trometamol
+Antibiotic medication,0501130H0,Methenamine hippurate
+Antibiotic medication,0501130R0,Nitrofurantoin
+Antibiotic medication,0501023A0,Aztreonam
+Antibiotic medication,0501021A0,Cefaclor
+Antibiotic medication,0501021B0,Cefadroxil
+Antibiotic medication,0501021L0,Cefalexin
+Antibiotic medication,0501021C0,Cefixime
+Antibiotic medication,0501021D0,Cefotaxime sodium
+Antibiotic medication,0501021E0,Cefoxitin sodium
+Antibiotic medication,050102020,Cefpirome sulfate
+Antibiotic medication,0501021F0,Cefpodoxime
+Antibiotic medication,0501021M0,Cefradine
+Antibiotic medication,0501021H0,Ceftazidime pentahydrate
+Antibiotic medication,0501021G0,Ceftriaxone sodium
+Antibiotic medication,0501021K0,Cefuroxime axetil
+Antibiotic medication,0501021J0,Cefuroxime sodium
+Antibiotic medication,0501022C0,Doripenem
+Antibiotic medication,0501022B0,Ertapenem sodium
+Antibiotic medication,0501022D0,Imipenem with cilastatin
+Antibiotic medication,0501022A0,Meropenem
+Antibiotic medication,0501030F0,Demeclocycline hydrochloride
+Antibiotic medication,0501030I0,Doxycycline hyclate
+Antibiotic medication,0501030Z0,Doxycycline monohydrate
+Antibiotic medication,0501030L0,Lymecycline
+Antibiotic medication,0501030P0,Minocycline hydrochloride
+Antibiotic medication,0501030T0,Oxytetracycline
+Antibiotic medication,0501030V0,Tetracycline
+Antibiotic medication,0501030X0,Tetracycline combined preparations
+Antibiotic medication,0501030Y0,Tigecycline
+Antibiotic medication,0501040C0,Amikacin
+Antibiotic medication,0501040H0,Gentamicin sulfate
+Antibiotic medication,0501040N0,Neomycin sulfate
+Antibiotic medication,0501040U0,Tobramycin
+Antibiotic medication,0501050A0,Azithromycin
+Antibiotic medication,0501050B0,Clarithromycin
+Antibiotic medication,0501050C0,Erythromycin
+Antibiotic medication,0501050H0,Erythromycin ethylsuccinate
+Antibiotic medication,0501050K0,Erythromycin lactobionate
+Antibiotic medication,0501050N0,Erythromycin stearate
+Antibiotic medication,0501050T0,Telithromycin
+Antibiotic medication,0501060D0,Clindamycin hydrochloride
+Antibiotic medication,0501060E0,Clindamycin phosphate
+Antibiotic medication,0501070F0,Chloramphenicol
+Antibiotic medication,0501070I0,Colistimethate sodium
+Antibiotic medication,0501070H0,Colistin sulfate
+Antibiotic medication,0501070Y0,Daptomycin
+Antibiotic medication,0501070AC,Fidaxomicin
+Antibiotic medication,0501070AE,Fosfomycin trometamol
+Antibiotic medication,0501070M0,Fusidic acid
+Antibiotic medication,0501070W0,Linezolid
+Antibiotic medication,0501070AB,Nitazoxanide
+Antibiotic medication,0501070Z0,Pristinamycin
+Antibiotic medication,0501070X0,Rifaximin
+Antibiotic medication,0501070N0,Sodium fusidate
+Antibiotic medication,0501070AA,Taurolidine
+Antibiotic medication,0501070T0,Teicoplanin
+Antibiotic medication,0501070U0,Vancomycin hydrochloride
+Antibiotic medication,0501080D0,Co-trimoxazole(Trimethoprim/sulfamethoxazole)
+Antibiotic medication,0501080J0,Sulfadiazine
+Antibiotic medication,0501080T0,Sulfamethoxypyridazine
+Antibiotic medication,0501080V0,Sulfapyridine
+Antibiotic medication,0501080W0,Trimethoprim
+Antibiotic medication,0501090A0,Aminosalicylic acid
+Antibiotic medication,0501090V0,Bedaquiline
+Antibiotic medication,0501090C0,Capreomycin
+Antibiotic medication,0501090E0,Cycloserine
+Antibiotic medication,0501090H0,Ethambutol hydrochloride
+Antibiotic medication,0501090I0,Ethionamide
+Antibiotic medication,0501090K0,Isoniazid
+Antibiotic medication,0501090N0,Pyrazinamide
+Antibiotic medication,0501090Q0,Rifabutin
+Antibiotic medication,0501090R0,Rifampicin
+Antibiotic medication,0501090S0,Rifampicin combined preparations
+Antibiotic medication,0501090U0,Streptomycin
+Antibiotic medication,0503040C0,Amantadine hydrochloride
+Antibiotic medication,0503040D0,Baloxavir marboxil
+Antibiotic medication,0503040B0,Oseltamivir phosphate
+Antibiotic medication,0503040A0,Zanamivir
+Antibiotic medication,0503050A0,Palivizumab
+Antibiotic medication,0503050B0,Ribavirin
+Antibiotic medication,0503060A0,Molnupiravir
+Antibiotic medication,0503060B0,Nirmatrelvir with Ritonavir

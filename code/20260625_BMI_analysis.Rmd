@@ -1,0 +1,463 @@
+---
+title: "Code to generate rates and rate ratios of increasing BMI in people with Takayasu arteritis in England May 2018-June 2025"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load the BMI data
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+
+in_gdppr = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_cohort_in_gdppr_flag_v2
+                           ') %>%
+  filter(in_gdppr == 1) %>%
+  select(PERSON_ID_DEID)
+
+dob = dbGetQuery(con, '
+                          SELECT * 
+                          FROM .ccu075_01_df_final_with_updated_death_20251218
+                          ') %>%
+  select(PERSON_ID_DEID, dob_apc_op) %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID)
+
+DBI::dbDisconnect(con)
+
+setwd("")
+
+#Load results collated so far
+overall_data <- read.csv("20260625_final_BMI_data.csv") %>% select(-X)
+summary <- read.csv("20260625_summary_BMI_data.csv") %>% select(-X)
+
+dose_by_demographics <- read.csv("/HbA1c_by_dose_all_20260623.csv") %>% select(-X) 
+
+new_denominators <- left_join(dose_by_demographics, cohort_dates_overall, by="PERSON_ID_DEID") %>%
+  filter(!is.na(personYears_BMI)) %>% 
+  select(-c(X.1, personYears, worseningHT, worseningLDL, worseningchol, worseningHbA1c, worseningGT, End, Start))
+
+#Load cleaned BMI, steroid exposure and demographics data
+BMI_included <- read.csv("20260625_all_BMI_data.csv") %>% select(-X) %>%
+  mutate(date = as.Date(date))
+
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID) 
+
+cohort_dates <- left_join(cohort_dates, dob, by="PERSON_ID_DEID") %>%
+  mutate(becomes_adult = as.Date(dob_apc_op) + years(18)) %>%
+  select(-dob_apc_op)
+
+cohort_dates_overall <- cohort_dates %>%
+  mutate(Start = as.Date(OverallStart), 
+         End = as.Date(OverallEnd)) %>%
+  select(PERSON_ID_DEID, Start, End, becomes_adult) %>%
+  filter(End > becomes_adult) %>%
+  mutate(Start = if_else(Start < as.Date("2018-05-01"),
+                         as.Date("2018-05-01"), 
+                         Start),
+         newStart = if_else(becomes_adult > Start,
+                            becomes_adult, 
+                            Start)) %>% # checked and all looks good
+  select(-c(Start, becomes_adult)) %>%
+  rename(Start = newStart) %>%
+  mutate(personYears_BMI = as.numeric((End-Start))/365.25)
+
+new_denominators <- left_join(dose_by_demographics, cohort_dates_overall, by="PERSON_ID_DEID") %>%
+  filter(!is.na(personYears_BMI)) 
+  
+cohort_dates_period <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_preCOVID, end_preCOVID, start_COVID, end_COVID, start_postCOVID, end_postCOVID, becomes_adult) %>%
+  pivot_longer(cols=c(start_preCOVID, end_preCOVID, start_COVID, end_COVID, start_postCOVID, end_postCOVID), names_to = "type", values_to = "Date") %>%
+  mutate(Period = if_else(grepl("preCOVID", type), "Pre-COVID",
+                          if_else(grepl("postCOVID", type), "Post-COVID", "During-COVID")),
+         Date2 = if_else(grepl("start", type), "Start", "End")) %>%
+  select(-type) %>%
+  pivot_wider(names_from = Date2, values_from=Date) %>%
+  filter(!is.na(Start)) %>%
+  mutate(Start = as.Date(Start), 
+         End = as.Date(End)) %>%
+  filter(End > becomes_adult) %>%
+  mutate(Start = if_else(Start < as.Date("2018-05-01"),
+                         as.Date("2018-05-01"), 
+                         Start),
+         newStart = if_else(becomes_adult > Start,
+                            becomes_adult, 
+                            Start)) %>% # checked and all looks good
+  select(-c(Start, becomes_adult)) %>%
+  rename(Start = newStart) %>%
+  mutate(personYears_BMI = as.numeric((End-Start))/365.25) %>%
+  filter(personYears_BMI > 0)
+
+period_by_demographics <- read.csv("/HbA1c_by_period_20260623.csv") %>% select(-X)
+
+new_period_denominators <- left_join(period_by_demographics, cohort_dates_period, by=c("PERSON_ID_DEID", "Period")) %>%
+    filter(!is.na(personYears_BMI)) %>% 
+  select(-c(X.2, X.1, personYears, worseningHT, worseningLDL, worseningchol, worseningHbA1c, worseningGT, End, Start))
+```
+
+## Derive overall summary data
+
+```{r overall}
+dose_values <- left_join(overall_data, dose_by_demographics, by="PERSON_ID_DEID") %>%
+  group_by(Exposure) %>%
+  summarise(n=n(),
+            personYears = sum(personYears.x),
+            worseningBMI = sum(worseningBMI)) %>%
+  mutate(Variable = "Dose") %>%
+  rename(Group = Exposure)
+
+summary <- rbind(summary, dose_values) 
+```
+
+## Derive counts by demographic variables
+
+```{r demographics}
+cohort_refined <- dose_by_demographics %>%
+  select(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name)
+
+data_with_demographics <- left_join(overall_data, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(QUINTILE = paste0(QUINTILE)) 
+
+BMI_by_demographics <- data_with_demographics %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            worseningBMI = sum(worseningBMI))
+
+summary <- rbind(summary, BMI_by_demographics) 
+```
+
+## Pre-COVID
+
+```{r refine1}
+cohort_dates_precovid <- cohort_dates_period %>%
+  filter(Period == "Pre-COVID") %>%
+  select(-Period)
+
+BMI <- BMI_included %>%
+  select(-c(Start, End))
+
+BMI_preCOVID <- left_join(BMI, cohort_dates_precovid, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_BMI <- BMI_preCOVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, BMI_final, is_imputed)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) # negligible imputed
+
+earliest_BMI <- BMI_preCOVID %>%
+  filter(!PERSON_ID_DEID %in% baseline_BMI$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, BMI_final, is_imputed)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) # negligible imputed
+
+baseline_BMI_preCOVID <- rbind(baseline_BMI, earliest_BMI) %>%
+  rename(baselineDate = date,
+         baselineValue = BMI_final,
+         baselineImputed = is_imputed)
+
+# Now merge this with the rest of the cohort for whom we have data
+BMI_preCOVID <- BMI_preCOVID %>% 
+  filter(as.Date(date) >= as.Date(Start) &
+           as.Date(date) <= as.Date(End))
+
+all_BMI_preCOVID <- left_join(BMI_preCOVID, baseline_BMI_preCOVID, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else(date == baselineDate, 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(BMI_final)) %>%
+  distinct(PERSON_ID_DEID, .keep_all=TRUE) %>%
+  rowwise() %>%
+  mutate(worseningBMI = if_else(!is.na(BMI_final) & 
+                                  (BMI_final - baselineValue) > 2 &
+                                  BMI_final >= 25, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         Period = "Pre-COVID")
+
+# write.csv(all_BMI_preCOVID, "20260625_preCOVID_BMI_data.csv")
+```
+
+## During-COVID
+
+```{r refine2}
+cohort_dates_COVID <- cohort_dates_period %>%
+  filter(Period == "During-COVID") %>%
+  select(-Period)
+
+BMI <- BMI_included %>%
+  select(-c(Start, End))
+
+BMI_COVID <- left_join(BMI, cohort_dates_COVID, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_BMI <- BMI_COVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, BMI_final, is_imputed)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) # negligible imputed
+
+earliest_BMI <- BMI_COVID %>%
+  filter(!PERSON_ID_DEID %in% baseline_BMI$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, BMI_final, is_imputed)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) # negligible imputed
+
+baseline_BMI_COVID <- rbind(baseline_BMI, earliest_BMI) %>%
+  rename(baselineDate = date,
+         baselineValue = BMI_final,
+         baselineImputed = is_imputed)
+
+# Now merge this with the rest of the cohort for whom we have data
+BMI_COVID <- BMI_COVID %>% 
+  filter(as.Date(date) >= as.Date(Start) &
+           as.Date(date) <= as.Date(End))
+
+all_BMI_COVID <- left_join(BMI_COVID, baseline_BMI_COVID, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else(date == baselineDate, 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(BMI_final)) %>%
+  distinct(PERSON_ID_DEID, .keep_all=TRUE) %>%
+  rowwise() %>%
+  mutate(worseningBMI = if_else(!is.na(BMI_final) & 
+                                  (BMI_final - baselineValue) > 2 &
+                                  BMI_final >= 25, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         Period = "During-COVID")
+
+#write.csv(all_BMI_COVID, "20260625_all_COVID_BMI_data.csv") 
+```
+
+## Post-COVID
+
+```{r refine3}
+cohort_dates_postCOVID <- cohort_dates_period %>%
+  filter(Period == "Post-COVID") %>%
+  select(-Period)
+
+BMI <- BMI_included %>%
+  select(-c(Start, End))
+
+BMI_postCOVID <- left_join(BMI, cohort_dates_postCOVID, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_BMI <- BMI_postCOVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, BMI_final, is_imputed)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) # negligible imputed
+
+earliest_BMI <- BMI_postCOVID %>%
+  filter(!PERSON_ID_DEID %in% baseline_BMI$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, BMI_final, is_imputed)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) # negligible imputed
+
+baseline_BMI_postCOVID <- rbind(baseline_BMI, earliest_BMI) %>%
+  rename(baselineDate = date,
+         baselineValue = BMI_final,
+         baselineImputed = is_imputed)
+
+# Now merge this with the rest of the cohort for whom we have data
+BMI_postCOVID <- BMI_postCOVID %>% 
+  filter(as.Date(date) >= as.Date(Start) &
+           as.Date(date) <= as.Date(End))
+
+all_BMI_postCOVID <- left_join(BMI_postCOVID, baseline_BMI_postCOVID, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else(date == baselineDate, 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(BMI_final)) %>%
+  distinct(PERSON_ID_DEID, .keep_all=TRUE) %>%
+  rowwise() %>%
+  mutate(worseningBMI = if_else(!is.na(BMI_final) & 
+                                  (BMI_final - baselineValue) > 2 &
+                                  BMI_final >= 25, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         Period = "Post-COVID")
+
+#write.csv(all_BMI_postCOVID, "20260625_all_postcovid_BMI_data.csv") 
+```
+
+## Analysis by period
+
+```{r export}
+data_by_period <- rbind(all_BMI_preCOVID, all_BMI_COVID, all_BMI_postCOVID) 
+
+BMI_by_period <- data_by_period %>%
+  group_by(Period) %>%
+  summarise(n=n(),
+            personYears = sum(personYears_BMI),
+            worseningBMI = sum(worseningBMI, na.rm = TRUE)) %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period")
+
+summary <- rbind(summary, BMI_by_period)
+
+# write.csv(summary, "20260625_summary_BMI_data.csv")
+
+summary_rounded <- summary %>%
+  mutate(n=if_else(n<9, NA, 5*round(n/5)),
+         personYears=if_else(personYears<9, NA, 5*round(personYears/5)),
+         worseningBMI=if_else(worseningBMI<9, NA, 5*round(worseningBMI/5)))
+
+# write.csv(summary_rounded, "ccu075_02_Worsening_BMI_20260625.csv")
+```
+
+## Modelling
+
+# Modelling by dose
+
+```{r modelling_dose}
+new_denominators <- new_denominators %>%
+  mutate(QUINTILE = paste0(QUINTILE))
+
+data_with_demographics2 <- left_join(new_denominators, data_with_demographics) %>%
+  select(c(PERSON_ID_DEID, personYears_BMI, worseningBMI))
+  
+dose_by_demographics <- left_join(dose_by_demographics, data_with_demographics2, by="PERSON_ID_DEID") %>%
+  select(-X.1) %>%
+  mutate(Exposure = factor(Exposure, levels=c("None", "Low", "High")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older"))) %>%
+  mutate(worseningBMI = if_else(!is.na(personYears_BMI) & is.na(worseningBMI), 0, worseningBMI)) 
+
+# write.csv(dose_by_demographics, "/BMI_by_dose_all_20260625.csv")
+
+# remove those not eligible for BMI
+dose_by_demographics <- dose_by_demographics %>%
+  filter(!is.na(personYears_BMI))
+
+#Age binary
+model <- glm(worseningBMI ~ Exposure + age_binary, 
+             offset = log(personYears_BMI),
+             family = poisson(link="log"), 
+             data = dose_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(c("BMI ~ dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "ExposureLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[2]],2)),
+                 c("BMI ~ dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "ExposureHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[2]],2))))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+```
+
+# Modelling by period - set up
+
+```{r modelling_period}
+data_by_period <- data_by_period %>%
+  select(-personYears_BMI)
+
+new_period_denominators <- new_period_denominators %>%
+  mutate(QUINTILE = paste0(QUINTILE))
+
+data_by_period2 <- left_join(new_period_denominators, data_by_period, by=c("PERSON_ID_DEID", "Period")) %>%
+  select(c(PERSON_ID_DEID, Period, personYears_BMI, worseningBMI)) %>%
+  mutate(worseningBMI = if_else(is.na(worseningBMI), 0, worseningBMI)) 
+  
+period_by_demographics <- left_join(period_by_demographics, data_by_period2, by=c("PERSON_ID_DEID", "Period")) %>%
+  mutate(Exposure = factor(Exposure, levels=c("None", "Low", "High")),
+         Period = factor(Period, levels=c("Post-COVID", "During-COVID", "Pre-COVID")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older"))) %>%
+  select(-c(X.1, X.2)) 
+
+# write.csv(period_by_demographics, "/BMI_by_period_20260625.csv")
+```
+
+# Modelling by period
+
+```{r model_covid}
+# remove those not eligible for BMI
+period_by_demographics <- period_by_demographics %>%
+  filter(!is.na(personYears_BMI))
+
+#Age binary
+model <- glm(worseningBMI ~ Period + age_binary, 
+             offset = log(personYears_BMI),
+             family = poisson(link="log"), 
+             data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("BMI ~ period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("BMI ~ period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+#Age binary + dose
+model <- glm(worseningBMI ~ Period + age_binary + Exposure, 
+             offset = log(personYears_BMI),
+             family = poisson(link="log"), 
+             data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("BMI ~ period adjusted by age (binary) + exposure", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("BMI ~ period adjusted by age (binary) + exposure", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+# write.csv(results, "/ccu075_02_Modelling_BMI_change_20260625.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

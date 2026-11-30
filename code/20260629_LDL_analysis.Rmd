@@ -1,0 +1,643 @@
+---
+title: "Code to generate rates and rate ratios of worsening LDL cholesterol in people with Takayasu arteritis in England May 2018-June 2025."
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load the LDL data
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+
+in_gdppr = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_cohort_in_gdppr_flag_v2
+                           ') %>%
+  filter(in_gdppr == 1) %>%
+  select(PERSON_ID_DEID)
+
+DBI::dbDisconnect(con)
+
+setwd("")
+
+#Load cleaned LDL, steroid exposure, medication and demographics data
+LDL_included <- read.csv("LDL_included_20260622.csv") %>% select(-X)
+
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID) 
+
+cohort_dates_period <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_preCOVID, end_preCOVID, start_COVID, end_COVID, start_postCOVID, end_postCOVID) %>%
+  pivot_longer(cols=c(start_preCOVID, end_preCOVID, start_COVID, end_COVID, start_postCOVID, end_postCOVID), names_to = "type", values_to = "Date") %>%
+  mutate(Period = if_else(grepl("preCOVID", type), "Pre-COVID",
+                          if_else(grepl("postCOVID", type), "Post-COVID", "During-COVID")),
+         Date2 = if_else(grepl("start", type), "Start", "End")) %>%
+  select(-type) %>%
+  pivot_wider(names_from = Date2, values_from=Date) %>%
+  filter(!is.na(Start)) %>%
+  mutate(Start = if_else(Start < "2018-05-01", "2018-05-01", Start))
+
+dose_by_demographics <- read.csv("/hypertension_by_dose_all_20260626.csv")
+
+period_by_demographics <- read.csv("/hypertension_by_period_20260626.csv")
+
+lipid_meds_types <- read.csv("20260629_lipid_meds_data.csv")
+
+#Load results collated so far
+overall_data <- read.csv("20260629_all_lipid_data.csv") %>% select(-X)
+summary <- read.csv("20260629_summary_LDL_data.csv") %>% select(-X)
+```
+
+## Derive overall summary data
+
+```{r overall}
+cohort_refined <- dose_by_demographics %>%
+  select(PERSON_ID_DEID, Exposure)
+
+dose_values <- left_join(overall_data, cohort_refined, by="PERSON_ID_DEID") %>%
+  group_by(Exposure) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            worseningLDL = sum(worseningchol)) %>%
+  mutate(Test = "LDL and lipid lowering medications",
+         Variable = "Dose") %>%
+  rename(Group = Exposure)
+
+dose_values2 <- left_join(overall_data, cohort_refined, by="PERSON_ID_DEID") %>%
+  group_by(Exposure) %>%
+  summarise(n=NA,
+            personYears = NA,
+            worseningLDL = sum(worseningLDL, na.rm=TRUE)) %>%
+  mutate(Test = "LDL only",
+         Variable = "Dose") %>%
+  rename(Group = Exposure)
+
+summary <- rbind(summary, dose_values, dose_values2)
+```
+
+## Derive counts by demographic variables
+
+```{r demographics}
+cohort_refined <- dose_by_demographics %>%
+  select(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name)
+
+data_with_demographics <- left_join(overall_data, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(QUINTILE = paste0(QUINTILE)) 
+
+lipids_by_demographics <- data_with_demographics %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            worseningLDL = sum(worseningchol)) %>%
+  mutate(Test = "LDL and lipid lowering medications")
+
+lipids_by_demographics2 <- data_with_demographics %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(n=NA,
+            personYears = NA,
+            worseningLDL = sum(worseningLDL, na.rm=TRUE)) %>%
+  mutate(Test = "LDL only")
+
+summary <- rbind(summary, lipids_by_demographics, lipids_by_demographics2) 
+```
+
+## Pre-COVID
+
+```{r refine1}
+cohort_dates_precovid <- cohort_dates_period %>%
+  filter(Period == "Pre-COVID") %>%
+  select(-Period)
+
+LDL <- LDL_included %>%
+  select(-c(Start, End))
+
+LDL_preCOVID <- left_join(LDL, cohort_dates_precovid, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_LDL <- LDL_preCOVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) 
+
+earliest_LDL <- LDL_preCOVID %>%
+  filter(!PERSON_ID_DEID %in% baseline_LDL$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) 
+
+baseline_LDL_preCOVID <- rbind(baseline_LDL, earliest_LDL) %>%
+  rename(baselineDate = date,
+         baselineValue = value)
+
+# Now merge this with the rest of the cohort for whom we have data
+LDL_preCOVID <- LDL_preCOVID %>% 
+  filter(as.Date(date) >= as.Date(Start))
+
+all_LDL_preCOVID <- left_join(LDL_preCOVID, baseline_LDL_preCOVID, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else(date == baselineDate, 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(value)) %>%
+  distinct(PERSON_ID_DEID, .keep_all=TRUE) %>%
+  rowwise() %>%
+  mutate(worseningLDL = if_else(!is.na(value) & value > 1.1*baselineValue & value > 4, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         Period = "Pre-COVID")
+
+# write.csv(all_LDL_preCOVID, "20260622_preCOVID_LDL_data.csv")
+
+### Merge meds and study dates and then identify treatment escalations
+all_meds <- left_join(lipid_meds_types, cohort_dates_precovid, by="PERSON_ID_DEID") %>%
+  filter(!is.na(Start)) 
+
+baseline_meds <- all_meds %>% 
+  filter(MonthTaken < as.Date(Start)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) %>%
+  rename(baselineDate = MonthTaken,
+         baselineTypes = types) %>%
+  select(-c(Start, End))
+
+all_meds <- all_meds %>% 
+  filter(MonthTaken < as.Date(End)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) 
+
+arrange_LDL_meds_preCOVID <- full_join(baseline_meds, all_meds, by="PERSON_ID_DEID") %>%
+  mutate(baselineTypes = if_else(is.na(baselineTypes), 0 , baselineTypes),
+         trx_escalation = if_else(types > baselineTypes, 1, 0))
+
+trx_escalators <- arrange_LDL_meds_preCOVID %>%
+  filter(trx_escalation == 1) %>%
+  select(PERSON_ID_DEID)
+
+all_LDL_preCOVID <- all_LDL_preCOVID %>%
+  mutate(trx_escalation = if_else(PERSON_ID_DEID %in% trx_escalators$PERSON_ID_DEID, 1, 0)) 
+
+other_escalators <- arrange_LDL_meds_preCOVID %>%
+  filter(trx_escalation == 1,
+         !PERSON_ID_DEID %in% all_LDL_preCOVID$PERSON_ID_DEID) %>%
+  mutate(personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         value=NA,
+         Description=NA,
+         baselineDate=NA,
+         worseningLDL=NA,
+         Period = "Pre-COVID") %>%
+  rename(baselineValue = baselineTypes,
+         code = types,
+         date= MonthTaken)
+
+all_data_preCOVID <- rbind(all_LDL_preCOVID, other_escalators) %>%
+  rowwise() %>%
+  mutate(worseningchol = if_else(worseningLDL == 1 | trx_escalation == 1, 1, 0))
+
+#write.csv(all_data_preCOVID, "20260629_all_preCOVID_lipids_data.csv") 
+```
+
+## During-COVID
+
+```{r refine2}
+cohort_dates_COVID <- cohort_dates_period %>%
+  filter(Period == "During-COVID") %>%
+  select(-Period)
+
+LDL <- LDL_included %>%
+  select(-c(Start, End))
+
+LDL_COVID <- left_join(LDL, cohort_dates_COVID, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_LDL <- LDL_COVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) 
+
+earliest_LDL <- LDL_COVID %>%
+  filter(!PERSON_ID_DEID %in% baseline_LDL$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) 
+
+baseline_LDL_COVID <- rbind(baseline_LDL, earliest_LDL) %>%
+  rename(baselineDate = date,
+         baselineValue = value)
+
+# Now merge this with the rest of the cohort for whom we have data
+LDL_COVID <- LDL_COVID %>% 
+  filter(as.Date(date) >= as.Date(Start))
+
+all_LDL_COVID <- left_join(LDL_COVID, baseline_LDL_COVID, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else(date == baselineDate, 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(value)) %>%
+  distinct(PERSON_ID_DEID, .keep_all=TRUE) %>%
+  rowwise() %>%
+  mutate(worseningLDL = if_else(!is.na(value) & value > 1.1*baselineValue & value > 4, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         Period = "During-COVID")
+
+# write.csv(all_LDL_COVID, "20260629_COVID_LDL_data.csv")
+
+### Merge meds and study dates and then identify treatment escalations
+all_meds <- left_join(lipid_meds_types, cohort_dates_COVID, by="PERSON_ID_DEID") %>%
+  filter(!is.na(Start)) 
+
+baseline_meds <- all_meds %>% 
+  filter(MonthTaken < as.Date(Start)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) %>%
+  rename(baselineDate = MonthTaken,
+         baselineTypes = types) %>%
+  select(-c(Start, End))
+
+all_meds <- all_meds %>% 
+  filter(MonthTaken < as.Date(End)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) 
+
+arrange_LDL_meds_COVID <- full_join(baseline_meds, all_meds, by="PERSON_ID_DEID") %>%
+  mutate(baselineTypes = if_else(is.na(baselineTypes), 0 , baselineTypes),
+         trx_escalation = if_else(types > baselineTypes, 1, 0))
+
+trx_escalators <- arrange_LDL_meds_COVID %>%
+  filter(trx_escalation == 1) %>%
+  select(PERSON_ID_DEID)
+
+all_LDL_COVID <- all_LDL_COVID %>%
+  mutate(trx_escalation = if_else(PERSON_ID_DEID %in% trx_escalators$PERSON_ID_DEID, 1, 0)) 
+
+other_escalators <- arrange_LDL_meds_COVID %>%
+  filter(trx_escalation == 1,
+         !PERSON_ID_DEID %in% all_LDL_COVID$PERSON_ID_DEID) %>%
+  mutate(personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         value=NA,
+         Description=NA,
+         baselineDate=NA,
+         worseningLDL=NA,
+         Period = "During-COVID") %>%
+  rename(baselineValue = baselineTypes,
+         code = types,
+         date= MonthTaken)
+
+all_data_COVID <- rbind(all_LDL_COVID, other_escalators) %>%
+  rowwise() %>%
+  mutate(worseningchol = if_else(worseningLDL == 1 | trx_escalation == 1, 1, 0))
+
+#write.csv(all_data_COVID, "20260629_all_COVID_lipids_data.csv") 
+```
+
+## Post-COVID
+
+```{r refine3}
+cohort_dates_postCOVID <- cohort_dates_period %>%
+  filter(Period == "Post-COVID") %>%
+  select(-Period)
+
+LDL <- LDL_included %>%
+  select(-c(Start, End))
+
+LDL_postCOVID <- left_join(LDL, cohort_dates_postCOVID, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_LDL <- LDL_postCOVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) 
+
+earliest_LDL <- LDL_postCOVID %>%
+  filter(!PERSON_ID_DEID %in% baseline_LDL$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) 
+
+baseline_LDL_postCOVID <- rbind(baseline_LDL, earliest_LDL) %>%
+  rename(baselineDate = date,
+         baselineValue = value)
+
+# Now merge this with the rest of the cohort for whom we have data
+LDL_postCOVID <- LDL_postCOVID %>% 
+  filter(as.Date(date) >= as.Date(Start))
+
+all_LDL_postCOVID <- left_join(LDL_postCOVID, baseline_LDL_postCOVID, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else(date == baselineDate, 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(value)) %>%
+  distinct(PERSON_ID_DEID, .keep_all=TRUE) %>%
+  rowwise() %>%
+  mutate(worseningLDL = if_else(!is.na(value) & value > 1.1*baselineValue & value > 4, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         Period = "Post-COVID")
+
+# write.csv(all_LDL_postCOVID, "20260629_postCOVID_LDL_data.csv")
+
+### Merge meds and study dates and then identify treatment escalations
+all_meds <- left_join(lipid_meds_types, cohort_dates_postCOVID, by="PERSON_ID_DEID") %>%
+  filter(!is.na(Start)) 
+
+baseline_meds <- all_meds %>% 
+  filter(MonthTaken < as.Date(Start)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) %>%
+  rename(baselineDate = MonthTaken,
+         baselineTypes = types) %>%
+  select(-c(Start, End))
+
+all_meds <- all_meds %>% 
+  filter(MonthTaken < as.Date(End)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) 
+
+arrange_LDL_meds_postCOVID <- full_join(baseline_meds, all_meds, by="PERSON_ID_DEID") %>%
+  mutate(baselineTypes = if_else(is.na(baselineTypes), 0 , baselineTypes),
+         trx_escalation = if_else(types > baselineTypes, 1, 0))
+
+trx_escalators <- arrange_LDL_meds_postCOVID %>%
+  filter(trx_escalation == 1) %>%
+  select(PERSON_ID_DEID)
+
+all_LDL_postCOVID <- all_LDL_postCOVID %>%
+  mutate(trx_escalation = if_else(PERSON_ID_DEID %in% trx_escalators$PERSON_ID_DEID, 1, 0)) 
+
+other_escalators <- arrange_LDL_meds_postCOVID %>%
+  filter(trx_escalation == 1,
+         !PERSON_ID_DEID %in% all_LDL_postCOVID$PERSON_ID_DEID) %>%
+  mutate(personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         value=NA,
+         Description=NA,
+         baselineDate=NA,
+         worseningLDL=NA,
+         Period = "Post-COVID") %>%
+  rename(baselineValue = baselineTypes,
+         code = types,
+         date= MonthTaken)
+
+# other_escalators <- other_escalators %>% select(-c(X.x, X.y))
+
+all_data_postCOVID <- rbind(all_LDL_postCOVID, other_escalators) %>%
+  rowwise() %>%
+  mutate(worseningchol = if_else(worseningLDL == 1 | trx_escalation == 1, 1, 0))
+
+#write.csv(all_data_postCOVID, "20260629_all_postCOVID_lipids_data.csv") 
+```
+
+## Analysis by period
+
+```{r export}
+data_by_period <- rbind(all_data_preCOVID, all_data_COVID, all_data_postCOVID) 
+
+chol_by_period <- data_by_period %>%
+  group_by(Period) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            worseningLDL = sum(worseningchol)) %>%
+  mutate(Test = "LDL and lipid lowering medications") %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period")
+
+summary <- rbind(summary, chol_by_period) %>%
+  mutate(Variable = if_else(Group %in% c("High", "Low", "None"), "Dose", Variable),
+         Test = if_else(Test == "LDL and antihypertensive medications", "LDL and lipid lowering medications", Test))
+
+# Noting the large contribution of trx escalations, I have generated counts for LDL only as a sensitivity analysis
+LDL_by_period <- data_by_period %>%
+  group_by(Period) %>%
+  summarise(n=NA,
+            personYears = NA,
+            worseningLDL = sum(worseningLDL, na.rm = TRUE)) %>%
+  mutate(Test = "LDL only") %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period")
+
+summary <- rbind(summary, LDL_by_period)
+
+# write.csv(summary, "20260629_summary_LDL_data.csv")
+
+summary_rounded <- summary %>%
+  mutate(n=if_else(n<9, NA, 5*round(n/5)),
+         personYears=if_else(personYears<9, NA, 5*round(personYears/5)),
+         worseningLDL=if_else(worseningLDL<9, NA, 5*round(worseningLDL/5)))
+
+# write.csv(summary_rounded, "ccu075_02_Worsening_lipids_20260629.csv")
+```
+
+## Modelling
+
+# Modelling by dose
+
+```{r modelling_dose}
+data_with_demographics2 <- data_with_demographics %>%
+  select(c(PERSON_ID_DEID, worseningLDL, worseningchol))
+  
+dose_by_demographics <- dose_by_demographics %>%
+  select(-c(X.1, X, worseningLDL, worseningchol))
+
+dose_by_demographics <- left_join(dose_by_demographics, data_with_demographics2, by="PERSON_ID_DEID") %>%
+  mutate(worseningLDL = if_else(is.na(worseningLDL), 0, worseningLDL),
+         worseningchol = if_else(is.na(worseningchol), 0, worseningchol)) %>%
+  mutate(Exposure = factor(Exposure, levels=c("None", "Low", "High")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(dose_by_demographics, "/lipids_by_dose_all_20260629.csv")
+
+#Age binary
+model <- glm(worseningLDL ~ Exposure + age_binary, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = dose_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(c("LDL only ~ dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "ExposureLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[2]],2)),
+                 c("LDL only ~ dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "ExposureHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[2]],2))))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+
+# adding in trx
+model <- glm(worseningchol ~ Exposure + age_binary, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = dose_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("LDL and trx ~ dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "ExposureLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[2]],2)),
+                 c("LDL and trx ~ dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "ExposureHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[2]],2))))
+```
+
+# Modelling by period - set up
+
+```{r modelling_period}
+data_by_period2 <- data_by_period %>%
+  select(c(PERSON_ID_DEID, Period, worseningLDL, worseningchol))
+
+period_by_demographics <- period_by_demographics %>%
+  select(-c(X, worseningLDL, worseningchol))
+
+period_by_demographics <- left_join(period_by_demographics, data_by_period2, by=c("PERSON_ID_DEID", "Period")) %>%
+  mutate(worseningLDL = if_else(is.na(worseningLDL), 0, worseningLDL),
+         worseningchol = if_else(is.na(worseningchol), 0, worseningchol)) %>%
+  mutate(Period = factor(Period, levels=c("Post-COVID", "During-COVID", "Pre-COVID")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(period_by_demographics, "/lipids_by_period_20260629.csv")
+```
+
+# Modelling by period
+
+```{r model_covid}
+#Age binary
+model <- glm(worseningLDL ~ Period + age_binary, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("LDL only ~ period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("LDL only ~ period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+#Age binary + dose
+model <- glm(worseningLDL ~ Period + age_binary + Exposure, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("LDL only ~ period adjusted by age (binary) + exposure", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("LDL only ~ period adjusted by age (binary) + exposure", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+# and then for LDL + trx
+model <- glm(worseningchol ~ Period + age_binary, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("LDL and trx ~ period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("LDL and trx ~ period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+#Age binary + dose
+model <- glm(worseningchol ~ Period + age_binary + Exposure, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("LDL and trx ~ period adjusted by age (binary) + exposure", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("LDL and trx ~ period adjusted by age (binary) + exposure", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+
+# write.csv(results, "/ccu075_02_Modelling_lipids_cases_20260629.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

@@ -1,0 +1,796 @@
+Phenotype,Description,Coding_system,Code
+Peripheral arterial disease,Ischemic ulcer of toe of left foot due to atherosclerotic disease,SNOMED,10653951000119100
+Peripheral arterial disease,Ischemic ulcer of toe of right foot due to atherosclerotic disease,SNOMED,10654151000119100
+Peripheral arterial disease,Ischemic ulcer of left foot due to atherosclerotic disease,SNOMED,10654871000119100
+Peripheral arterial disease,Ischemic ulcer of left heel due to atherosclerotic disease,SNOMED,10655071000119100
+Peripheral arterial disease,Ischemic ulcer of left midfoot due to atherosclerotic disease,SNOMED,10655271000119100
+Peripheral arterial disease,Ischemic ulcer of right foot due to atherosclerotic disease,SNOMED,10655671000119100
+Peripheral arterial disease,Ischemic ulcer of right heel due to atherosclerotic disease,SNOMED,10655831000119100
+Peripheral arterial disease,Ischemic ulcer of right midfoot due to atherosclerotic disease,SNOMED,10656031000119100
+Peripheral arterial disease,Ischemic ulcer of left lower leg due to atherosclerotic disease,SNOMED,10663991000119100
+Peripheral arterial disease,Ischemic ulcer of left calf due to atherosclerotic disease,SNOMED,10664071000119100
+Peripheral arterial disease,Ischemic ulcer of right calf due to atherosclerotic disease,SNOMED,10664231000119100
+Peripheral arterial disease,Ischemic ulcer of right lower leg due to atherosclerotic disease,SNOMED,10664351000119100
+Peripheral arterial disease,Ischemic ulcer of right ankle due to atherosclerotic disease,SNOMED,10664951000119100
+Peripheral arterial disease,Ischemic ulcer of right thigh due to atherosclerotic disease,SNOMED,10665551000119100
+Peripheral arterial disease,Ischemic ulcer of left thigh due to atherosclerotic disease,SNOMED,10665791000119100
+Peripheral arterial disease,Ischemic ulcer of left ankle due to atherosclerotic disease,SNOMED,10665871000119100
+Peripheral arterial disease,Pain at rest of bilateral lower limbs due to atherosclerosis,SNOMED,12236991000119100
+Peripheral arterial disease,Pain at rest of left lower limb due to atherosclerosis,SNOMED,12237111000119100
+Peripheral arterial disease,Pain at rest of right lower limb due to atherosclerosis,SNOMED,12237231000119100
+Peripheral arterial disease,Peripheral angiopathy due to diabetes mellitus,SNOMED,127014009
+Peripheral arterial disease,Gangrene of right lower limb due to atherosclerosis,SNOMED,15649901000119100
+Peripheral arterial disease,Gangrene of bilateral lower limbs co-occurrent and due to atherosclerosis,SNOMED,15649941000119100
+Peripheral arterial disease,Gangrene of left lower limb due to atherosclerosis,SNOMED,15649991000119100
+Peripheral arterial disease,Intermittent claudication of bilateral lower limbs due to atherosclerosis of nonbiological bypass graft,SNOMED,16013431000119100
+Peripheral arterial disease,Peripheral ischemia,SNOMED,233958001
+Peripheral arterial disease,Lower limb ischemia,SNOMED,233961000
+Peripheral arterial disease,Critical lower limb ischemia,SNOMED,233962007
+Peripheral arterial disease,Claudication,SNOMED,275520000
+Peripheral arterial disease,Ischemia of feet,SNOMED,300917007
+Peripheral arterial disease,Ischemic foot,SNOMED,301755001
+Peripheral arterial disease,Trash foot,SNOMED,307406004
+Peripheral arterial disease,Ischemic toe,SNOMED,307408003
+Peripheral arterial disease,Peripheral angiopathy due to type 1 diabetes mellitus,SNOMED,31211000000000
+Peripheral arterial disease,Critical ischemia of foot,SNOMED,312822006
+Peripheral arterial disease,Peripheral angiopathy due to type 2 diabetes mellitus,SNOMED,314902007
+Peripheral arterial disease,Peripheral vascular disease associated with another disorder,SNOMED,34881000000000
+Peripheral arterial disease,Peripheral arterial occlusive disease,SNOMED,399957001
+Peripheral arterial disease,Peripheral vascular disease,SNOMED,400047006
+Peripheral arterial disease,Intermittent claudication,SNOMED,63491006
+Peripheral arterial disease,Ischemic foot with rest pain,SNOMED,713412006
+Peripheral arterial disease,Acute occlusion of artery of lower limb co-occurrent and due to thromboembolus,SNOMED,723870003
+Peripheral arterial disease,Limb pain at rest due to atherosclerosis of artery of lower limb,SNOMED,792844003
+Peripheral arterial disease,Ulcer of heel due to atherosclerosis of artery of lower limb,SNOMED,792846001
+Peripheral arterial disease,Ulcer of ankle due to atherosclerosis of artery of lower limb,SNOMED,792850008
+Peripheral arterial disease,Ulcer of calf due to atherosclerosis of artery of lower limb,SNOMED,792855003
+Peripheral arterial disease,Ischaemic lower limb pain at rest,SNOMED,836711000000000
+Peripheral arterial disease,Peripheral arterial disease,SNOMED,840580004
+Peripheral arterial disease,Ischaemic ulcer diabetic foot,SNOMED,201250006
+Peripheral arterial disease,Peripheral circulatory disorder associated with type I diabetes mellitus (disorder),SNOMED,421365002
+Peripheral arterial disease,Peripheral circulatory disorder associated with diabetes mellitus (disorder),SNOMED,421895002
+Peripheral arterial disease,Peripheral circulatory disorder associated with type II diabetes mellitus (disorder),SNOMED,422166005
+Peripheral arterial disease,Gangrene associated with diabetes mellitus (disorder),SNOMED,422275004
+Heart failure,Chronic right-sided heart failure,SNOMED,10335000
+Heart failure,Acute congestive heart failure,SNOMED,10633002
+Heart failure,Chronic left-sided heart failure,SNOMED,111283005
+Heart failure,Left ventricular failure with normal ejection fraction due to valvular heart disease,SNOMED,1204200007
+Heart failure,Left ventricular failure with normal ejection fraction due to coronary arteriosclerosis,SNOMED,1204203009
+Heart failure,Left ventricular failure with normal ejection fraction due to myocarditis,SNOMED,1204204003
+Heart failure,Left ventricular failure with normal ejection fraction due to cardiomyopathy,SNOMED,1204206001
+Heart failure,Left ventricular failure with sepsis,SNOMED,1204462004
+Heart failure,Right ventricular failure with sepsis,SNOMED,1204468000
+Heart failure,Right ventricular failure due to heart valve disorder,SNOMED,1208843003
+Heart failure,Right ventricular failure due to disorder of lung,SNOMED,1208846006
+Heart failure,Right ventricular failure due to disorder of pulmonary circulation,SNOMED,1208848007
+Heart failure,Right ventricular failure due to right ventricular infarction,SNOMED,1208850004
+Heart failure,Right heart failure,SNOMED,128404006
+Heart failure,Acute exacerbation of chronic heart failure,SNOMED,1296659009
+Heart failure,Chronic combined systolic and diastolic heart failure,SNOMED,153941000000000
+Heart failure,Acute on chronic right-sided congestive heart failure,SNOMED,16838951000119100
+Heart failure,Decompensated cardiac failure,SNOMED,195111005
+Heart failure,Compensated cardiac failure,SNOMED,195112003
+Heart failure,Acute left ventricular failure,SNOMED,195114002
+Heart failure,Heart failure as a complication of care,SNOMED,233924009
+Heart failure,Refractory heart failure,SNOMED,314206003
+Heart failure,Right ventricular failure,SNOMED,367363000
+Heart failure,Congestive heart failure,SNOMED,42343007
+Heart failure,Congestive heart failure due to valvular disease,SNOMED,426611007
+Heart failure,Rheumatic left ventricular failure,SNOMED,43736008
+Heart failure,Chronic systolic heart failure,SNOMED,441481004
+Heart failure,Chronic diastolic heart failure,SNOMED,441530006
+Heart failure,Heart failure with normal ejection fraction,SNOMED,446221000
+Heart failure,Chronic heart failure,SNOMED,48447003
+Heart failure,Chronic left-sided congestive heart failure,SNOMED,5375005
+Heart failure,Acute heart failure,SNOMED,56675007
+Heart failure,Chronic right-sided congestive heart failure,SNOMED,66989003
+Heart failure,Heart failure with reduced ejection fraction,SNOMED,703272007
+Heart failure,Heart failure with mid range ejection fraction,SNOMED,788950000
+Heart failure,Congestive rheumatic heart failure,SNOMED,82523003
+Heart failure,Heart failure,SNOMED,84114007
+Heart failure,Left heart failure,SNOMED,85232009
+Heart failure,Chronic congestive heart failure,SNOMED,88805009
+Heart failure,Heart failure due to thyrotoxicosis,SNOMED,898208007
+Heart failure,Biventricular congestive heart failure,SNOMED,92506005
+Heart failure,Left ventricular systolic dysfunction,SNOMED,134401001
+Heart failure,Referral to heart failure clinic,SNOMED,134440006
+Heart failure,Benign hypertensive heart disease with congestive cardiac failure,SNOMED,194767001
+Heart failure,Hypertensive heart and renal disease with (congestive) heart failure,SNOMED,194779001
+Heart failure,Hypertensive heart and renal disease with both (congestive) heart failure and renal failure,SNOMED,194781004
+Heart failure,Impaired left ventricular function,SNOMED,275514001
+Heart failure,Echocardiogram shows left ventricular systolic dysfunction (finding),SNOMED,407596008
+Heart failure,New York Heart Association Classification - Class I (finding),SNOMED,420300004
+Heart failure,New York Heart Association Classification - Class III (finding),SNOMED,420913000
+Heart failure,New York Heart Association Classification - Class II (finding),SNOMED,421704003
+Heart failure,New York Heart Association Classification - Class IV (finding),SNOMED,422293003
+Heart failure,Congestive heart failure due to left ventricular systolic dysfunction (disorder),SNOMED,426263006
+Heart failure,Chronic systolic dysfunction of left ventricle (disorder),SNOMED,430396006
+Heart failure,Asymptomatic left ventricular systolic dysfunction (disorder),SNOMED,698592004
+Heart failure,Excepted from heart failure quality indicators - informed dissent (finding),SNOMED,717491000000000
+Heart failure,Cardiac asthma,SNOMED,71892000
+Heart failure,Fast track heart failure referral for transthoracic two dimensional echocardiogram,SNOMED,760361000000000
+Heart failure,Chronic cor pulmonale,SNOMED,79955004
+Heart failure,Malignant hypertensive heart disease with congestive heart failure,SNOMED,83105008
+Heart failure,Chronic pulmonary heart disease,SNOMED,87837008
+Fractures/osteoporosis,Closed fracture of pubic ramus,SNOMED,1292980004
+Fractures/osteoporosis,Fragility fracture,SNOMED,306171000000000
+Fractures/osteoporosis,Osteoporotic fracture of bone,SNOMED,443165006
+Fractures/osteoporosis,Postmenopausal osteoporosis,SNOMED,102447009
+Fractures/osteoporosis,Scoliosis due to osteoporosis of vertebra,SNOMED,1162305009
+Fractures/osteoporosis,Lordosis deformity of spine due to osteoporosis of vertebra,SNOMED,1162315003
+Fractures/osteoporosis,Osteoporotic fracture of left rib,SNOMED,11874341000119100
+Fractures/osteoporosis,Osteoporotic fracture of right rib,SNOMED,11874381000119100
+Fractures/osteoporosis,Drug-induced osteoporosis,SNOMED,14651005
+Fractures/osteoporosis,Senile osteoporosis,SNOMED,18040001
+Fractures/osteoporosis,Idiopathic generalized osteoporosis,SNOMED,203429007
+Fractures/osteoporosis,Osteoporosis in endocrine disorders,SNOMED,203437004
+Fractures/osteoporosis,Vertebral osteoporosis,SNOMED,203438009
+Fractures/osteoporosis,Osteoporosis of disuse with pathological fracture,SNOMED,203445009
+Fractures/osteoporosis,Osteoporotic fracture due to drug-induced osteoporosis,SNOMED,203447001
+Fractures/osteoporosis,Idiopathic osteoporosis with pathological fracture,SNOMED,203448006
+Fractures/osteoporosis,Osteoporotic fracture of lumbar vertebra,SNOMED,203450003
+Fractures/osteoporosis,Osteoporotic fracture of thoracic vertebra,SNOMED,203451004
+Fractures/osteoporosis,Osteoporotic fracture of cervical vertebra,SNOMED,203452006
+Fractures/osteoporosis,Postmenopausal osteoporosis with pathological fracture,SNOMED,203453001
+Fractures/osteoporosis,Osteoporotic kyphosis,SNOMED,203657009
+Fractures/osteoporosis,Idiopathic osteoporosis in pregnancy,SNOMED,240154002
+Fractures/osteoporosis,Adult idiopathic generalized osteoporosis,SNOMED,240155001
+Fractures/osteoporosis,Secondary generalized osteoporosis,SNOMED,240157009
+Fractures/osteoporosis,Osteoporotic vertebral collapse,SNOMED,240198002
+Fractures/osteoporosis,Localized disuse osteoporosis,SNOMED,268028001
+Fractures/osteoporosis,Primary osteoporosis,SNOMED,276661002
+Fractures/osteoporosis,Osteoporosis localized to spine,SNOMED,309745002
+Fractures/osteoporosis,Menopausal osteoporosis,SNOMED,32369003
+Fractures/osteoporosis,Idiopathic osteoporosis,SNOMED,3345002
+Fractures/osteoporosis,Osteoporosis caused by corticosteroid,SNOMED,390833005
+Fractures/osteoporosis,[X]Unspecified osteoporosis with pathological fracture,SNOMED,425371000000000
+Fractures/osteoporosis,Disuse osteoporosis,SNOMED,53174001
+Fractures/osteoporosis,Osteoporosis,SNOMED,64859006
+Fractures/osteoporosis,Premenopausal idiopathic osteoporosis,SNOMED,735617003
+Glaucoma,Neovascular glaucoma due to diabetes mellitus type 2 (disorder),SNOMED,1196922005
+Glaucoma,Neovascular glaucoma due to diabetes mellitus type 1 (disorder),SNOMED,1196923000
+Glaucoma,Glaucoma due to type 2 diabetes mellitus (disorder),SNOMED,41911000000000
+Glaucoma,Neovascular glaucoma due to diabetes mellitus (disorder),SNOMED,713457002
+Glaucoma,Glaucoma suspect due to diabetes mellitus type 2 (disorder),SNOMED,1003605004
+Glaucoma,Suspected glaucoma due to type 2 diabetes mellitus (situation),SNOMED,108791000000000
+Glaucoma,Glaucoma due to diabetes mellitus (disorder),SNOMED,860798008
+Coronary heart disease,Acute infarction of papillary muscle,SNOMED,10273003
+Coronary heart disease,Coronary arteriosclerosis in patient with history of previous myocardial infarction,SNOMED,103011000000000
+Coronary heart disease,Coronary arteriosclerosis after percutaneous coronary angioplasty,SNOMED,11018701000119100
+Coronary heart disease,Pericardial effusion following myocardial infarction,SNOMED,1163420005
+Coronary heart disease,Chronic total occlusion of coronary artery,SNOMED,117051000000000
+Coronary heart disease,Ventricular thrombus following acute myocardial infarction,SNOMED,1208867006
+Coronary heart disease,Left coronary artery occlusion,SNOMED,123641001
+Coronary heart disease,Right coronary artery occlusion,SNOMED,123642008
+Coronary heart disease,Stenosis of proximal portion of right coronary artery,SNOMED,1254657004
+Coronary heart disease,Stenosis of mid portion of right coronary artery,SNOMED,1254658009
+Coronary heart disease,Stenosis of distal portion of right coronary artery,SNOMED,1254659001
+Coronary heart disease,Stenosis of marginal branch of right coronary artery,SNOMED,1254660006
+Coronary heart disease,Stenosis of posterior lateral branch of right coronary artery,SNOMED,1254661005
+Coronary heart disease,Stenosis of posterior descending branch of right coronary artery,SNOMED,1254662003
+Coronary heart disease,Stenosis of distal portion of anterior descending branch of left coronary artery,SNOMED,1254663008
+Coronary heart disease,Stenosis of ostium of right coronary artery,SNOMED,1254666000
+Coronary heart disease,Stenosis of proximal portion of circumflex branch of left coronary artery,SNOMED,1255256006
+Coronary heart disease,Stenosis of mid portion of circumflex branch of left coronary artery,SNOMED,1255257002
+Coronary heart disease,Stenosis of distal portion of circumflex branch of left coronary artery,SNOMED,1255258007
+Coronary heart disease,Stenosis of proximal portion of anterior descending branch of left coronary artery,SNOMED,1255265004
+Coronary heart disease,Stenosis of mid portion of anterior descending branch of left coronary artery,SNOMED,1255266003
+Coronary heart disease,Stenosis of ostium of left main coronary artery,SNOMED,1255569006
+Coronary heart disease,Stenosis of distal segment of left coronary artery main stem,SNOMED,1255621004
+Coronary heart disease,Stenosis of mid segment of left coronary artery main stem,SNOMED,1255622006
+Coronary heart disease,Stenosis of ostium of anterior descending branch of left coronary artery,SNOMED,1255623001
+Coronary heart disease,Stenosis of ostium of circumflex branch of left coronary artery,SNOMED,1255624007
+Coronary heart disease,Arteriosclerosis of nonautologous biological coronary artery bypass graft,SNOMED,1269257006
+Coronary heart disease,Coronary arteriosclerosis following coronary artery bypass graft,SNOMED,139011000000000
+Coronary heart disease,Unstable angina co-occurrent and due to coronary arteriosclerosis,SNOMED,15960061000119100
+Coronary heart disease,Angina co-occurrent and due to coronary arteriosclerosis,SNOMED,15960141000119100
+Coronary heart disease,Unstable angina due to arteriosclerosis of coronary artery bypass graft of transplanted heart,SNOMED,15960341000119100
+Coronary heart disease,Angina co-occurrent and due to arteriosclerosis of coronary artery bypass graft,SNOMED,15960381000119100
+Coronary heart disease,Unstable angina due to arteriosclerosis of autologous arterial coronary artery bypass graft,SNOMED,15960461000119100
+Coronary heart disease,Unstable angina due to arteriosclerosis of autologous vein coronary artery bypass graft,SNOMED,15960541000119100
+Coronary heart disease,Angina co-occurrent and due to arteriosclerosis of autologous vein coronary artery bypass graft,SNOMED,15960581000119100
+Coronary heart disease,Unstable angina co-occurrent and due to arteriosclerosis of coronary artery bypass graft,SNOMED,15960661000119100
+Coronary heart disease,Preinfarction syndrome due to arteriosclerosis of nonautologous biological coronary artery bypass graft,SNOMED,15960741000119100
+Coronary heart disease,Mural thrombus of left ventricle following acute myocardial infarction,SNOMED,15960981000119100
+Coronary heart disease,Coronary arteriosclerosis in native artery,SNOMED,1641000000000
+Coronary heart disease,Supraventricular tachycardia following acute myocardial infarction,SNOMED,16415081000119100
+Coronary heart disease,Coronary artery disease due to type 2 diabetes mellitus,SNOMED,16891151000119100
+Coronary heart disease,Coronary artery disease due to type 1 diabetes mellitus,SNOMED,16891191000119100
+Coronary heart disease,Status anginosus,SNOMED,19057007
+Coronary heart disease,Coronary thrombosis not resulting in myocardial infarction,SNOMED,194821006
+Coronary heart disease,Acute coronary insufficiency,SNOMED,194823009
+Coronary heart disease,Angina,SNOMED,194828000
+Coronary heart disease,Single coronary vessel disease,SNOMED,194842008
+Coronary heart disease,Double coronary vessel disease,SNOMED,194843003
+Coronary heart disease,Generalized ischemic myocardial dysfunction,SNOMED,194849004
+Coronary heart disease,Certain current complications following acute myocardial infarction,SNOMED,194861007
+Coronary heart disease,Hemopericardium due to and following acute myocardial infarction,SNOMED,194862000
+Coronary heart disease,Atrial septal defect due to and following acute myocardial infarction,SNOMED,194863005
+Coronary heart disease,Rupture of cardiac wall without hemopericardium as current complication following acute myocardial infarction,SNOMED,194865003
+Coronary heart disease,Rupture of chordae tendinae due to and following acute myocardial infarction,SNOMED,194866002
+Coronary heart disease,Rupture of papillary muscle as current complication following acute myocardial infarction,SNOMED,194867006
+Coronary heart disease,Thrombosis of atrium- auricular appendage- and ventricle due to and following acute myocardial infarction,SNOMED,194868001
+Coronary heart disease,Syncope anginosa,SNOMED,21470009
+Coronary heart disease,Ischemic chest pain,SNOMED,225566008
+Coronary heart disease,Triple vessel disease of the heart,SNOMED,233817007
+Coronary heart disease,Stable angina,SNOMED,233819005
+Coronary heart disease,New onset angina,SNOMED,233821000
+Coronary heart disease,Silent myocardial ischemia,SNOMED,233823002
+Coronary heart disease,Accelerated coronary artery disease in transplanted heart,SNOMED,233844002
+Coronary heart disease,Post-infarction ventricular septal defect,SNOMED,233846000
+Coronary heart disease,Cardiac rupture due to and following acute myocardial infarction,SNOMED,233847009
+Coronary heart disease,Post-infarction pericarditis,SNOMED,233885007
+Coronary heart disease,Coronary artery stenosis,SNOMED,233970002
+Coronary heart disease,Coronary graft stenosis,SNOMED,251024009
+Coronary heart disease,Impending infarction,SNOMED,25106000
+Coronary heart disease,Ischemic myocardial dysfunction,SNOMED,281091000
+Coronary heart disease,Stunned myocardium,SNOMED,281092007
+Coronary heart disease,Hibernating myocardium,SNOMED,281093002
+Coronary heart disease,Arteriosclerosis of autologous arterial coronary artery bypass graft,SNOMED,285141000000000
+Coronary heart disease,Arteriosclerosis of autologous coronary artery bypass graft,SNOMED,285151000000000
+Coronary heart disease,Exercise-induced angina,SNOMED,300995000
+Coronary heart disease,Acute non-Q wave infarction,SNOMED,307140009
+Coronary heart disease,Post infarct angina,SNOMED,314116003
+Coronary heart disease,Refractory angina,SNOMED,315025001
+Coronary heart disease,Transient myocardial ischemia,SNOMED,315026000
+Coronary heart disease,Asymptomatic coronary heart disease,SNOMED,315348000
+Coronary heart disease,Ischemia of anterior myocardium,SNOMED,35461000000000
+Coronary heart disease,Ischemia of apical anterior segment of left cardiac ventricle,SNOMED,35471000000000
+Coronary heart disease,Ischemia of myocardium of ventricular septum,SNOMED,35481000000000
+Coronary heart disease,Ischemia of lateral myocardium,SNOMED,35491000000000
+Coronary heart disease,Ischemia of myocardium of anterolateral region,SNOMED,35501000000000
+Coronary heart disease,Ischemia of myocardium of anteroseptal region,SNOMED,35511000000000
+Coronary heart disease,Ischemia of myocardium of apex of heart,SNOMED,35521000000000
+Coronary heart disease,Ischemia of myocardium of inferior surface of left ventricle,SNOMED,35541000000000
+Coronary heart disease,Ischemia of myocardium of inferolateral region,SNOMED,35551000000000
+Coronary heart disease,Ischemia of myocardium of inferolateral region of myocardium with extension to posterior myocardium,SNOMED,35561000000000
+Coronary heart disease,Ischemia of myocardium of posterolateral region,SNOMED,35571000000000
+Coronary heart disease,Ischemia of posterior myocardium,SNOMED,35581000000000
+Coronary heart disease,Nocturnal angina,SNOMED,35928006
+Coronary heart disease,Multi vessel coronary artery disease,SNOMED,371803003
+Coronary heart disease,Left main coronary artery disease,SNOMED,371804009
+Coronary heart disease,Significant coronary bypass graft disease,SNOMED,371805005
+Coronary heart disease,Progressive angina,SNOMED,371806006
+Coronary heart disease,Atypical angina,SNOMED,371807002
+Coronary heart disease,Recurrent angina status post percutaneous transluminal coronary angioplasty,SNOMED,371808007
+Coronary heart disease,Recurrent angina following placement of coronary artery stent,SNOMED,371809004
+Coronary heart disease,Recurrent angina status post coronary artery bypass graft,SNOMED,371810009
+Coronary heart disease,Recurrent angina status post rotational atherectomy,SNOMED,371811008
+Coronary heart disease,Recurrent angina status post directional coronary atherectomy,SNOMED,371812001
+Coronary heart disease,Acute coronary syndrome,SNOMED,394659003
+Coronary heart disease,Coronary artery thrombosis,SNOMED,398274000
+Coronary heart disease,Coronary artery bypass graft occlusion,SNOMED,408546009
+Coronary heart disease,Angina- class II,SNOMED,41334000
+Coronary heart disease,Acute ischemic heart disease,SNOMED,413439005
+Coronary heart disease,Acute myocardial ischemia,SNOMED,413444003
+Coronary heart disease,Chronic ischemic heart disease,SNOMED,413838009
+Coronary heart disease,Chronic myocardial ischemia,SNOMED,413844008
+Coronary heart disease,Disorder of coronary artery,SNOMED,414024009
+Coronary heart disease,Ischemic heart disease,SNOMED,414545008
+Coronary heart disease,Myocardial ischemia,SNOMED,414795007
+Coronary heart disease,Obliterative coronary artery disease,SNOMED,420006002
+Coronary heart disease,Microinfarct of heart,SNOMED,42531007
+Coronary heart disease,Ischemic congestive cardiomyopathy,SNOMED,426856002
+Coronary heart disease,Congenital coronary artery sclerosis,SNOMED,42866003
+Coronary heart disease,Recurrent coronary arteriosclerosis after percutaneous transluminal coronary angioplasty,SNOMED,429245005
+Coronary heart disease,Typical angina,SNOMED,429559004
+Coronary heart disease,Arteriosclerosis of coronary artery bypass graft,SNOMED,429673002
+Coronary heart disease,Arteriosclerosis of autologous vein coronary artery bypass graft,SNOMED,442224005
+Coronary heart disease,Arteriosclerosis of nonautologous coronary artery bypass graft,SNOMED,442240008
+Coronary heart disease,Arteriosclerosis of arterial coronary artery bypass graft,SNOMED,442421004
+Coronary heart disease,Atherosclerosis of coronary artery,SNOMED,443502000
+Coronary heart disease,Arteriosclerosis of coronary artery bypass graft of transplanted heart,SNOMED,444855007
+Coronary heart disease,Arteriosclerosis of internal mammary artery coronary artery bypass graft,SNOMED,444856008
+Coronary heart disease,Occlusion of distal portion of circumflex branch of left coronary artery,SNOMED,44761000000000
+Coronary heart disease,Occlusion of mid portion of circumflex branch of left coronary artery,SNOMED,44771000000000
+Coronary heart disease,Occlusion of obtuse marginal branch of circumflex branch of left coronary artery,SNOMED,44781000000000
+Coronary heart disease,Occlusion of posterior lateral branch of circumflex branch of left coronary artery,SNOMED,44791000000000
+Coronary heart disease,Occlusion of proximal portion of circumflex branch of left coronary artery,SNOMED,44801000000000
+Coronary heart disease,Preinfarction syndrome,SNOMED,4557003
+Coronary heart disease,Subendocardial ischemia,SNOMED,46109009
+Coronary heart disease,Ischemic dilated cardiomyopathy due to coronary artery disease,SNOMED,472100003
+Coronary heart disease,Coronary arteriosclerosis,SNOMED,53741008
+Coronary heart disease,Angina decubitus,SNOMED,59021001
+Coronary heart disease,Angina- class I,SNOMED,61490001
+Coronary heart disease,Coronary occlusion,SNOMED,63739005
+Coronary heart disease,Coronary artery atheroma,SNOMED,67682002
+Coronary heart disease,Microvascular ischemia of myocardium,SNOMED,697976003
+Coronary heart disease,Silent coronary vasospastic disease,SNOMED,703214003
+Coronary heart disease,Mitral valve regurgitation due to and following acute myocardial infarction,SNOMED,703326006
+Coronary heart disease,Resting ischemia co-occurrent and due to ischemic heart disease,SNOMED,712866001
+Coronary heart disease,Subacute ischemic heart disease,SNOMED,713405002
+Coronary heart disease,Non-obstructive atherosclerosis of coronary artery,SNOMED,719678003
+Coronary heart disease,Ventricular aneurysm due to and following acute myocardial infarction,SNOMED,723858002
+Coronary heart disease,Arrhythmia due to and following acute myocardial infarction,SNOMED,723860000
+Coronary heart disease,Cardiogenic shock unrelated to mechanical complications as current complication following acute myocardial infarction,SNOMED,723861001
+Coronary heart disease,Atherosclerosis of non-autologous coronary artery bypass graft,SNOMED,723862008
+Coronary heart disease,Atherosclerosis of autologous coronary artery bypass graft,SNOMED,724431008
+Coronary heart disease,Mural thrombus of right ventricle following acute myocardial infarction,SNOMED,736978009
+Coronary heart disease,Acute coronary artery occlusion not resulting in myocardial infarction,SNOMED,78741000000000
+Coronary heart disease,Angina due to type 2 diabetes mellitus,SNOMED,791000000000
+Coronary heart disease,Coronary arteriosclerosis in artery of transplanted heart,SNOMED,792842004
+Coronary heart disease,Coronary microvascular disease,SNOMED,810681000000000
+Coronary heart disease,Ischemic contracture of left ventricle syndrome,SNOMED,82522008
+Coronary heart disease,Occlusion of proximal portion of anterior descending branch of left coronary artery,SNOMED,840310005
+Coronary heart disease,Occlusion of mid portion of anterior descending branch of left coronary artery,SNOMED,840313007
+Coronary heart disease,Occlusion of distal portion of anterior descending branch of left coronary artery,SNOMED,840315000
+Coronary heart disease,Occlusion of anterior descending branch of left coronary artery,SNOMED,840608004
+Coronary heart disease,Occlusion of septal branch of anterior descending branch of left coronary artery,SNOMED,840679006
+Coronary heart disease,Occlusion of diagonal branch of anterior descending branch of left coronary artery,SNOMED,846667001
+Coronary heart disease,Occlusion of intermediate artery,SNOMED,846684007
+Coronary heart disease,Angina- class III,SNOMED,85284003
+Coronary heart disease,Occlusion of proximal portion of right coronary artery,SNOMED,868215007
+Coronary heart disease,Occlusion of distal portion of right coronary artery,SNOMED,868216008
+Coronary heart disease,Occlusion of mid portion of right coronary artery,SNOMED,868219001
+Coronary heart disease,Occlusion of marginal branch of right coronary artery,SNOMED,868221006
+Coronary heart disease,Occlusion of posterior descending branch of right coronary artery,SNOMED,868222004
+Coronary heart disease,Occlusion of posterior lateral branch of right coronary artery,SNOMED,868223009
+Coronary heart disease,Stenosis of right coronary artery,SNOMED,876856005
+Coronary heart disease,Stenosis of left coronary artery main stem,SNOMED,876857001
+Coronary heart disease,Stenosis of circumflex branch of left coronary artery,SNOMED,876858006
+Coronary heart disease,Stenosis of anterior descending branch of left coronary artery,SNOMED,876859003
+Coronary heart disease,Angina- class IV,SNOMED,89323001
+Coronary heart disease,Occlusion of circumflex branch of left coronary artery,SNOMED,896690007
+Coronary heart disease,Calcific coronary arteriosclerosis,SNOMED,92517006
+Coronary heart disease,Mechanical breakdown of coronary artery bypass graft,SNOMED,285951000000000
+Myocardial infarction,Diabetes mellitus insulin-glucose infusion in acute myocardial infarction,SNOMED,315287002
+Coronary heart disease,Coronary arteriosclerosis caused by radiation,SNOMED,427919004
+Myocardial infarction,Mixed myocardial ischemia and infarction,SNOMED,428196007
+Coronary heart disease,Aortocoronary artery bypass graft repeated,SNOMED,61236006
+Coronary heart disease,Coronary angioplasty planned,SNOMED,698377004
+Coronary heart disease,Coronary artery bypass graft operation planned,SNOMED,698378009
+Coronary heart disease,Pulmonary embolism due to and following acute myocardial infarction,SNOMED,723859005
+Coronary heart disease,Early postmyocardial infarction pericarditis,SNOMED,827163002
+Coronary heart disease,Delayed postmyocardial infarction pericarditis,SNOMED,827164008
+Myocardial infarction,Septal infarction by electrocardiogram,SNOMED,1077002
+Myocardial infarction,Acute atrial infarction,SNOMED,194809007
+Myocardial infarction,Acute Q wave infarction - anteroseptal,SNOMED,233825009
+Myocardial infarction,Acute non-Q wave infarction - anteroseptal,SNOMED,233826005
+Myocardial infarction,Acute Q wave infarction - anterolateral,SNOMED,233827001
+Myocardial infarction,Acute non-Q wave infarction - anterolateral,SNOMED,233828006
+Myocardial infarction,Acute Q wave infarction - inferior,SNOMED,233829003
+Myocardial infarction,Acute non-Q wave infarction - inferior,SNOMED,233830008
+Myocardial infarction,Acute Q wave infarction - inferolateral,SNOMED,233831007
+Myocardial infarction,Acute non-Q wave infarction - inferolateral,SNOMED,233832000
+Myocardial infarction,Acute Q wave infarction - lateral,SNOMED,233833005
+Myocardial infarction,Acute non-Q wave infarction - lateral,SNOMED,233834004
+Myocardial infarction,Acute Q wave infarction - widespread,SNOMED,233836002
+Myocardial infarction,Acute non-Q wave infarction - widespread,SNOMED,233837006
+Myocardial infarction,Acute subendocardial infarction,SNOMED,70422006
+Myocardial infarction,Postoperative nontransmural myocardial infarction,SNOMED,1089431000000100
+Myocardial infarction,Postoperative transmural myocardial infarction,SNOMED,1089441000000100
+Myocardial infarction,Myocardial ischemia during surgery,SNOMED,10971000000000
+Myocardial infarction,Postoperative acute myocardial infarction,SNOMED,1163440003
+Myocardial infarction,Postoperative myocardial infarction,SNOMED,129574000
+Myocardial infarction,Postoperative transmural myocardial infarction of anterior wall,SNOMED,311792005
+Myocardial infarction,Postoperative transmural myocardial infarction of inferior wall,SNOMED,311793000
+Myocardial infarction,Postoperative subendocardial myocardial infarction,SNOMED,311796008
+Myocardial infarction,Acute nontransmural myocardial infarction,SNOMED,1089451000000100
+Myocardial infarction,Acute transmural myocardial infarction,SNOMED,1089471000000100
+Myocardial infarction,Acute inferior non-ST segment elevation myocardial infarction of right ventricle,SNOMED,1204151009
+Myocardial infarction,Acute inferior non-ST segment elevation myocardial infarction,SNOMED,1204152002
+Myocardial infarction,Acute anterior non-ST segment elevation myocardial infarction with right ventricular involvement,SNOMED,1204154001
+Myocardial infarction,Acute anterior non-ST segment elevation myocardial infarction,SNOMED,1204155000
+Myocardial infarction,Acute non-ST segment elevation myocardial infarction of right ventricle,SNOMED,1204222000
+Myocardial infarction,Subsequent anterior non-ST segment elevation myocardial infarction,SNOMED,1208872002
+Myocardial infarction,Subsequent inferior non-ST segment elevation myocardial infarction,SNOMED,1208873007
+Myocardial infarction,Acute ST segment elevation myocardial infarction of inferolateral wall,SNOMED,12238111000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of inferoposterior wall,SNOMED,12238151000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of posterolateral wall,SNOMED,15712841000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of anterolateral wall,SNOMED,15712881000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of lateral wall,SNOMED,15712921000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of anteroseptal wall,SNOMED,15712961000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of atrium,SNOMED,15713001000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of posterior wall,SNOMED,15713041000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to left coronary artery occlusion,SNOMED,15713081000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to right coronary artery occlusion,SNOMED,15713121000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of septum,SNOMED,15713161000119100
+Myocardial infarction,Acute ST segment elevation myocardial infarction of posterobasal wall,SNOMED,15713201000119100
+Myocardial infarction,Acute myocardial infarction of posterolateral wall,SNOMED,15990001
+Myocardial infarction,Myocardial infarction due to demand ischemia,SNOMED,16837681000119100
+Myocardial infarction,Acute myocardial infarction due to left coronary artery occlusion,SNOMED,17531000000000
+Myocardial infarction,True posterior myocardial infarction,SNOMED,194802003
+Myocardial infarction,Subsequent myocardial infarction,SNOMED,194856005
+Myocardial infarction,Subsequent myocardial infarction of anterior wall,SNOMED,194857001
+Myocardial infarction,Subsequent myocardial infarction of inferior wall,SNOMED,194858006
+Myocardial infarction,Myocardial infarction,SNOMED,22298006
+Myocardial infarction,Acute myocardial infarction due to right coronary artery occlusion,SNOMED,23311000000000
+Myocardial infarction,Acute widespread myocardial infarction,SNOMED,233835003
+Myocardial infarction,Acute posterior myocardial infarction,SNOMED,233838001
+Myocardial infarction,Silent myocardial infarction,SNOMED,233843008
+Myocardial infarction,Acute myocardial infarction of basal-lateral wall,SNOMED,282006
+Myocardial infarction,Acute ST segment elevation myocardial infarction involving left anterior descending coronary artery,SNOMED,285981000000000
+Myocardial infarction,Acute ST segment elevation myocardial infarction involving left main coronary artery,SNOMED,285991000000000
+Myocardial infarction,Rupture of ventricle due to acute myocardial infarction,SNOMED,30277009
+Myocardial infarction,Acute Q wave myocardial infarction,SNOMED,304914007
+Myocardial infarction,Non-Q wave myocardial infarction,SNOMED,314207007
+Myocardial infarction,Myocardial infarction with complication,SNOMED,371068009
+Myocardial infarction,First myocardial infarction,SNOMED,394710008
+Myocardial infarction,Acute ST segment elevation myocardial infarction,SNOMED,401303003
+Myocardial infarction,Acute non-ST segment elevation myocardial infarction,SNOMED,401314000
+Myocardial infarction,Myocardial infarction in recovery phase,SNOMED,418044006
+Myocardial infarction,Recent myocardial infarction,SNOMED,428752002
+Myocardial infarction,New myocardial infarction compared to prior study,SNOMED,429391004
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of distal portion of circumflex branch of left coronary artery,SNOMED,44811000000000
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of mid portion of circumflex branch of left coronary artery,SNOMED,44821000000000
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of obtuse marginal branch of circumflex branch of left coronary artery,SNOMED,44831000000000
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of posterior lateral branch of circumflex branch of left coronary artery,SNOMED,44841000000000
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of proximal portion of circumflex branch of left coronary artery,SNOMED,44851000000000
+Myocardial infarction,Acute anteroapical myocardial infarction,SNOMED,52035003
+Myocardial infarction,Acute myocardial infarction of anterior wall,SNOMED,54329005
+Myocardial infarction,Acute myocardial infarction,SNOMED,57054005
+Myocardial infarction,Acute myocardial infarction of lateral wall,SNOMED,58612006
+Myocardial infarction,Acute myocardial infarction of apical-lateral wall,SNOMED,59063002
+Myocardial infarction,Acute anteroseptal myocardial infarction,SNOMED,62695002
+Myocardial infarction,Acute myocardial infarction of high lateral wall,SNOMED,64627002
+Myocardial infarction,Acute myocardial infarction of inferolateral wall,SNOMED,65547006
+Myocardial infarction,Postmyocardial infarction syndrome,SNOMED,66189004
+Myocardial infarction,Acute myocardial infarction of anterolateral wall,SNOMED,70211005
+Myocardial infarction,Acute ST segment elevation myocardial infarction of anterior wall,SNOMED,703164000
+Myocardial infarction,Acute ST segment elevation myocardial infarction of anterior wall involving right ventricle,SNOMED,703165004
+Myocardial infarction,Subsequent ST segment elevation myocardial infarction of inferior wall,SNOMED,703209002
+Myocardial infarction,Subsequent ST segment elevation myocardial infarction of anterior wall,SNOMED,703210007
+Myocardial infarction,Subsequent ST segment elevation myocardial infarction,SNOMED,703211006
+Myocardial infarction,Acute myocardial infarction during procedure,SNOMED,703212004
+Myocardial infarction,Acute ST segment elevation myocardial infarction of inferior wall,SNOMED,703213009
+Myocardial infarction,Acute myocardial infarction of inferior wall involving right ventricle,SNOMED,703251009
+Myocardial infarction,Acute myocardial infarction of anterior wall involving right ventricle,SNOMED,703252002
+Myocardial infarction,Acute ST segment elevation myocardial infarction of inferior wall involving right ventricle,SNOMED,703253007
+Myocardial infarction,Mitral valve regurgitation due to acute myocardial infarction without papillary muscle and chordal rupture,SNOMED,703328007
+Myocardial infarction,Mitral valve regurgitation due to acute myocardial infarction with papillary muscle and chordal rupture,SNOMED,703330009
+Myocardial infarction,Subsequent non-ST segment elevation myocardial infarction,SNOMED,703360004
+Myocardial infarction,Acute myocardial infarction of basal inferior segment of left ventricle,SNOMED,70998009
+Myocardial infarction,Pericarditis due to acute myocardial infarction,SNOMED,71023004
+Myocardial infarction,Myocardial infarction due to atherothrombotic coronary artery disease,SNOMED,726499301000119000
+Myocardial infarction,Acute myocardial infarction of inferior wall,SNOMED,73795002
+Myocardial infarction,Acute myocardial infarction of inferoposterior wall,SNOMED,76593002
+Myocardial infarction,Acute myocardial infarction of septum,SNOMED,79009004
+Myocardial infarction,Acute myocardial infarction of right ventricle,SNOMED,836293000
+Myocardial infarction,Acute myocardial infarction of apex of heart,SNOMED,836294006
+Myocardial infarction,Acute myocardial infarction of inferolateral wall with posterior extension,SNOMED,836295007
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of proximal portion of anterior descending branch of left coronary artery,SNOMED,840309000
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of mid portion of anterior descending branch of left coronary artery,SNOMED,840312002
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of distal portion of anterior descending branch of left coronary artery,SNOMED,840316004
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of anterior descending branch of left coronary artery,SNOMED,840609007
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of septal branch of anterior descending branch of left coronary artery,SNOMED,840680009
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of diagonal branch of anterior descending branch of left coronary artery,SNOMED,846668006
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of intermediate artery,SNOMED,846683001
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of proximal portion of right coronary artery,SNOMED,868214006
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of distal portion of right coronary artery,SNOMED,868217004
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of mid portion of right coronary artery,SNOMED,868220007
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of marginal branch of right coronary artery,SNOMED,868224003
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of posterior descending branch of right coronary artery,SNOMED,868225002
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of posterior lateral branch of right coronary artery,SNOMED,868226001
+Myocardial infarction,Myocardial infarction with non-obstructive coronary artery,SNOMED,879955009
+Myocardial infarction,Acute myocardial infarction due to occlusion of circumflex branch of left coronary artery,SNOMED,896689003
+Myocardial infarction,Acute ST segment elevation myocardial infarction due to occlusion of circumflex branch of left coronary artery,SNOMED,896691006
+Myocardial infarction,Acute ST segment elevation myocardial infarction of apex of heart,SNOMED,896696001
+Myocardial infarction,Acute ST segment elevation myocardial infarction of right ventricle,SNOMED,896697005
+Arrhythmias,Cardiac arrhythmia during pregnancy (disorder),SNOMED,72291000000000
+Arrhythmias,Arrhythmia due to and following acute myocardial infarction (disorder),SNOMED,723860000
+Arrhythmias,Supraventricular tachycardia following acute myocardial infarction (disorder),SNOMED,16415081000119100
+Arrhythmias,Scar mediated macro re-entrant atrial tachycardia (disorder),SNOMED,789039008
+Arrhythmias,Scar mediated left atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia (disorder),SNOMED,1142069000
+Arrhythmias,Scar mediated right atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia (disorder),SNOMED,1142114001
+Arrhythmias,Junctional ectopic tachycardia following surgical procedure on heart (disorder),SNOMED,1142098001
+Arrhythmias,paroxysmal supraventricular tachycardia,SNOMED,67198005
+Arrhythmias,paroxysmal atrial tachycardia,SNOMED,195069001
+Arrhythmias,supraventricular tachycardia,SNOMED,6456007
+Arrhythmias,electrocardiogram: paroxysmal atrial tachycardia,SNOMED,164891006
+Arrhythmias,supraventricular tachycardia with functional bundle branch block,SNOMED,233900001
+Arrhythmias,ecg: supraventricular tachycardia,SNOMED,426761007
+Arrhythmias,Atypical atrial flutter (disorder),SNOMED,15964901000119100
+Arrhythmias,Atrial fibrillation and flutter (disorder),SNOMED,195080001
+Arrhythmias,Chronic atrial flutter (disorder),SNOMED,425615007
+Arrhythmias,Paroxysmal atrial flutter (disorder),SNOMED,427665004
+Arrhythmias,Atrial flutter (disorder),SNOMED,5370000
+Arrhythmias,Typical atrial flutter (disorder),SNOMED,720448006
+Arrhythmias,Chronic ectopic atrial tachycardia (disorder),SNOMED,26950008
+Arrhythmias,Recurrent ventricular tachycardia (disorder),SNOMED,708124001
+Arrhythmias,Electrocardiographic atrial flutter (finding),SNOMED,164890007
+Arrhythmias,Re-entrant atrial tachycardia (disorder),SNOMED,233893007
+Arrhythmias,Electrocardiogram shows paroxysmal supraventricular tachycardia (finding),SNOMED,297501000000000
+Arrhythmias,Paroxysmal atrial tachycardia with block (disorder),SNOMED,39357005
+Arrhythmias,Sinoatrial nodal reentrant tachycardia (disorder),SNOMED,419752005
+Arrhythmias,Nonsustained paroxysmal supraventricular tachycardia (disorder),SNOMED,5761000000000
+Arrhythmias,Electrocardiographic atrial tachycardia (finding),SNOMED,713422000
+Arrhythmias,Electrocardiographic multifocal atrial tachycardia (finding),SNOMED,713423005
+Arrhythmias,Electrocardiographic focal atrial tachycardia (finding),SNOMED,713424004
+Arrhythmias,Macro re-entrant atrial tachycardia (disorder),SNOMED,735682000
+Arrhythmias,Cavotricuspid isthmus dependent macroreentry tachycardia (disorder),SNOMED,735683005
+Arrhythmias,Right atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia (disorder),SNOMED,1142040009
+Arrhythmias,Non-scar mediated right atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia (disorder),SNOMED,1142041008
+Arrhythmias,Anticlockwise cavotricuspid isthmus dependent macroreentry tachycardia (disorder),SNOMED,1142057008
+Arrhythmias,Non scar mediated left atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia (disorder),SNOMED,1142067003
+Arrhythmias,Clockwise cavotricuspid isthmus dependent macroreentry tachycardia (disorder),SNOMED,1142090008
+Arrhythmias,Left atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia (disorder),SNOMED,1142093005
+Arrhythmias,Antidromic atrioventricular reciprocating tachycardia utilizing atrio-ventricular accessory pathway with antegrade unidirectional conduction (disorder),SNOMED,1142064005
+Arrhythmias,Antidromic atrioventricular reciprocating tachycardia utilizing atrio-fascicular accessory pathway with antegrade unidirectional conduction (disorder),SNOMED,1142066007
+Arrhythmias,Antidromic atrioventricular reciprocating tachycardia utilizing accessory pathway with antegrade unidirectional conduction (disorder),SNOMED,1142068008
+Arrhythmias,Idiopathic junctional ectopic tachycardia (disorder),SNOMED,1142082008
+Arrhythmias,Antidromic atrioventricular reciprocating tachycardia utilizing nodo-fascicular accessory pathway with antegrade unidirectional conduction (disorder),SNOMED,1142103004
+Arrhythmias,Typical atrioventricular nodal re-entry tachycardia (disorder),SNOMED,1142105006
+Arrhythmias,Atypical slow slow atrioventricular nodal re-entry tachycardia (disorder),SNOMED,1142117008
+Arrhythmias,Atypical atrioventricular nodal re-entry tachycardia (disorder),SNOMED,1142118003
+Arrhythmias,Atypical fast slow atrioventricular nodal re-entry tachycardia (disorder),SNOMED,1142119006
+Arrhythmias,Orthodromic atrioventricular reciprocating tachycardia utilizing manifest accessory pathway (disorder),SNOMED,1142120000
+Arrhythmias,Atrioventricular nodal reentry tachycardia with twin atrioventricular nodes (disorder),SNOMED,1142121001
+Arrhythmias,Antidromic atrioventricular reciprocating tachycardia utilizing accessory pathway with bidirectional conduction (disorder),SNOMED,1142122008
+Arrhythmias,Orthodromic atrioventricular reciprocating tachycardia utilizing concealed accessory pathway (disorder),SNOMED,1142204001
+Arrhythmias,Sudden cardiac death due to cardiac arrhythmia (disorder),SNOMED,735686002
+Cerebrovascular disease,Intrapontine hemorrhage (disorder),SNOMED,7713009
+Cerebrovascular disease,Occlusion of cerebral artery (disorder),SNOMED,20059004
+Cerebrovascular disease,Subcortical cerebral hemorrhage (disorder),SNOMED,20908003
+Cerebrovascular disease,Weber-Gubler syndrome (disorder),SNOMED,24654003
+Cerebrovascular disease,Completed stroke (disorder),SNOMED,25133001
+Cerebrovascular disease,Vertebral artery syndrome (disorder),SNOMED,34781003
+Cerebrovascular disease,Cortical hemorrhage (disorder),SNOMED,49422009
+Cerebrovascular disease,Internal capsule hemorrhage (disorder),SNOMED,52201006
+Cerebrovascular disease,Progressing stroke (disorder),SNOMED,57981008
+Cerebrovascular disease,Basilar artery syndrome (disorder),SNOMED,64009001
+Cerebrovascular disease,Thrombosis of cerebral artery (disorder),SNOMED,71444005
+Cerebrovascular disease,Cerebellar hemorrhage (disorder),SNOMED,75038005
+Cerebrovascular disease,Cerebral embolism (disorder),SNOMED,75543006
+Cerebrovascular disease,Posterior inferior cerebellar artery syndrome (disorder),SNOMED,78569004
+Cerebrovascular disease,Claude's syndrome (disorder),SNOMED,87555007
+Cerebrovascular disease,Brain stem hemorrhage (disorder),SNOMED,95454007
+Cerebrovascular disease,Brain stem infarction (disorder),SNOMED,95457000
+Cerebrovascular disease,Cerebellar infarction (disorder),SNOMED,95460007
+Cerebrovascular disease,Nonparalytic stroke (disorder),SNOMED,111297002
+Cerebrovascular disease,Paralytic stroke (disorder),SNOMED,116288000
+Cerebrovascular disease,Basal ganglia hemorrhage (disorder),SNOMED,195165005
+Cerebrovascular disease,External capsule hemorrhage (disorder),SNOMED,195167002
+Cerebrovascular disease,Intracerebral hemorrhage with intraventricular hemorrhage (disorder),SNOMED,195168007
+Cerebrovascular disease,Intracerebral hemorrhage multiple localized (disorder),SNOMED,195169004
+Cerebrovascular disease,Cerebral infarct due to thrombosis of precerebral artery (disorder),SNOMED,195185009
+Cerebrovascular disease,Cerebral infarction due to embolism of precerebral arteries (disorder),SNOMED,195186005
+Cerebrovascular disease,Cerebral infarction due to thrombosis of cerebral arteries (disorder),SNOMED,195189003
+Cerebrovascular disease,Cerebral infarction due to embolism of cerebral arteries (disorder),SNOMED,195190007
+Cerebrovascular disease,Vertebrobasilar artery syndrome (disorder),SNOMED,195199008
+Cerebrovascular disease,Carotid artery syndrome hemispheric (disorder),SNOMED,195200006
+Cerebrovascular disease,Multiple and bilateral precerebral artery syndromes (disorder),SNOMED,195201005
+Cerebrovascular disease,Impending cerebral ischemia (disorder),SNOMED,195205001
+Cerebrovascular disease,Intermittent cerebral ischemia (disorder),SNOMED,195206000
+Cerebrovascular disease,Middle cerebral artery syndrome (disorder),SNOMED,195209007
+Cerebrovascular disease,Anterior cerebral artery syndrome (disorder),SNOMED,195210002
+Cerebrovascular disease,Posterior cerebral artery syndrome (disorder),SNOMED,195211003
+Cerebrovascular disease,Brainstem stroke syndrome (disorder),SNOMED,195212005
+Cerebrovascular disease,Cerebellar stroke syndrome (disorder),SNOMED,195213000
+Cerebrovascular disease,Left sided cerebral hemisphere cerebrovascular accident (disorder),SNOMED,195216008
+Cerebrovascular disease,Right sided cerebral hemisphere cerebrovascular accident (disorder),SNOMED,195217004
+Cerebrovascular disease,Cerebral infarction due to cerebral venous thrombosis non-pyogenic (disorder),SNOMED,195230003
+Cerebrovascular disease,Cerebrovascular accident (disorder),SNOMED,230690007
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of cerebral artery (disorder),SNOMED,230691006
+Cerebrovascular disease,Infarction - precerebral (disorder),SNOMED,230692004
+Cerebrovascular disease,Anterior cerebral circulation infarction (disorder),SNOMED,230693009
+Cerebrovascular disease,Total anterior cerebral circulation infarction (disorder),SNOMED,230694003
+Cerebrovascular disease,Partial anterior cerebral circulation infarction (disorder),SNOMED,230695002
+Cerebrovascular disease,Posterior cerebral circulation infarction (disorder),SNOMED,230696001
+Cerebrovascular disease,Lacunar infarction (disorder),SNOMED,230698000
+Cerebrovascular disease,Pure motor hemiparesis due to and following lacunar infarction (disorder),SNOMED,230699008
+Cerebrovascular disease,Pure sensory stroke due to and following lacunar infarction (disorder),SNOMED,230700009
+Cerebrovascular disease,Pure sensorimotor motor hemiparesis due to and following lacunar infarction (disorder),SNOMED,230701008
+Cerebrovascular disease,Ataxic hemiparesis due to and following lacunar infarction (disorder),SNOMED,230702001
+Cerebrovascular disease,Dysarthria-clumsy hand syndrome due to and following lacunar infarction (disorder),SNOMED,230703006
+Cerebrovascular disease,Multi-infarct state (disorder),SNOMED,230704000
+Cerebrovascular disease,Hemorrhagic cerebral infarction (disorder),SNOMED,230706003
+Cerebrovascular disease,Anterior cerebral circulation hemorrhagic infarction (disorder),SNOMED,230707007
+Cerebrovascular disease,Posterior cerebral circulation hemorrhagic infarction (disorder),SNOMED,230708002
+Cerebrovascular disease,Massive supratentorial cerebral hemorrhage (disorder),SNOMED,230709005
+Cerebrovascular disease,Lobar cerebral hemorrhage (disorder),SNOMED,230710000
+Cerebrovascular disease,Thalamic hemorrhage (disorder),SNOMED,230711001
+Cerebrovascular disease,Lacunar hemorrhage (disorder),SNOMED,230712008
+Cerebrovascular disease,Stroke of uncertain pathology (disorder),SNOMED,230713003
+Cerebrovascular disease,Anterior circulation stroke of uncertain pathology (disorder),SNOMED,230714009
+Cerebrovascular disease,Posterior circulation stroke of uncertain pathology (disorder),SNOMED,230715005
+Cerebrovascular disease,Carotid territory transient ischemic attack (disorder),SNOMED,230716006
+Cerebrovascular disease,Vertebrobasilar territory transient ischemic attack (disorder),SNOMED,230717002
+Cerebrovascular disease,Transient ischemic attack (disorder),SNOMED,266257000
+Cerebrovascular disease,Cerebral hemorrhage (disorder),SNOMED,274100004
+Cerebrovascular disease,Stroke in the puerperium (disorder),SNOMED,275434003
+Cerebrovascular disease,Occipital cerebral infarction (disorder),SNOMED,276219001
+Cerebrovascular disease,Foville syndrome (disorder),SNOMED,276220007
+Cerebrovascular disease,Millard-Gubler syndrome (disorder),SNOMED,276221006
+Cerebrovascular disease,Top of basilar syndrome (disorder),SNOMED,276222004
+Cerebrovascular disease,Intracerebellar and posterior fossa hemorrhage (disorder),SNOMED,276722003
+Cerebrovascular disease,Extension of cerebrovascular accident (disorder),SNOMED,281240008
+Cerebrovascular disease,Embolus of circle of Willis (disorder),SNOMED,297138001
+Cerebrovascular disease,Multiple lacunar infarcts (disorder),SNOMED,307363008
+Cerebrovascular disease,Left sided cerebral infarction (disorder),SNOMED,307766002
+Cerebrovascular disease,Right sided cerebral infarction (disorder),SNOMED,307767006
+Cerebrovascular disease,Right sided intracerebral hemorrhage unspecified (disorder),SNOMED,308128006
+Cerebrovascular disease,Thrombotic stroke (disorder),SNOMED,371040005
+Cerebrovascular disease,Embolic stroke (disorder),SNOMED,371041009
+Cerebrovascular disease,Occlusive stroke (disorder),SNOMED,373606000
+Cerebrovascular disease,Infarction of basal ganglia (disorder),SNOMED,413102000
+Cerebrovascular disease,Cardioembolic stroke (disorder),SNOMED,413758000
+Cerebrovascular disease,Ischemic stroke (disorder),SNOMED,422504002
+Cerebrovascular disease,Dysphagia as a late effect of cerebrovascular accident (disorder),SNOMED,426033005
+Cerebrovascular disease,Acute lacunar infarction (disorder),SNOMED,426107000
+Cerebrovascular disease,Infarction of medulla oblongata (disorder),SNOMED,426983002
+Cerebrovascular disease,Cerebral infarction (disorder),SNOMED,432504007
+Cerebrovascular disease,Recurrent transient cerebral ischemic attack (disorder),SNOMED,444172003
+Cerebrovascular disease,Superior cerebellar artery syndrome (disorder),SNOMED,444657001
+Cerebrovascular disease,Cerebral ischemic stroke due to small artery occlusion (disorder),SNOMED,724424009
+Cerebrovascular disease,Stroke co-occurrent with migraine (disorder),SNOMED,724429004
+Cerebrovascular disease,Epilepsy due to cerebrovascular accident (disorder),SNOMED,724787004
+Cerebrovascular disease,Hemorrhage of medulla oblongata (disorder),SNOMED,732923001
+Cerebrovascular disease,Thrombosis of left middle cerebral artery (disorder),SNOMED,734383005
+Cerebrovascular disease,Thrombosis of right middle cerebral artery (disorder),SNOMED,734384004
+Cerebrovascular disease,Cerebral ischemic stroke due to dissection of artery (disorder),SNOMED,788880006
+Cerebrovascular disease,Cerebral ischemic stroke due to aortic arch embolism (disorder),SNOMED,788881005
+Cerebrovascular disease,Cerebral ischemic stroke due to global hypoperfusion with watershed infarct (disorder),SNOMED,788882003
+Cerebrovascular disease,Cerebral ischemic stroke due to hypercoagulable state (disorder),SNOMED,788883008
+Cerebrovascular disease,Cerebral ischemic stroke due to subarachnoid hemorrhage (disorder),SNOMED,788884002
+Cerebrovascular disease,Malignant middle cerebral artery syndrome (disorder),SNOMED,1231168008
+Cerebrovascular disease,Sequela of cardioembolic stroke (disorder),SNOMED,33301000000000
+Cerebrovascular disease,Cerebral infarction due to occlusion of precerebral artery (disorder),SNOMED,125081000000000
+Cerebrovascular disease,Ischemic stroke without coma (disorder),SNOMED,140921000000000
+Cerebrovascular disease,Ataxic hemiparesis of right dominant side due to and following lacunar infarction (disorder),SNOMED,292851000000000
+Cerebrovascular disease,Ataxic hemiparesis of left dominant side due to and following lacunar infarction (disorder),SNOMED,292861000000000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right middle cerebral artery by embolus (disorder),SNOMED,329361000000000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left middle cerebral artery by embolus (disorder),SNOMED,329371000000000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right posterior cerebral artery by embolus (disorder),SNOMED,329421000000000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left posterior cerebral artery by embolus (disorder),SNOMED,329431000000000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right cerebellar artery by embolus (disorder),SNOMED,329451000000000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left cerebellar artery by embolus (disorder),SNOMED,329461000000000
+Cerebrovascular disease,Cerebrovascular accident due to thrombus of basilar artery (disorder),SNOMED,329641000000000
+Cerebrovascular disease,Cerebrovascular accident due to thrombus of right carotid artery (disorder),SNOMED,329651000000000
+Cerebrovascular disease,Ataxic hemiparesis of left nondominant side due to and following lacunar infarction (disorder),SNOMED,330411000000000
+Cerebrovascular disease,Ataxic hemiparesis of right nondominant side due to and following lacunar infarction (disorder),SNOMED,330421000000000
+Cerebrovascular disease,Cerebrovascular accident due to thrombus of left carotid artery (disorder),SNOMED,330791000000000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of bilateral anterior cerebral arteries (disorder),SNOMED,107557061000119000
+Cerebrovascular disease,Haemorrhagic stroke (disorder),SNOMED,1078001000000100
+Cerebrovascular disease,Cerebral infarction due to occlusion of cerebral artery (disorder),SNOMED,1089411000000100
+Cerebrovascular disease,Cerebral infarction due to stenosis of cerebral artery (disorder),SNOMED,1089421000000100
+Cerebrovascular disease,Cerebrovascular accident due to embolism of bilateral carotid arteries (disorder),SNOMED,152148641000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left middle cerebral artery (disorder),SNOMED,16000511000119100
+Cerebrovascular disease,Cerebrovascular accident due to thrombus of right middle cerebral artery (disorder),SNOMED,16002031000119100
+Cerebrovascular disease,Cerebrovascular accident due to thrombus of left middle cerebral artery (disorder),SNOMED,16002111000119100
+Cerebrovascular disease,Cerebellar stroke (disorder),SNOMED,16371781000119100
+Cerebrovascular disease,Cerebrovascular accident due to embolism of bilateral posterior cerebral arteries (disorder),SNOMED,168747591000119000
+Cerebrovascular disease,Cryptogenic stroke (disorder),SNOMED,16891111000119100
+Cerebrovascular disease,Cerebrovascular accident due to embolism of left anterior cerebral artery (disorder),SNOMED,251770561000119000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of right carotid artery (disorder),SNOMED,384430101000119000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of right posterior cerebral artery (disorder),SNOMED,38595071000119100
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of right cerebellar artery (disorder),SNOMED,496369931000119000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of right vertebral artery (disorder),SNOMED,511452481000119000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of left vertebral artery (disorder),SNOMED,517253051000119000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of bilateral cerebellar arteries (disorder),SNOMED,58173271000119100
+Cerebrovascular disease,Cerebrovascular accident due to embolism of bilateral vertebral arteries (disorder),SNOMED,732330391000119000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of left vertebral artery (disorder),SNOMED,759950981000119000
+Cerebrovascular disease,Cerebrovascular accident of thalamus (disorder),SNOMED,769023031000119000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of right vertebral artery (disorder),SNOMED,806161651000119000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of right anterior cerebral artery (disorder),SNOMED,849488701000119000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of left posterior cerebral artery (disorder),SNOMED,851365731000119000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of left carotid artery (disorder),SNOMED,859422751000119000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of basilar artery (disorder),SNOMED,915141931000119000
+Cerebrovascular disease,Cerebrovascular accident due to embolism of bilateral middle cerebral arteries (disorder),SNOMED,939885431000119000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of left cerebellar artery (disorder),SNOMED,957319791000119000
+Cerebrovascular disease,Occlusion of anterior cerebral artery (disorder),SNOMED,1153543002
+Cerebrovascular disease,Occlusion of right anterior cerebral artery (disorder),SNOMED,1153544008
+Cerebrovascular disease,Occlusion of left anterior cerebral artery (disorder),SNOMED,1153545009
+Cerebrovascular disease,Occlusion of bilateral posterior cerebral arteries (disorder),SNOMED,1153546005
+Cerebrovascular disease,Occlusion of right posterior communicating artery (disorder),SNOMED,1153607003
+Cerebrovascular disease,Occlusion of left posterior communicating artery (disorder),SNOMED,1153608008
+Cerebrovascular disease,Embolism of left anterior cerebral artery (disorder),SNOMED,1153611009
+Cerebrovascular disease,Embolism of right anterior cerebral artery (disorder),SNOMED,1153612002
+Cerebrovascular disease,Embolism of left carotid artery (disorder),SNOMED,1153630009
+Cerebrovascular disease,Embolism of right carotid artery (disorder),SNOMED,1153631008
+Cerebrovascular disease,Embolism of bilateral middle cerebral arteries (disorder),SNOMED,1153632001
+Cerebrovascular disease,Embolism of bilateral posterior cerebral arteries (disorder),SNOMED,1153633006
+Cerebrovascular disease,Embolism of bilateral anterior cerebral arteries (disorder),SNOMED,1153634000
+Cerebrovascular disease,Occlusion of bilateral cerebellar arteries (disorder),SNOMED,1153638002
+Cerebrovascular disease,Embolism of bilateral carotid arteries (disorder),SNOMED,1155688007
+Cerebrovascular disease,Embolism of bilateral cerebellar arteries (disorder),SNOMED,1155689004
+Cerebrovascular disease,Embolism of left vertebral artery (disorder),SNOMED,1155697006
+Cerebrovascular disease,Embolism of right vertebral artery (disorder),SNOMED,1155698001
+Cerebrovascular disease,Embolism of bilateral vertebral arteries (disorder),SNOMED,1155699009
+Cerebrovascular disease,Thrombosis of left posterior cerebral artery (disorder),SNOMED,1156016006
+Cerebrovascular disease,Thrombosis of right posterior cerebral artery (disorder),SNOMED,1156017002
+Cerebrovascular disease,Thrombosis of left cerebellar artery (disorder),SNOMED,1156018007
+Cerebrovascular disease,Thrombosis of right cerebellar artery (disorder),SNOMED,1156019004
+Cerebrovascular disease,Thrombus of dural sinus in pregnancy (disorder),SNOMED,1156027008
+Cerebrovascular disease,Thrombus of dural sinus in puerperium (disorder),SNOMED,1156029006
+Cerebrovascular disease,Hemorrhagic cerebral infarction caused by Aspergillus (disorder),SNOMED,1163482004
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left posterior communicating artery (disorder),SNOMED,117776611000119000
+Cerebrovascular disease,Occlusion of cerebral artery due to infection (disorder),SNOMED,1204202004
+Cerebrovascular disease,Cerebrovascular accident following procedure on heart (disorder),SNOMED,12204031000119100
+Cerebrovascular disease,Hemorrhagic cerebral infarction due to hypertension (disorder),SNOMED,1260271009
+Cerebrovascular disease,Infarction of brain due to migraine (disorder),SNOMED,1263550001
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of anterior cerebral artery (disorder),SNOMED,1269237007
+Cerebrovascular disease,Thrombosis of anterior cerebral artery (disorder),SNOMED,1269238002
+Cerebrovascular disease,Thrombosis of left anterior cerebral artery (disorder),SNOMED,1269239005
+Cerebrovascular disease,Thrombosis of right anterior cerebral artery (disorder),SNOMED,1269240007
+Cerebrovascular disease,Thrombosis of bilateral carotid arteries (disorder),SNOMED,1269243009
+Cerebrovascular disease,Thrombosis of bilateral cerebellar arteries (disorder),SNOMED,1269244003
+Cerebrovascular disease,Thrombosis of bilateral posterior cerebral arteries (disorder),SNOMED,1269245002
+Cerebrovascular disease,Thrombosis of bilateral vertebral arteries (disorder),SNOMED,1269246001
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of anterior choroidal artery (disorder),SNOMED,1269248000
+Cerebrovascular disease,Acute cerebrovascular accident due to occlusion of right posterior cerebral artery (disorder),SNOMED,137592291000119000
+Cerebrovascular disease,Anterior choroidal artery syndrome (disorder),SNOMED,14309005
+Cerebrovascular disease,Thrombosis of right vertebral artery (disorder),SNOMED,15978431000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left posterior cerebral artery (disorder),SNOMED,16000351000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right posterior cerebral artery (disorder),SNOMED,16000391000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right middle cerebral artery (disorder),SNOMED,16000431000119100
+Cerebrovascular disease,Occlusion of left anterior choroidal artery (disorder),SNOMED,16023751000119100
+Cerebrovascular disease,Occlusion of right anterior choroidal artery (disorder),SNOMED,16023831000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right carotid artery (disorder),SNOMED,16023911000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left anterior choroidal artery (disorder),SNOMED,16023951000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right anterior choroidal artery (disorder),SNOMED,16024071000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left carotid artery (disorder),SNOMED,16024111000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left cerebellar artery (disorder),SNOMED,16024151000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right cerebellar artery (disorder),SNOMED,16024271000119100
+Cerebrovascular disease,Cerebrovascular accident due to stenosis of right carotid artery (disorder),SNOMED,16026951000119100
+Cerebrovascular disease,Cerebrovascular accident due to stenosis of left carotid artery (disorder),SNOMED,16026991000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of bilateral carotid arteries (disorder),SNOMED,16644541000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of bilateral pontine arteries (disorder),SNOMED,16644681000119100
+Cerebrovascular disease,Cerebrovascular accident due to stenosis of bilateral vertebral arteries (disorder),SNOMED,16661931000119100
+Cerebrovascular disease,Cerebrovascular accident due to stenosis of bilateral carotid arteries (disorder),SNOMED,16661971000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of left anterior cerebral artery (disorder),SNOMED,182960891000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of bilateral middle cerebral arteries (disorder),SNOMED,188174841000119000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of left anterior cerebral artery (disorder),SNOMED,195772021000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of basilar artery (disorder),SNOMED,239965291000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to occlusion of right middle cerebral artery (disorder),SNOMED,272202251000119000
+Cerebrovascular disease,Spontaneous hemorrhage of deep cerebral hemisphere (disorder),SNOMED,291511000000000
+Cerebrovascular disease,Spontaneous hemorrhage of cortical intracerebral hemisphere (disorder),SNOMED,291521000000000
+Cerebrovascular disease,Spontaneous hemorrhage of cerebral hemisphere (disorder),SNOMED,291531000000000
+Cerebrovascular disease,Spontaneous hemorrhage of brain stem (disorder),SNOMED,291541000000000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of bilateral posterior cerebral arteries (disorder),SNOMED,297778421000119000
+Cerebrovascular disease,Infarction of optic chiasm (disorder),SNOMED,302902003
+Cerebrovascular disease,Infarction of visual cortex (disorder),SNOMED,302904002
+Cerebrovascular disease,Occlusion of right middle cerebral artery (disorder),SNOMED,329481000000000
+Cerebrovascular disease,Occlusion of left middle cerebral artery (disorder),SNOMED,329491000000000
+Cerebrovascular disease,Occlusion of bilateral middle cerebral arteries (disorder),SNOMED,329501000000000
+Cerebrovascular disease,Occlusion of bilateral anterior cerebral arteries (disorder),SNOMED,329541000000000
+Cerebrovascular disease,Occlusion of right posterior cerebral artery (disorder),SNOMED,329561000000000
+Cerebrovascular disease,Occlusion of left posterior cerebral artery (disorder),SNOMED,329571000000000
+Cerebrovascular disease,Acute cerebrovascular accident due to thrombosis of left middle cerebral artery (disorder),SNOMED,346410121000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of bilateral cerebellar arteries (disorder),SNOMED,346674811000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to occlusion of left posterior cerebral artery (disorder),SNOMED,40076141000119100
+Cerebrovascular disease,Acute cerebrovascular accident due to occlusion of right carotid artery (disorder),SNOMED,407573811000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to stenosis of left carotid artery (disorder),SNOMED,46583221000119100
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of bilateral cerebellar arteries (disorder),SNOMED,488408691000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to occlusion of left carotid artery (disorder),SNOMED,502836591000119000
+Cerebrovascular disease,Cerebrovascular accident with intracranial hemorrhage (disorder),SNOMED,5571000000000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of bilateral carotid arteries (disorder),SNOMED,563789641000119000
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of bilateral vertebral arteries (disorder),SNOMED,578968971000119000
+Cerebrovascular disease,Cerebrovascular accident of basal ganglia (disorder),SNOMED,595899961000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to occlusion of left middle cerebral artery (disorder),SNOMED,63230211000119100
+Cerebrovascular disease,Cerebrovascular accident of brainstem (disorder),SNOMED,652287331000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right anterior cerebral artery (disorder),SNOMED,655081461000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to stenosis of right carotid artery (disorder),SNOMED,693158221000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of bilateral anterior cerebral arteries (disorder),SNOMED,720261501000119000
+Cerebrovascular disease,Embolus of left posterior cerebral artery (disorder),SNOMED,734961002
+Cerebrovascular disease,Embolus of right posterior cerebral artery (disorder),SNOMED,734963004
+Cerebrovascular disease,Embolus of left middle cerebral artery (disorder),SNOMED,734964005
+Cerebrovascular disease,Embolus of right middle cerebral artery (disorder),SNOMED,734965006
+Cerebrovascular disease,Acute cerebrovascular accident due to thrombosis of right middle cerebral artery (disorder),SNOMED,738211801000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to occlusion of right cerebellar artery (disorder),SNOMED,738478141000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to ischemia (disorder),SNOMED,762005171000119000
+Cerebrovascular disease,Occlusion of right middle cerebral artery by embolus (disorder),SNOMED,762629007
+Cerebrovascular disease,Occlusion of left middle cerebral artery by embolus (disorder),SNOMED,762630002
+Cerebrovascular disease,Occlusion of right posterior cerebral artery by embolus (disorder),SNOMED,762651004
+Cerebrovascular disease,Occlusion of left posterior cerebral artery by embolus (disorder),SNOMED,762652006
+Cerebrovascular disease,Acute cerebrovascular accident due to occlusion of left cerebellar artery (disorder),SNOMED,788310011000119000
+Cerebrovascular disease,Occlusion of bilateral pontine arteries (disorder),SNOMED,788455001
+Cerebrovascular disease,Cerebrovascular accident due to thrombosis of right anterior cerebral artery (disorder),SNOMED,828066161000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of right posterior communicating artery (disorder),SNOMED,849579281000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of bilateral posterior cerebral arteries (disorder),SNOMED,86553761000119100
+Cerebrovascular disease,Occlusion of distal basilar artery (disorder),SNOMED,870544005
+Cerebrovascular disease,Occlusion of branch of basilar artery (disorder),SNOMED,870579007
+Cerebrovascular disease,Cerebrovascular accident of medulla oblongata (disorder),SNOMED,881694631000119000
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of bilateral vertebral arteries (disorder),SNOMED,898941951000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to embolism of right middle cerebral artery (disorder),SNOMED,931164671000119000
+Cerebrovascular disease,Acute cerebrovascular accident due to embolism of left middle cerebral artery (disorder),SNOMED,936648941000119000
+Cerebrovascular disease,Cerebral infarction due to stenosis of carotid artery (disorder),SNOMED,99451000000000
+Cerebrovascular disease,Pediatric arterial ischemic stroke (disorder),SNOMED,1197363004
+Cerebrovascular disease,Asymptomatic occlusion of intracranial vertebral artery (disorder),SNOMED,1204189004
+Cerebrovascular disease,Dementia due to hemorrhagic cerebral infarction due to hypertension (disorder),SNOMED,1259499007
+Cerebrovascular disease,Occlusion of bilateral posterior communicating arteries (disorder),SNOMED,1287890000
+Cerebrovascular disease,Acute cerebral ischemia (disorder),SNOMED,16218291000119100
+Cerebrovascular disease,Cerebrovascular accident due to occlusion of bilateral posterior communicating arteries (disorder),SNOMED,16644981000119100
+Cerebrovascular disease,Infarction of optic tract (disorder),SNOMED,230518009
+Cerebrovascular disease,Infarction of optic radiation (disorder),SNOMED,230523009
+Cerebrovascular disease,Dysphagia due to and following non-traumatic intracerebral hemorrhage (disorder),SNOMED,290641000000000
+Cerebrovascular disease,Silent cerebral infarct (disorder),SNOMED,723082006

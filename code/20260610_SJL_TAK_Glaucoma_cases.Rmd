@@ -1,0 +1,393 @@
+---
+title: "Code to analyse risk of glaucoma in people diagnosed with Takayasu arteritis in England"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load outcomes
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+outcomes = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_Events__tak_cohort_events_2026_05_14
+                           ')
+in_gdppr = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_cohort_in_gdppr_flag_v2
+                           ') %>%
+  filter(in_gdppr == 1) %>%
+  select(PERSON_ID_DEID) 
+DBI::dbDisconnect(con)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd)
+
+overall_consistency_periods <- read.csv("/20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+
+cohort_denominators_to_export <- cohort_refined %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name), 
+               names_to="Variable", values_to="Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(Population = 5*round(n()/5))
+
+# write.csv(cohort_denominators_to_export, "/ccu075_02_TAK_cohort_denominators_20260615.csv")
+```
+
+### Explore baseline issue in GDPPR outcome and finalise dataset
+
+```{r explore}
+# Restrict to required fields for this outcome and included TAK cohort
+refined_outcomes <- outcomes %>%
+  select(person_id, event_date, code, position, data_source, Phenotype, coding_system, event_type) %>%
+  rename(PERSON_ID_DEID = person_id)
+
+TAK_outcomes <- left_join(refined_outcomes, cohort_dates, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(OverallStart),
+         !is.na(event_date))
+
+# Explore data sources for glaucoma
+TAK_glaucoma <- TAK_outcomes %>%
+  filter(Phenotype %in% c("Glaucoma")) 
+
+TAK_glaucoma_codes <- TAK_glaucoma %>% 
+  group_by(Phenotype, code, data_source) %>%
+  summarise(n=if_else(n()>9, 5*round(n()/5), NA))
+# write.csv(TAK_glaucoma_codes, "/ccu075_02_TAK_glaucoma_codes_20260610.csv")
+
+#
+outcomes_observed <- TAK_glaucoma %>%
+  mutate(Baseline = if_else(event_date < OverallStart, 1, 0)) %>%
+  filter(event_date <= OverallEnd) %>%
+  arrange(event_date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE)
+
+outcomes_codes <- outcomes_observed %>%
+  mutate(overall_n=if_else(n()>9, 5*round(n()/5), NA)) %>% 
+  group_by(code, data_source, overall_n) %>%
+  summarise(n=if_else(n()>9, 5*round(n()/5), NA)) 
+  
+# write.csv(outcomes_codes, "/ccu075_02_TAK_first_glaucoma_codes_20260610.csv")
+```
+
+### Risk overall
+
+```{r overall}
+counts_overall <- outcomes_observed %>%
+  summarise(Event = "Glaucoma", 
+            Variable = "Overall",
+            Group = "Overall",
+            Cases = 5*round(n()/5),
+            Baseline = 5*round(sum(Baseline)/5)) %>%
+  mutate(Baseline = if_else(Baseline <10, NA, Baseline))
+
+colnames(counts_overall) <- c("Event", "Variable", "Group", "Cases", "Cases_with_evidence_at_baseline")
+```
+
+### Risk by steroid dose?
+
+```{r dose}
+overall_consistency <- overall_consistency_periods %>%
+  select(c(PERSON_ID_DEID, CategoryExposureOverall)) %>%
+  distinct() 
+
+full_cohort_exposures <- left_join(outcomes_observed, overall_consistency, by="PERSON_ID_DEID") %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(Cases = 5*round(n()/5),
+            Cases_with_evidence_at_baseline = 5*round(sum(Baseline)/5)) %>%
+  ungroup() %>%
+  rename(Group = CategoryExposureOverall) %>%
+  mutate(Cases_with_evidence_at_baseline = if_else(Cases_with_evidence_at_baseline <10, NA, Cases_with_evidence_at_baseline),
+         Event = "Glaucoma",
+         Variable = "Dose")
+
+summary <- rbind(counts_overall, full_cohort_exposures)
+```
+
+### Risk by demographics?
+
+```{r demographics}
+events_by_demographics <- left_join(outcomes_observed, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(QUINTILE = paste0(QUINTILE)) %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(Cases = if_else(n()<10, NA, 5*round(n()/5)), 
+            Cases_with_evidence_at_baseline = if_else(sum(Baseline)<10, NA, 5*round(sum(Baseline)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Glaucoma")
+
+summary <- rbind(summary, events_by_demographics)
+```
+
+### Risk by COVID period?
+
+```{r COVID}
+events_refined <- outcomes_observed %>%
+  select(-c(code, position, data_source, Phenotype, coding_system, event_type, OverallStart, OverallEnd, Baseline))
+
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") 
+
+#Pre-COVID visits - NOT adapted for GDPPR data availability
+at_risk_preCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_preCOVID, end_preCOVID) %>%
+  filter(!is.na(start_preCOVID)) %>%
+  mutate(Period = "Pre-COVID") %>%
+  rename(start = start_preCOVID,
+         end = end_preCOVID)
+
+glaucoma_preCOVID <- left_join(at_risk_preCOVID, events_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date <= end) %>%
+  mutate(Baseline = if_else(event_date < start, 1, 0))
+
+#COVID 
+at_risk_COVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_COVID, end_COVID) %>%
+  filter(!is.na(start_COVID))  %>%
+  mutate(Period = "During-COVID") %>%
+  rename(start = start_COVID,
+         end = end_COVID) 
+
+glaucoma_COVID <- left_join(at_risk_COVID, events_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date <= end) %>%
+  mutate(Baseline = if_else(event_date < start, 1, 0))
+
+#Post-COVID 
+at_risk_postCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_postCOVID, end_postCOVID) %>%
+  filter(!is.na(start_postCOVID))  %>%
+  mutate(Period = "Post-COVID") %>%
+  rename(start = start_postCOVID,
+         end = end_postCOVID)
+
+glaucoma_postCOVID <- left_join(at_risk_postCOVID, events_refined, by="PERSON_ID_DEID") %>%
+  filter(event_date <= end) %>%
+  mutate(Baseline = if_else(event_date < start, 1, 0))
+
+#Combine for analysis
+glaucoma_by_period <- rbind(glaucoma_preCOVID, glaucoma_COVID, glaucoma_postCOVID) %>%
+  select(-c(start, end, event_date)) 
+
+# write.csv(glaucoma_by_period, "/glaucoma_cases_by_period_20260610.csv")
+
+full_glaucoma_by_period <- glaucoma_by_period %>%
+  group_by(Period) %>%
+  summarise(Cases = if_else(n()<10, NA, 5*round(n()/5)),
+            Cases_with_evidence_at_baseline = if_else(sum(Baseline)<10, NA, 5*round(sum(Baseline)/5))) %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period",
+         Event = "glaucoma")
+  
+summary <- rbind(summary, full_glaucoma_by_period) %>%
+  mutate(Cases_new = if_else(Cases - Cases_with_evidence_at_baseline < 10, NA, Cases - Cases_with_evidence_at_baseline),
+         Cases_with_evidence_at_baseline = if_else(Cases - Cases_with_evidence_at_baseline < 10, NA, Cases_with_evidence_at_baseline))
+
+# write.csv(summary, "/ccu075_02_frequency_of_glaucoma_cases_20260610.csv")
+```
+
+# Modelling by dose
+
+```{r modelling_dose}
+overall_consistency <- overall_consistency_periods %>%
+  mutate(personTime = as.numeric(difftime(OverallEnd, OverallStart))/365.25) %>%
+  select(PERSON_ID_DEID, CategoryExposureOverall, personTime) %>%
+  distinct()
+  
+dose_overall <- left_join(overall_consistency, events_refined, by="PERSON_ID_DEID") %>%
+  mutate(Events = if_else(is.na(event_date), 0, 1),
+         Baseline = if_else(!is.na(event_date) & event_date < "2018-04-01", 1, 0)) %>%
+  select(-c(event_date))
+
+dose_by_demographics <- left_join(dose_overall, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(age_binary = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  mutate(CategoryExposureOverall = factor(CategoryExposureOverall, levels=c("None", "Low", "High")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(dose_by_demographics, "/glaucoma_by_dose_all_20260610.csv")
+
+#Age binary
+model <- glm(Events ~ CategoryExposureOverall + age_binary, 
+                 family = poisson(link="log"), 
+                 data = dose_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(c("glaucoma ~ dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("glaucoma ~ dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2))))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+
+# Repeat for new cases only 
+model <- glm(Events ~ CategoryExposureOverall + age_binary, 
+                 family = poisson(link="log"), 
+                 data = dose_by_demographics[dose_by_demographics$Baseline == 0,])
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                      c("glaucoma ~ dose adjusted by age (binary): new cases only", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("glaucoma ~ dose adjusted by age (binary): new cases only", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2))))
+
+# repeat once more for new cases only with personTime offset
+model <- glm(Events ~ CategoryExposureOverall + age_binary, 
+                 offset = log(personTime), 
+                 family = poisson(link="log"), 
+                 data = dose_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("glaucoma ~ dose adjusted by age (binary): new cases only with PY offset", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("glaucoma ~ dose adjusted by age (binary): new cases only with PY offset", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2))))
+```
+
+# Modelling by period - set up
+
+```{r modelling_period}
+at_risk_by_period <- rbind(at_risk_preCOVID, at_risk_COVID, at_risk_postCOVID) %>%
+  mutate(personTime = as.numeric(as.Date(end) - as.Date(start))/365.25) %>%
+  select(-c(start, end)) %>%
+  filter(personTime != 0) # Without this the regression doesn't work
+
+glaucoma_by_period <- glaucoma_by_period %>%
+  mutate(Events = 1)
+
+glaucoma_by_period_all <- left_join(at_risk_by_period, glaucoma_by_period, by=c("PERSON_ID_DEID", "Period")) %>%
+  mutate(Events = if_else(is.na(Events), 0, Events),
+         Baseline = if_else(is.na(Baseline), 0, Baseline))
+
+period_by_demographics <- left_join(glaucoma_by_period_all, cohort_refined, by=c("PERSON_ID_DEID")) %>%
+  mutate(age_binary = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  mutate(Period = factor(Period, levels=c("Post-COVID", "During-COVID", "Pre-COVID")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(period_by_demographics, "/glaucoma_by_period_20260610.csv")
+```
+
+# Modelling by period
+
+```{r model_covid}
+#Age binary
+model <- glm(Events ~ Period + age_binary, 
+                 family = poisson(link="log"), 
+                 data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("glaucoma ~ period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("glaucoma ~ period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+# repeating just for new cases
+#Age binary
+model <- glm(Events ~ Period + age_binary, 
+                 family = poisson(link="log"), 
+                 data = period_by_demographics[period_by_demographics$Baseline == 0,])
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("glaucoma ~ period adjusted by age (binary): new cases only", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("glaucoma ~ period adjusted by age (binary): new cases only", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+# repeating for new cases with offset
+#Age binary
+model <- glm(Events ~ Period + age_binary, 
+                 offset = log(personTime), 
+                 family = poisson(link="log"), 
+                 data = period_by_demographics[period_by_demographics$Baseline == 0,])
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("glaucoma ~ period adjusted by age (binary): new cases with offset", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("glaucoma ~ period adjusted by age (binary): new cases with offset", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+# write.csv(results, "/ccu075_02_Modelling_glaucoma_cases_20260610.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

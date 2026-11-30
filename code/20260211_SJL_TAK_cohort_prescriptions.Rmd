@@ -1,0 +1,322 @@
+---
+title: "High level summary of the extent and consistency of steroid prescription data available for patients diagnosed with Takayasu arteritis in England"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort and clean prescription data
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv")
+included_prescriptions <- read.csv("/20260211_Included_Prescriptions.csv") %>% 
+  select(-c(X, start_preCOVID, end_preCOVID, start_COVID, end_COVID, 
+            start_postCOVID, end_postCOVID, years_since_diagnosis, istwo)) %>%
+  mutate(final_diag_date = as.Date(final_diag_date),
+         REG_DATE_OF_DEATH_2025_batch = as.Date(REG_DATE_OF_DEATH_2025_batch),
+         OverallStart = as.Date(OverallStart),
+         OverallEnd = as.Date(OverallEnd),
+         Month = as.Date(Month),
+         LastPrescription = as.Date(LastPrescription),
+         MonthTaken = as.Date(MonthTaken))
+
+PossibleYears_and_IDs <- expand.grid(PERSON_ID_DEID = unique(cohort_dates$PERSON_ID_DEID),  
+                                      StudyYear = seq(1:8)) %>%
+  mutate(YearStart = case_when(
+           StudyYear == 1 ~ as.Date("2018-04-01"),
+           StudyYear == 2 ~ as.Date("2019-04-01"),
+           StudyYear == 3~ as.Date("2020-04-01"),
+           StudyYear == 4 ~ as.Date("2021-04-01"),
+           StudyYear == 5 ~ as.Date("2022-04-01"),
+           StudyYear == 6 ~ as.Date("2023-04-01"),
+           StudyYear == 7 ~ as.Date("2024-04-01"),
+           StudyYear == 8 ~ as.Date("2025-04-01")
+         ),
+         YearEnd = case_when(
+           StudyYear == 1 ~ as.Date("2019-03-31"),
+           StudyYear == 2 ~ as.Date("2020-03-31"),
+           StudyYear == 3~ as.Date("2021-03-31"),
+           StudyYear == 4 ~ as.Date("2022-03-31"),
+           StudyYear == 5 ~ as.Date("2023-03-31"),
+           StudyYear == 6 ~ as.Date("2024-03-31"),
+           StudyYear == 7 ~ as.Date("2025-03-31"),
+           StudyYear == 8 ~ as.Date("2026-03-31")
+         ))
+
+
+#Initial summary by year of study
+prescriptions_by_year <- included_prescriptions %>%
+  mutate(StudyYear = case_when(
+           MonthTaken >= as.Date("2018-04-01") & MonthTaken < as.Date("2019-04-01") ~ 1,
+           MonthTaken >= as.Date("2019-04-01") & MonthTaken < as.Date("2020-04-01") ~ 2,
+           MonthTaken >= as.Date("2020-04-01") & MonthTaken < as.Date("2021-04-01") ~ 3,
+           MonthTaken >= as.Date("2021-04-01") & MonthTaken < as.Date("2022-04-01") ~ 4,
+           MonthTaken >= as.Date("2022-04-01") & MonthTaken < as.Date("2023-04-01") ~ 5,
+           MonthTaken >= as.Date("2023-04-01") & MonthTaken < as.Date("2024-04-01") ~ 6,
+           MonthTaken >= as.Date("2024-04-01") & MonthTaken < as.Date("2025-04-01") ~ 7,
+           MonthTaken >= as.Date("2025-04-01") ~ 8,
+           is.na(MonthTaken) ~ NA
+         )) %>%
+  group_by(PERSON_ID_DEID, StudyYear) %>%
+  summarise(yearlyPED = sum(MonthlyPED))
+
+#summary(prescriptions_by_year$StudyYear)
+
+whole_cohort <- left_join(PossibleYears_and_IDs, prescriptions_by_year, 
+                           by=c("PERSON_ID_DEID" , "StudyYear"))
+
+cohort_dates_minimal <- cohort_dates %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd)
+
+whole_cohort_with_FU <- left_join(whole_cohort, cohort_dates_minimal, by="PERSON_ID_DEID") %>%
+  rowwise() %>%
+  mutate(propFU = if_else(as.Date(OverallStart) <= as.Date(YearStart) & 
+                           as.Date(OverallEnd) >= as.Date(YearEnd), 1,
+                          1*(as.numeric(min(as.Date(OverallEnd), as.Date(YearEnd)) - 
+                                 max(as.Date(OverallStart), as.Date(YearStart))))/365.25)) %>%
+  filter(propFU >= 0) %>% # Gets rid of any periods outside observation for that patient
+  mutate(adjusted_yearlyPED = if_else(is.na(yearlyPED), 0, 
+                                      if_else(propFU == 1, yearlyPED,
+                                              yearlyPED*propFU)),
+         adjusted_dailyPED = if_else(is.na(yearlyPED), 0, yearlyPED/(propFU*365.25)),
+         SteroidExposure = case_when(
+           adjusted_dailyPED >= 10 ~ 2, # High
+           adjusted_dailyPED < 10 & adjusted_dailyPED > 0 ~ 1, # Low
+           adjusted_dailyPED == 0 ~ 0 # No
+         ),
+         Period = case_when(
+           StudyYear < 3 ~ "Pre-COVID",
+           StudyYear >= 3 & StudyYear < 6 ~ "COVID",
+           StudyYear >= 6 ~ "Post-COVID"
+         )) %>%
+  ungroup()
+
+# write.csv(whole_cohort_with_FU, "/20260211_TAK_prescriptions_all_observed_months.csv")
+
+overall_consistency <- whole_cohort_with_FU %>%
+ # filter(PERSON_ID_DEID %in% whole_cohort_with_FU$PERSON_ID_DEID[100:110]) %>%
+  mutate(StringExposure = if_else(SteroidExposure == 2, "High",
+                                  if_else(SteroidExposure == 1, "Low", "None"
+                                  ))) %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(CategoryExposureOverall = case_when(
+           #all(StringExposure == "High") ~ "Consistent high",
+           any(StringExposure == "High") ~ "High",
+           any(StringExposure == "Low") & 
+             all(StringExposure != "High") ~ "Low",
+           all(StringExposure == "None") ~ "None"
+         )) %>%
+  ungroup()
+
+#unique(overall_consistency$CategoryExposureOverall) # No NAs
+
+summary_consistency <- overall_consistency %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(n=n()) %>% # No NAs or small counts
+  ungroup() %>%
+  mutate(Group = "Overall") %>%
+  rename(CategoryExposure = CategoryExposureOverall)
+
+# sum(summary_consistency$n) #adds up to total in cohort
+
+## then add consistency by COVID period
+overall_consistency_periods <- overall_consistency %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+  mutate(CategoryExposurePeriod = case_when(
+           any(StringExposure == "High") ~ "High",
+           any(StringExposure == "Low") & 
+             all(StringExposure != "High") ~ "Low",
+           all(StringExposure == "None") ~ "None"
+         )) %>%
+  ungroup()
+
+# write.csv(overall_consistency_periods, "/20260211_TAK_prescription_consistency.csv")
+
+summary_consistency_by_period <- overall_consistency_periods %>%
+  group_by(CategoryExposurePeriod, Period) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  summarise(n=n()) %>%
+  ungroup() %>%
+  rename(CategoryExposure = CategoryExposurePeriod,
+         Group = Period)
+
+summary_for_export <- rbind(summary_consistency, summary_consistency_by_period) %>%
+  mutate(Count = 5*round(n/5)) %>%
+  select(-n)
+
+# write.csv(summary_for_export, "/ccu075_02_extent_exposure_summary_20260211.csv")
+
+#Select untreated cohort to be added later:
+untreated_cohort <- cohort_dates %>%
+  select(-c(X, start_preCOVID, end_preCOVID, start_COVID, end_COVID, start_postCOVID, end_postCOVID, 
+duration_preCOVID, duration_COVID, duration_postCOVID, duration_overall, years_since_diagnosis, istwo)) %>%
+  filter(!PERSON_ID_DEID %in% included_prescriptions$PERSON_ID_DEID) # Number of individuals equal to total minus number in included_prescriptions
+
+PossibleMonths_and_IDs <- expand.grid(PERSON_ID_DEID = unique(untreated_cohort$PERSON_ID_DEID),  
+                                      MonthTaken = seq(as.Date("2018-04-01"), 
+                                                       as.Date("2025-06-01"), 
+                                                       by = "month")) 
+
+# Make sure untreated cohort can be represented fully when combined with treated cohort
+untreated_cohort_all_months <- right_join(untreated_cohort, PossibleMonths_and_IDs, by=c("PERSON_ID_DEID")) %>%
+  arrange(MonthTaken) %>%
+  mutate(Period = ifelse(MonthTaken < as.Date("2020-04-01"), "Pre-COVID",
+                         ifelse(MonthTaken >= as.Date("2023-04-01"), "Post-COVID", "COVID")),
+         years_since_diagnosis = floor(as.numeric(MonthTaken - floor_date(as.Date(final_diag_date), "month"))/365.25),
+         more_than_two_years = if_else(years_since_diagnosis < 2, "No", "Yes"),
+         observed = if_else(MonthTaken < floor_date(as.Date(OverallStart), "month"), "No", 
+                            if_else(MonthTaken > as.Date(OverallEnd), "No", "Yes")),
+         AdjustedMonthlyPED = if_else(observed == "No", NA, 0),
+         BinaryExposure = if_else(observed == "No", NA, "No"),
+         CategorisedExposure = if_else(observed == "No", NA, "None"),
+         AdjustedDailyPED = AdjustedMonthlyPED,
+         DaysTreated = AdjustedMonthlyPED,
+         CumPED = AdjustedMonthlyPED)
+
+# Save the data at this point
+# write.csv(untreated_cohort_all_months, "/20260211_untreated_cohort_all_months.csv")
+
+treated_cohort <- included_prescriptions %>%
+  select(-c(Month, PrescriptionNumber, LastPrescription, NumberDays, DailyPED, DaysTreated, CumPED)) %>%
+  mutate(MonthEnd = ceiling_date(as.Date(MonthTaken), "month")-1,
+         MonthTaken = as.Date(MonthTaken)) %>%
+  group_by(PERSON_ID_DEID) %>%
+  mutate(firstPrescription = min(MonthTaken),
+         lastPrescription = max(MonthTaken),
+         nextMonth = lead(MonthTaken, order_by = MonthTaken),
+         gap = if_else(MonthTaken != lastPrescription, as.numeric(as.Date(nextMonth) - as.Date(MonthEnd)), 1), 
+         AdjustedEnd = if_else(gap > 84 | is.na(nextMonth), MonthEnd, as.Date(nextMonth)-1)) %>%
+  select(-nextMonth)
+
+PossibleMonths_and_IDs2 <- expand.grid(PERSON_ID_DEID = unique(treated_cohort$PERSON_ID_DEID),  
+                                      MonthTaken = seq(as.Date("2018-04-01"), 
+                                                       as.Date("2025-06-01"), 
+                                                       by = "month")) 
+
+treated_cohort_all_months <- right_join(treated_cohort, PossibleMonths_and_IDs2, by=c("PERSON_ID_DEID", "MonthTaken")) %>%
+  arrange(MonthTaken) %>%
+  group_by(PERSON_ID_DEID) %>%
+  fill(final_diag_date, REG_DATE_OF_DEATH_2025_batch, is_dead_2025_batch, OverallStart, 
+       OverallEnd, firstPrescription, lastPrescription, .direction = "downup") %>%
+  ungroup() %>%
+  mutate(NumberDays = days_in_month(MonthTaken), 
+         Period = ifelse(MonthTaken <= as.Date("2020-03-10"), "Pre-COVID",
+                         ifelse(MonthTaken > as.Date("2023-03-10"), "Post-COVID", "COVID")),
+         MonthEnd = ceiling_date(as.Date(MonthTaken), "month")-1, # easiest to recompute than fill!
+         years_since_diagnosis = floor(as.numeric(MonthTaken - floor_date(as.Date(final_diag_date), "month"))/365.25),
+         more_than_two_years = if_else(years_since_diagnosis < 2, "No", "Yes"),
+         observed = if_else(MonthTaken < floor_date(as.Date(OverallStart), "month"), "No", 
+                            if_else(MonthTaken > as.Date(OverallEnd), "No", "Yes"))) %>% 
+  group_by(PERSON_ID_DEID) %>%
+  mutate(AdjustedMonthlyPED = round(case_when(
+    AdjustedEnd == MonthEnd ~ MonthlyPED, # uncomplicated single month's prescription,
+    MonthTaken == lastPrescription ~ MonthlyPED, # last prescription
+    lag(gap) > 84 ~ 0, # when the previous gap was over the threshold for splitting PED
+    gap < 84 & gap > 1 ~ MonthlyPED/round((as.numeric(gap)/30)+1) # split PED when closing gaps
+           ))) %>%
+  fill(AdjustedMonthlyPED, .direction = "down") %>%
+  ungroup() %>%
+  mutate(AdjustedMonthlyPED = if_else(observed == "No", NA, AdjustedMonthlyPED), # when it's outside the observation period
+         AdjustedDailyPED = if_else(observed == "No", NA, round(AdjustedMonthlyPED/30)),
+         BinaryExposure = if_else(observed == "No", NA, if_else(AdjustedDailyPED > 0, "Yes", "No")),
+         CategorisedExposure = case_when(
+           AdjustedDailyPED >= 60 ~ "Very High",
+           AdjustedDailyPED >= 20 & AdjustedDailyPED < 60 ~ "High",
+           AdjustedDailyPED > 5 & AdjustedDailyPED < 20 ~ "Moderate",
+           AdjustedDailyPED > 0 & AdjustedDailyPED <= 5 ~ "Low",
+           AdjustedDailyPED == 0 ~ "None",
+           is.na(AdjustedDailyPED) ~ NA
+         ),
+         DaysTreated = if_else(observed == "No", NA, 
+                               if_else(BinaryExposure == "No", 0, 
+                                       if_else(ceiling_date(MonthTaken, "month") > OverallEnd, as.numeric(as.Date(OverallEnd) - MonthTaken), 
+                                               if_else(MonthTaken < OverallStart, as.numeric(MonthTaken + NumberDays - OverallStart), NumberDays)))),
+         CumPED = if_else(observed == "No", NA, AdjustedDailyPED*DaysTreated)) %>%
+  select(-c(MonthlyPED, MonthEnd, NumberDays, firstPrescription, lastPrescription, gap, AdjustedEnd))
+
+# write.csv(treated_cohort_all_months, "/20260211_treated_cohort_all_months.csv")
+
+whole_cohort <- rbind(treated_cohort_all_months, untreated_cohort_all_months) %>%
+  arrange(MonthTaken)
+
+# length(unique(whole_cohort$PERSON_ID_DEID)) - confirmed no-one is missing
+
+# write.csv(whole_cohort, "/20260211_whole_cohort_all_months.csv")
+```
+
+### General summary
+
+```{r summary}
+observed_data <- whole_cohort %>%
+  filter(observed == "Yes")
+
+observed_prescriptions <- observed_data %>%
+  filter(CategorisedExposure != "None")
+
+# hist(observed_prescriptions$AdjustedDailyPED) # clear right skew
+
+grouped_info <- observed_prescriptions %>%
+  #filter(AdjustedDailyPED < 60) %>%
+  group_by(PERSON_ID_DEID) %>%
+  summarise(n = n(),
+            max_PED_pp = max(AdjustedDailyPED),
+            median_PED_pp = median(AdjustedDailyPED)
+  )
+
+collated_results <- data.frame(rbind(c("Number of observed months", length(observed_data$MonthTaken)), 
+                                     c("Number of treated months", length(observed_prescriptions$MonthTaken)), 
+                                     c("Maximum Daily PED (in observation period)", round(max(observed_prescriptions$AdjustedDailyPED))),
+                                     c("Number of prescriptions with PED > 60", length(observed_prescriptions$AdjustedDailyPED[observed_prescriptions$AdjustedDailyPED > 60])),
+                                     c("Number of people treated with steroids at some point*", 5*round(length(grouped_info$n)/5)),
+                                     c("Median number of treated months per person", median(grouped_info$n)),
+                                     c("Prescriptions per person IQR Lower Bound", quantile(grouped_info$n)[[2]]),
+                                     c("Prescriptions per person IQR Upper Bound", quantile(grouped_info$n)[[4]]),
+                                     c("PED Median", median(grouped_info$median_PED_pp)),
+                                     c("PED IQR Lower Bound", quantile(grouped_info$median_PED_pp)[[2]]),
+                                     c("PED IQR Upper Bound", quantile(grouped_info$median_PED_pp)[[4]]),
+
+                                     c("Peak PED per person", median(grouped_info$max_PED_pp)),
+                                     c("Peak PED per person IQR Lower Bound", quantile(grouped_info$max_PED_pp)[[2]]),
+                                     c("Peak PED per person IQR Upper Bound", quantile(grouped_info$max_PED_pp)[[4]])
+))
+
+# write.csv(collated_results, "/ccu075_02_prescription_data_summary_20260211.csv")
+```
+
+### Summary of successful stopping: overall
+
+```{r stopping}
+# Determining anyone who has ever stopped for more than 6 months during the observation period
+changes_overall <- whole_cohort %>%
+  filter(!is.na(BinaryExposure)) %>%
+  arrange(PERSON_ID_DEID) %>%
+  group_by(PERSON_ID_DEID, grp = with(rle(BinaryExposure), rep(seq_along(lengths), lengths))) %>%
+  arrange(MonthTaken) %>% 
+  mutate(months_since_status_change = seq_along(grp)) %>%
+  ungroup() %>%
+  group_by(PERSON_ID_DEID, grp) %>%
+   mutate(group_length = max(months_since_status_change)) %>%
+  ungroup() 
+
+# write.csv(changes_overall, "/20260211_whole_cohort_changes.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

@@ -1,0 +1,90 @@
+---
+title: "Code for initial exploration of prednisolone prescription data for people diagnosed with Takayasu arteritis in England alive from April 2018"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load prescriptions
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+prescriptions = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_pmeds_test_pred_only
+                           ')
+DBI::dbDisconnect(con)
+
+# Load the updated cohort
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv")
+```
+
+### Prescription data
+
+```{r prescriptions}
+#Format prescription data
+prescriptions_clean <- prescriptions %>%
+  mutate(Month = ProcessingPeriodDate, 
+         Strength = ifelse(str_detect(PaidDrugStrength, "microgram"), 
+                           parse_number(PaidDrugStrength)/1000,
+                           parse_number(PaidDrugStrength)), 
+         Amount = Strength*PaidQuantity) %>% 
+  group_by(PERSON_ID_DEID, Month) %>%
+  summarise(MonthlyPED = sum(Amount)) %>%
+  ungroup() 
+
+cohort_with_prescriptions <- cohort_dates %>%
+   filter(PERSON_ID_DEID %in% prescriptions_clean$PERSON_ID_DEID) 
+
+# Merge prescriptions with cohort_with_prescriptions
+all_prescriptions <- left_join(cohort_with_prescriptions, prescriptions_clean, by="PERSON_ID_DEID") %>%
+  mutate(OverallEnd = as.Date(OverallEnd),
+         OverallStart = as.Date(OverallStart),
+         PrescriptionNumber = row_number(), # prescription number across whole dataset
+         LastPrescription = ceiling_date(OverallEnd, "month")) %>% # last possible prescription date across the whole dataset
+  select(-c(X, duration_preCOVID, duration_COVID, duration_postCOVID, 
+            duration_overall))
+
+excluded_prescriptions <- all_prescriptions %>% 
+  filter(Month <= OverallStart | Month > LastPrescription) 
+
+included_prescriptions <- all_prescriptions %>%
+  filter(Month > OverallStart & Month <= LastPrescription) %>%
+  arrange(Month)
+
+length(all_prescriptions$PERSON_ID_DEID) - 
+  length(included_prescriptions$PERSON_ID_DEID) # Equal to number of excluded prescriptions
+
+included_prescriptions <- included_prescriptions %>%
+  mutate(MonthTaken = Month - months(1),
+         NumberDays = days_in_month(MonthTaken),
+         DailyPED = round(MonthlyPED/NumberDays),
+         DaysTreated = if_else(Month > OverallEnd, as.numeric(OverallEnd - MonthTaken), 
+                               if_else(MonthTaken < OverallStart, as.numeric(MonthTaken + NumberDays - OverallStart), NumberDays)),
+         CumPED = DailyPED*DaysTreated)
+
+# write.csv(included_prescriptions, "/20260211_Included_Prescriptions.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

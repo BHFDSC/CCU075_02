@@ -1,0 +1,270 @@
+---
+title: "People diagnosed with Takayasu arteritis in England alive from April 2018: analysis of hospitalisations due to infection"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load outcomes
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+outcomes_ICD10 = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_Events__tak_cohort_events
+                           ')
+DBI::dbDisconnect(con)
+
+# Load the updated cohort
+cohort_dates <- read.csv("./ccu075_02_cohort_dates_20260211.csv")
+
+overall_consistency_periods <- read.csv("./20260211_TAK_prescription_consistency.csv") %>%
+  select(PERSON_ID_DEID, OverallStart, OverallEnd, CategoryExposureOverall, Period, CategoryExposurePeriod) %>%
+  distinct() 
+
+cohort_refined <- read.csv("./ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Explore/clean the data
+
+```{r explore}
+#get required cohort data
+overall_consistency <- overall_consistency_periods %>%
+  select(-c(Period, CategoryExposurePeriod)) %>%
+  mutate(personTime = as.numeric(difftime(OverallEnd, OverallStart))/365.25) %>%
+  distinct() 
+
+severe_infections <- outcomes_ICD10 %>%
+  filter(grepl("Infection", Phenotype)) %>%
+  rename(PERSON_ID_DEID = person_id)
+
+severe_infections_ID <- full_join(severe_infections, overall_consistency, by="PERSON_ID_DEID") %>%
+  filter(!is.na(OverallStart),
+         event_date >= OverallStart & event_date <= OverallEnd) %>% # removes anyone or events not included in the observation period 
+  select(-c(position, data_source, n_hospital_visits, hosp_visit_dates, n_gp_visits, gp_visit_dates)) %>%
+  select(-event_type) 
+
+severe_infection_codes <- severe_infections_ID %>%
+  distinct(PERSON_ID_DEID, Phenotype, event_date, .keep_all = TRUE) %>% # makes one line per code per date per person
+  group_by(PERSON_ID_DEID, Phenotype) %>% 
+  arrange(event_date) %>%
+    mutate(last_kept = accumulate(event_date, ~ if (.y >= .x + 30) .y else .x),
+         keep = event_date == last_kept) %>%
+  filter(keep) %>% # removes additional codes within 30 days of previous
+  ungroup() %>%
+  group_by(Phenotype) %>%
+  mutate(phenotype_n=if_else(n()<10, NA, 5*round(n()/5))) %>%
+  ungroup() %>%
+  mutate(overall_severe_n=if_else(n()<10, NA, 5*round(n()/5)))
+
+severe_infections_summary <- severe_infection_codes %>% 
+  distinct(Phenotype, overall_severe_n, phenotype_n, .keep_all=FALSE)
+
+severe_infection_phenotypes <- severe_infection_codes %>% # summarises at the person/phenotype level
+  distinct(PERSON_ID_DEID, Phenotype, CategoryExposureOverall, personTime, event_date, .keep_all=FALSE)
+```
+
+### Risk according to exposure overall
+
+```{r exposure}
+summary <- severe_infection_phenotypes %>%
+  summarise(Events = if_else(n() < 10, NA, 5*round(n()/5))) %>%
+  mutate(Variable = "Overall",
+         Group = "Overall")
+
+colnames(summary) <- c("Events", "Variable", "Group")
+```
+
+### Risk by steroid dose?
+
+```{r dose}
+summary_exposures <- severe_infection_phenotypes %>%
+  group_by(CategoryExposureOverall) %>%
+  summarise(Events = if_else(n() < 10, NA, 5*round(n()/5))) %>%
+  ungroup() %>%
+  rename(Group = CategoryExposureOverall) %>%
+  mutate(Variable = "Dose")
+  
+summary <- rbind(summary, summary_exposures)
+```
+
+### Risk by demographics?
+
+```{r demographics}
+infections_by_demographics <- left_join(severe_infection_phenotypes, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(QUINTILE = paste0(QUINTILE)) 
+
+demographics_summary <- infections_by_demographics %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  rename(Event = Phenotype) %>%
+  group_by(Variable, Group) %>%
+  summarise(Events = if_else(n() < 10, NA, 5*round(n()/5))) %>%
+  ungroup()
+
+summary <- rbind(summary, demographics_summary)
+```
+
+### Risk by COVID period?
+
+```{r COVID}
+#Pre-COVID infection
+at_risk_preCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_preCOVID, end_preCOVID) %>%
+  filter(!is.na(start_preCOVID)) %>%
+  mutate(Period = "Pre-COVID") %>%
+  rename(start = start_preCOVID,
+         end = end_preCOVID)
+
+infections_preCOVID <- left_join(at_risk_preCOVID, severe_infection_phenotypes, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end) 
+
+#COVID infection
+at_risk_COVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_COVID, end_COVID) %>%
+  filter(!is.na(start_COVID))  %>%
+  mutate(Period = "During-COVID") %>%
+  rename(start = start_COVID,
+         end = end_COVID)
+
+infections_COVID <- left_join(at_risk_COVID, severe_infection_phenotypes, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end)
+
+#Post-COVID infection
+at_risk_postCOVID <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_postCOVID, end_postCOVID) %>%
+  filter(!is.na(start_postCOVID))  %>%
+  mutate(Period = "Post-COVID") %>%
+  rename(start = start_postCOVID,
+         end = end_postCOVID)
+
+infections_postCOVID <- left_join(at_risk_postCOVID, severe_infection_phenotypes, by="PERSON_ID_DEID") %>%
+  filter(event_date >= start & event_date <= end) 
+
+#Combine for analysis
+infections_by_period <- rbind(infections_preCOVID, infections_COVID, infections_postCOVID) %>%
+  select(-c(start, end, event_date)) %>%
+  group_by(PERSON_ID_DEID, Period) %>%
+  summarise(Events_per_person=n()) %>%
+  ungroup() 
+
+full_infections_by_period <- infections_by_period %>%
+  group_by(Period) %>%
+  summarise(Events = if_else(sum(Events_per_person) < 10, NA, 5*round(sum(Events_per_person)/5))) %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period")
+  
+summary <- rbind(summary, full_infections_by_period)
+
+# write.csv(summary, "./ccu075_02_frequency_of_events_20260916.csv")
+```
+
+# Modelling by dose
+
+```{r severe_dose}
+severe_infections <- severe_infection_phenotypes %>%
+  select(PERSON_ID_DEID, event_date) %>%
+  group_by(PERSON_ID_DEID) %>%
+  summarise(infections=n()) %>%
+  ungroup()
+
+infection_by_dose <- left_join(overall_consistency, severe_infections, by="PERSON_ID_DEID") %>%
+  mutate(infections = if_else(is.na(infections), 0, infections))
+
+dose_by_demographics <- left_join(infection_by_dose, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(age_binary = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  mutate(CategoryExposureOverall = factor(CategoryExposureOverall, levels=c("None", "Low", "High")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(dose_by_demographics, "./severe_by_dose_all_20260916.csv")
+
+#Age binary
+model <- glm(infections ~ CategoryExposureOverall + age_binary, 
+                 offset = log(personTime), 
+                 family = poisson(link="log"), 
+                 data = dose_by_demographics)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(c("Severe infections ~ dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallLow"),][[2]],2)),
+                 c("Severe infections ~ dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "CategoryExposureOverallHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "CategoryExposureOverallHigh"),][[2]],2))))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+```
+
+# Modelling by period - set up
+
+```{r modelling_period}
+at_risk_by_period <- rbind(at_risk_preCOVID, at_risk_COVID, at_risk_postCOVID) %>%
+  mutate(personTime = as.numeric(as.Date(end) - as.Date(start))/365.25) %>%
+  filter(personTime != 0) %>% 
+  select(-c(start, end))
+
+at_risk_with_denominators <- left_join(at_risk_by_period, cohort_refined, by="PERSON_ID_DEID") 
+
+severe_by_period_all <- left_join(at_risk_with_denominators, infections_by_period, by=c("PERSON_ID_DEID", "Period")) %>%
+  mutate(infections = if_else(is.na(Events_per_person), 0, Events_per_person)) %>%
+  select(-c(Events_per_person)) %>%
+  mutate(age_binary = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  mutate(Period = factor(Period, levels=c("Post-COVID", "During-COVID", "Pre-COVID")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(severe_by_period_all, "./severe_by_period_all_20260916.csv")
+```
+
+# Modelling by period
+
+```{r severe_covid}
+#Age binary
+model <- glm(infections ~ Period + age_binary, 
+                 offset = log(personTime), 
+                 family = poisson(link="log"), 
+                 data = severe_by_period_all)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("Severe infections ~ period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("Severe infections ~ period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+# write.csv(results, "./ccu075_02_Modelling_infections_20260916.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

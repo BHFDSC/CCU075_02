@@ -1,0 +1,851 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: Outcome and baseline events
+# MAGIC Description: This notebook loads source data (HES APC, ONS mortality, GDPPR, primary care medications) and corresponding codelists and returns a table of events. Outcome events are events which occur post tak diagnosis, whilst baseline events occur prior to tak diagnosis.  The notebook returns the table 'tak_all_events' with columns person_id, code (ICD10, SNOMED codes etc), position (position of code in source data), event_date (date of outcome), event_type (outcome or baseline), data_source (GDPPR, HES APC diagnopsis etc), coding_system(ICD10, BNF etc.) description (description of the code e.g. haemorrhagic stroke), phenotype (outcome name e.g. cerebrovascular disease). It also returns 'tak_cohort_events' which joins the events to the tak cohort data. 
+# MAGIC
+# MAGIC Author: Laura Sherlock
+
+# COMMAND ----------
+
+k%run ./project_config
+
+# COMMAND ----------
+
+# MAGIC %run ./parameters
+
+# COMMAND ----------
+
+# MAGIC %run "../ccu075_02_Events/hds_functions"
+
+# COMMAND ----------
+
+#from pyspark.sql import functions as f, DataFrame
+import pyspark.sql.functions as f
+from pyspark.sql.window import Window
+from pyspark.sql.functions import substring
+from functions import load_table, read_csv_file, save_table
+#from functions.functions import union_dataframe_list
+import pyspark.sql.types as t
+import pandas as pd
+import datetime
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 1 Load tables
+
+# COMMAND ----------
+
+cohort = load_table('cohort_ccu075_02')
+display(cohort.limit(100))
+
+hes_apc_diagnosis =  load_table('hes_apc_diagnosis')
+display(hes_apc_diagnosis.limit(100))
+
+hes_apc_procedure = load_table('hes_apc_procedure')
+display(hes_apc_procedure.limit(100))
+
+deaths = load_table('deaths_single')
+display(deaths.limit(100))
+
+gdppr = load_table('gdppr', method = 'gdppr')
+display(gdppr.limit(100))
+
+primary_care_meds = load_table('primary_care_meds')
+display(primary_care_meds.limit(100))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 2 Codelists
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 2.1 ICD
+
+# COMMAND ----------
+
+# ICD-10 code list (filtering to remove ICD-10 codes in which we require an ICD-10 and OPCS code in the same episode)
+codelist_icd = read_csv_file(
+    path = "./codelists/outcomes_icd_opcs_codelist.csv"
+)
+
+codelist_icd = (
+    codelist_icd
+    #.withColumn('phenotype', f.lit('MI'))
+    .filter(f.col('Coding_system')== 'ICD-10')
+    .filter(f.col('opcs_and_icd')!= '1')
+    .filter(f.col('opcs_or_icd')!= '1')
+)
+display(codelist_icd)
+
+
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 2.2 ICD AND OPCS code (or ICD OR OPCS) required in the episode
+
+# COMMAND ----------
+
+#loading separate code list for ICD-10 codes and OPCS codes for cases when an ICD10 AND OPCS code are required to both occur within an episode fdor the condition to be flagged
+# 
+#  ICD-10 codes 
+codelist_hes_diagnosis_procedure_icd =  read_csv_file(
+    path = "./codelists/outcomes_icd_opcs_codelist.csv"
+)
+
+codelist_hes_diagnosis_AND_procedure_icd  = (
+    codelist_hes_diagnosis_procedure_icd 
+    .filter(f.col('Coding_system') == 'ICD-10')
+    .filter(f.col('opcs_and_icd') == '1')
+)
+display(codelist_hes_diagnosis_AND_procedure_icd )
+
+# OPCS codes
+codelist_hes_diagnosis_procedure_opcs =  read_csv_file(
+    path = "./codelists/outcomes_icd_opcs_codelist.csv"
+)
+
+codelist_hes_diagnosis_AND_procedure_opcs  = (
+    codelist_hes_diagnosis_procedure_opcs
+    .filter(f.col('Coding_system')== 'OPCS-4')
+    .filter(f.col('opcs_and_icd')== '1')
+)
+display(codelist_hes_diagnosis_AND_procedure_opcs )
+
+#loading separate code list for ICD-10 codes and OPCS codes for cases when an ICD10 AND OPCS code are required to both occur within an episode fdor the condition to be flagged
+
+#  ICD-10 codes 
+codelist_hes_diagnosis_procedure_icd =  read_csv_file(
+    path = "./codelists/outcomes_icd_opcs_codelist.csv"
+)
+
+codelist_hes_diagnosis_OR_procedure_icd  = (
+    codelist_hes_diagnosis_procedure_icd 
+    .filter(f.col('Coding_system') == 'ICD-10')
+    .filter(f.col('opcs_or_icd') == '1')
+)
+display(codelist_hes_diagnosis_OR_procedure_icd)
+
+# OPCS codes
+codelist_hes_diagnosis_procedure_opcs =  read_csv_file(
+    path = "./codelists/outcomes_icd_opcs_codelist.csv"
+)
+
+codelist_hes_diagnosis_OR_procedure_opcs  = (
+    codelist_hes_diagnosis_procedure_opcs
+    .filter(f.col('Coding_system')== 'OPCS-4')
+    .filter(f.col('opcs_or_icd')== '1')
+)
+display(codelist_hes_diagnosis_OR_procedure_opcs )
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 2.3 SNOMED
+
+# COMMAND ----------
+
+codelist_snomed = read_csv_file(
+    path = "./codelists/outcomes_SNOMED_codelist.csv"
+)
+codelist_snomed = (
+    codelist_snomed
+    .withColumnRenamed('Code', 'code')
+    .withColumn("code", f.col("code").cast("string"))
+)
+
+display(codelist_snomed)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 2.4 BNF
+
+# COMMAND ----------
+
+codelist_bnf = read_csv_file(
+    path = "./codelists/outcomes_bnf_codelist.csv"
+)
+
+codelist_bnf = (
+    codelist_bnf
+    .withColumnRenamed('BNF_code', 'code')
+
+)
+
+display(codelist_bnf)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 3 Prepare datasets
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 3.1 HES diagnosis
+
+# COMMAND ----------
+
+hes_apc_diagnosis_prepared = (
+    hes_apc_diagnosis
+    .filter((f.col('diag_digits')== 4))
+    .select(
+        'person_id', 'code', f.col('diag_position').alias('position'),
+        f.col('epistart').alias('event_date'), 
+        f.lit('hes_apc_diagnosis').alias('data_source')
+    )
+)
+
+display(hes_apc_diagnosis_prepared.limit(10))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 3.2 HES procedure
+
+# COMMAND ----------
+
+# select all OPCS positions 
+hes_apc_procedure_prepared = (
+    hes_apc_procedure
+    .filter(f.col('code_digits')== 4)
+    .select(
+        'person_id', 'code', 'position',
+        f.col('epistart').alias('event_date'),
+        f.lit('hes_apc_procedure').alias('data_source'),
+    )
+)
+
+display(hes_apc_procedure_prepared.limit(500))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 3.3 ONS Mortality
+
+# COMMAND ----------
+
+ # selecting only underlying cause of death column from death records
+deaths_prepared = (
+    deaths
+    .select(
+        'person_id', f.col('s_underlying_cod_icd10').alias('code'), f.lit('underlying_cause').alias('position'),
+        f.col('date_of_death').alias('event_date'),
+        f.lit('ons_deaths').alias('data_source')
+    )
+) 
+
+display(deaths_prepared.limit(10))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 3.4 GDPPR
+
+# COMMAND ----------
+
+gdppr_prepared = (
+    gdppr
+    .select(
+        'person_id', 'code', f.lit('na').alias('position'),
+        f.col('date').alias('event_date'),
+        f.lit('gdppr').alias('data_source')
+    )
+)
+
+display(gdppr_prepared.limit(100))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 3.5 Primary care medications
+
+# COMMAND ----------
+
+# load primary care meds data, rename and select columns - truncate 'code' to 9 characters maximum to match the BNF codelist provided
+primary_care_meds_prepared = (
+    primary_care_meds
+    .select(
+        f.col('person_ID_DEID').alias('person_id'),
+        f.col('prescribedbnfcode').alias('code'),
+        f.col('processingperioddate').alias('event_date'),
+        f.lit('primary_care_meds').alias('data_source'),
+        f.lit('na').alias('position')
+    )
+    .withColumn('code', substring('code', 1,9))
+)
+
+display(primary_care_meds_prepared.limit(10))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 4 Cohort
+
+# COMMAND ----------
+
+# seelct relevant coloumns form cohort
+
+cohort_prepared = (
+    cohort
+    .select(
+        f.col('PERSON_ID_DEID').alias('person_id'),
+        f.col('final_diag_date').alias('diag_date'),
+        f.col("REG_DATE_OF_DEATH").alias('death_date'), 
+        f.col('dob_apc_op').alias('dob')
+    )
+)
+
+display(cohort_prepared)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 5 Perform matching
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 5.1 HES diagnosis
+
+# COMMAND ----------
+
+# Join codelist and cohort to prepared data
+
+hes_apc_diagnosis_matched = (
+    hes_apc_diagnosis_prepared
+    .join(
+        f.broadcast(codelist_icd),
+        on='code', how='inner'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+    .withColumn(
+    "event_type",
+    f.when(
+        (f.col("event_date") >= f.lit(study_start_date)) &
+        (f.col("event_date") >= f.col("diag_date")) &
+        (f.col("event_date") >  f.col("dob")) &
+        ( f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("outcome")
+    ).when(
+        (f.col("event_date") >  f.col("dob")) &
+        (f.col("event_date") <  f.col("diag_date")) &
+        (f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("baseline")
+    ).otherwise(f.lit('other'))
+    )
+    .drop('updated_description', 'opcs_and_icd', 'opcs_or_icd', 'Code_3L', 'Code_4L')
+    .withColumn('position', f.col('position').cast('string'))
+    .withColumn('coding_system', f.lit('ICD10'))
+)
+
+display(hes_apc_diagnosis_matched.limit(100))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 5.2. ICD AND OPCS code (or ICD OR OPCS) required on the same day
+
+# COMMAND ----------
+
+# Prepare data for case where we need to flag outcomes in which there is an ICD10 code AND an OPCS code for this event on the same date
+
+#  ICD codes 
+hes_apc_diagnosis_AND_procedure_icd = (
+    hes_apc_diagnosis_prepared
+    .join(
+        f.broadcast(codelist_hes_diagnosis_AND_procedure_icd),
+        on='code', how='inner'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+    .withColumn(
+    "event_type",
+    f.when(
+        (f.col("event_date") >= f.lit(study_start_date)) &
+        (f.col("event_date") >= f.col("diag_date")) &
+        (f.col("event_date") >  f.col("dob")) &
+        ( f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("outcome")
+    ).when(
+        (f.col("event_date") >  f.col("dob")) & 
+        (f.col("event_date") <  f.col("diag_date")) &
+        (f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("baseline")
+    ).otherwise(f.lit('other'))
+    )
+)
+
+display(hes_apc_diagnosis_AND_procedure_icd.limit(100))
+
+# OPCS codes
+hes_apc_diagnosis_AND_procedure_opcs = (
+    hes_apc_procedure_prepared
+    .join(
+        f.broadcast(codelist_hes_diagnosis_AND_procedure_opcs),
+        on='code', how='inner'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+      .withColumn(
+    "event_type",
+    f.when(
+        (f.col("event_date") >= f.lit(study_start_date)) &
+        (f.col("event_date") >= f.col("diag_date")) &
+        (f.col("event_date") >  f.col("dob")) &
+        ( f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("outcome")
+    ).when(
+        (f.col("event_date") >  f.col("dob")) &
+        (f.col("event_date") <  f.col("diag_date")) &
+        (f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("baseline")
+    ).otherwise(f.lit('other'))
+    )
+)
+  
+display(hes_apc_diagnosis_AND_procedure_opcs.limit(100))
+
+# ICD and OPCS - join on phenotype, person_id and event date - i.e. only keeping cases where there is a code hit 
+hes_apc_icd_AND_opcs = (
+    hes_apc_diagnosis_AND_procedure_icd
+    .join(
+        hes_apc_diagnosis_AND_procedure_opcs.select('person_id', 'event_date', 'event_type', 'Phenotype', f.col('code').alias('code_opcs'), f.col('position').alias('position_opcs')), 
+        on = ['person_id', 'event_date', 'event_type','Phenotype'], how = 'inner')
+     .drop('coding_system', 'updated_description', 'opcs_and_icd', 'opcs_or_icd', 'Code_3L', 'Code_4L')
+)
+
+
+# reformat columns to union with hes_apc_diagnosis_m,atched and hes_apc_procedure_matched
+hes_apc_icd_AND_opcs = (
+    hes_apc_icd_AND_opcs
+    .withColumn("code",f.concat_ws("-", f.col("code"), f.col("code_opcs")))
+     .withColumn("position",f.concat_ws("-", f.col("position_opcs"), f.col("position")))
+    .drop('code_opcs', 'position_opcs')
+    .withColumn('data_source', f.lit('hes_apc_diagnosis_and_procedure'))
+    .withColumn('position', f.col('position').cast('string'))
+    .withColumn('coding_system', f.lit('ICD10_AND_OPCS'))
+)
+
+display(hes_apc_icd_AND_opcs)
+
+# COMMAND ----------
+
+# Prepare data for case where we need to flag outcomes in which there is an ICD10 code OR an OPCS code for this event on the same date
+
+#  ICD codes 
+hes_apc_diagnosis_OR_procedure_icd = (
+    hes_apc_diagnosis_prepared
+    .join(
+        f.broadcast(codelist_hes_diagnosis_OR_procedure_icd),
+        on='code', how='inner'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+    .withColumn(
+    "event_type",
+    f.when(
+        (f.col("event_date") >= f.lit(study_start_date)) &
+        (f.col("event_date") >= f.col("diag_date")) &
+        (f.col("event_date") >  f.col("dob")) &
+        ( f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("outcome")
+    ).when(
+        (f.col("event_date") >  f.col("dob")) & 
+        (f.col("event_date") <  f.col("diag_date")) &
+        (f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("baseline")
+    ).otherwise(f.lit('other'))
+    )
+)
+
+display(hes_apc_diagnosis_OR_procedure_icd.limit(100))
+
+
+# OPCS codes
+hes_apc_diagnosis_OR_procedure_opcs = (
+    hes_apc_procedure_prepared
+    .join(
+        f.broadcast(codelist_hes_diagnosis_OR_procedure_opcs),
+        on='code', how='inner'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+      .withColumn(
+    "event_type",
+    f.when(
+        (f.col("event_date") >= f.lit(study_start_date)) &
+        (f.col("event_date") >= f.col("diag_date")) &
+        (f.col("event_date") >  f.col("dob")) &
+        ( f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("outcome")
+    ).when(
+        (f.col("event_date") >  f.col("dob")) &
+        (f.col("event_date") <  f.col("diag_date")) &
+        (f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("baseline")
+    ).otherwise(f.lit('other'))
+    )
+)
+  
+display(hes_apc_diagnosis_OR_procedure_opcs.limit(100))
+
+# ICD OR OPCS - bind the OPCS and ICD identified cases
+hes_apc_icd_OR_opcs = (
+    hes_apc_diagnosis_OR_procedure_icd
+    .unionByName(
+        hes_apc_diagnosis_OR_procedure_opcs)
+    .drop( 'updated_description', 'opcs_and_icd', 'opcs_or_icd', 'Code_3L', 'Code_4L')
+)
+
+# if someone has an ICD10 code OR an OPCS code on the same date then concatenate the codes and the coding system
+hes_apc_icd_OR_opcs = (
+    hes_apc_icd_OR_opcs
+    .groupBy("person_id", "event_date")
+    .agg(
+        f.concat_ws("-", f.collect_set("code")).alias("code"),
+        f.concat_ws("_OR_", f.collect_set("coding_system")).alias("coding_system"),
+        f.concat_ws("-", f.collect_set("position")).alias("position"),
+        f.first("Phenotype", ignorenulls=True).alias("Phenotype"),
+        f.first("Description", ignorenulls=True).alias("Description"),
+        f.first("diag_date", ignorenulls=True).alias("diag_date"),
+        f.first("death_date", ignorenulls=True).alias("death_date"),
+        f.first("dob", ignorenulls=True).alias("dob"),
+        f.first("event_type", ignorenulls=True).alias("event_type"),
+    )
+)
+
+# reformat columns to union with hes_apc_diagnosis_m,atched and hes_apc_procedure_matched
+hes_apc_icd_OR_opcs = (
+    hes_apc_icd_OR_opcs
+    .withColumn('data_source', f.lit('hes_apc_diagnosis_OR_procedure'))
+    .withColumn('position', f.col('position').cast('string'))
+)
+
+display(hes_apc_icd_OR_opcs)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 5.4 ONS deaths
+
+# COMMAND ----------
+
+deaths_matched = (
+    deaths_prepared
+    .join(
+        f.broadcast(codelist_icd),
+        on='code', how='inner'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+          .withColumn(
+    "event_type",
+    f.when(
+        (f.col("event_date") >= f.lit(study_start_date)) &
+        (f.col("event_date") >= f.col("diag_date")) &
+        (f.col("event_date") >  f.col("dob")) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("outcome")
+    ).when(
+        (f.col("event_date") >  f.col("dob")) & 
+        (f.col("event_date") <  f.col("diag_date")) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("baseline")
+    ).otherwise(f.lit('other'))
+    )
+    .drop('updated_description', 'opcs_and_icd', 'opcs_or_icd', 'Code_3L', 'Code_4L')
+    .withColumn('coding_system', f.lit('ICD10'))
+)
+
+display(deaths_matched.limit(100))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 5.5 GDPPR
+
+# COMMAND ----------
+
+gdppr_matched = (
+    gdppr_prepared
+    .join(
+        f.broadcast(codelist_snomed),
+        on='code', how='inner'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+    .withColumn(
+    "event_type",
+    f.when(
+        (f.col("event_date") >= f.lit(study_start_date)) &
+        (f.col("event_date") >= f.col("diag_date")) &
+        (f.col("event_date") >  f.col("dob")) &
+        ( f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("outcome")
+    ).when(
+        (f.col("event_date") >  f.col("dob")) & 
+        (f.col("event_date") <  f.col("diag_date")) &
+        (f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("baseline")
+    ).otherwise(f.lit('other'))
+    )
+    .drop('coding_system')
+    .withColumn('coding_system', f.lit('SNOMED'))
+)
+
+display(gdppr_matched.limit(100))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 5.6 Primary care medications
+
+# COMMAND ----------
+
+primary_care_meds_matched = (
+    primary_care_meds_prepared
+    .join(
+        f.broadcast(codelist_bnf),
+        on='code', how='inner'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+      .withColumn(
+    "event_type",
+    f.when(
+        (f.col("event_date") >= f.lit(study_start_date)) &
+        (f.col("event_date") >= f.col("diag_date")) &
+        (f.col("event_date") >  f.col("dob")) &
+        ( f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("outcome")
+    ).when(
+        (f.col("event_date") >  f.col("dob")) & 
+        (f.col("event_date") <  f.col("diag_date")) &
+        (f.col("death_date").isNull() | (f.col("event_date") <= f.col("death_date"))) &
+        (f.col("event_date") <= f.lit(study_end_date)),
+        f.lit("baseline")
+    ).otherwise(f.lit('other'))
+    )
+    .withColumn('coding_system', f.lit('BNF'))
+)
+
+display(primary_care_meds_matched.limit(100))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 6 Union data sources (HES diagnosis, HES procedures, GDPPR, Deaths, Medications)
+
+# COMMAND ----------
+
+tak_all_events = (
+    hes_apc_diagnosis_matched
+    .unionByName(hes_apc_icd_AND_opcs)
+    .unionByName(hes_apc_icd_OR_opcs)
+    .unionByName(deaths_matched)
+    .unionByName(gdppr_matched)
+    .unionByName(primary_care_meds_matched)
+    .drop('diag_date', 'death_date', 'dob')
+)
+
+save_table(tak_all_events, 'tak_all_events_2026_05_14')
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC #7 Co-occuring Y420 ICD10 code
+
+# COMMAND ----------
+
+# Check for co-occuring Y420 codes within the same event date as other flagged events
+
+# flag code 
+hes_apc_diagnosis_y420 = (
+    hes_apc_diagnosis_prepared
+    .filter(f.col('code') == 'Y420'
+    )
+    .join(
+        cohort_prepared,
+        on='person_id', how='inner'
+    )
+    .withColumn('y420_present', f.lit(1))
+    .withColumnRenamed('position', 'y420_position')
+    .select('person_id', 'y420_present' ,'y420_position', 'event_date')
+)
+
+display(hes_apc_diagnosis_y420)
+
+# join the matching cases to tak_all_events for HES APC diagnosis 
+tak_all_events = (
+    tak_all_events
+    .join(hes_apc_diagnosis_y420, on = ['person_id', 'event_date'], how = 'left')
+)
+
+# flag y420 co-occuring ONLY when there is a corresponding HES APC ICD10 code
+tak_all_events = (
+    tak_all_events
+    .withColumn('y420_present', f.when((f.col('coding_system').isin( 'ICD10' , 'ICD0_OPCS')) & (f.col('data_source').isin('hes_apc_diagnosis','hes_apc_diagnosis_procedure')), f.col('y420_present')).otherwise(f.lit(None))
+)
+)
+display(tak_all_events)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 8 Save table
+
+# COMMAND ----------
+
+cohort = load_table('cohort_ccu075_02')
+
+tak_cohort_events = (
+    cohort
+    .select(f.col('PERSON_ID_DEID').alias('person_id'))
+    .join(
+        tak_all_events,
+        on='person_id', how='left'
+    )
+)
+
+display(tak_cohort_events)
+save_table(tak_cohort_events, 'tak_cohort_events_2026_05_14')
+
+# COMMAND ----------
+
+count_var(cohort, 'PERSON_ID_DEID')
+count_var(tak_cohort_events, 'person_id')
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 9 Add N hospitalisations plus hospitalisation dates in an array
+
+# COMMAND ----------
+
+# extract the total N hospitalisations plus array of dates per person_id - array of dates necessary for splitting hosp visits into study timeframes e.g. pre, post index tak, pre-post covid etc
+
+# filter hes to only ids in cohort 
+hes_filtered = (
+    hes_apc_diagnosis
+        .join(f.broadcast(cohort_prepared.select('person_id')), on = 'person_id', how ='inner')
+    )
+
+# count the N of hospitalisations by admidate and create array of admidate of visits
+hosp_visits = (
+    hes_filtered
+    .groupBy('person_id')
+    .agg(f.countDistinct('admidate').alias('n_hospital_visits'), f.collect_set('admidate').alias('hosp_visit_dates'))
+)
+
+display(hosp_visits)
+
+tak_cohort_events = (
+    tak_cohort_events
+    .join(hosp_visits, on = 'person_id', how = 'left')
+)
+
+display(tak_cohort_events)
+
+tak_hospital_visits = tak_cohort_events.select("person_id", "hosp_visit_dates")
+
+tak_hospital_visits = (tak_hospital_visits
+                       .select("person_id","hosp_visit_dates")
+                       .distinct()
+                       .select("person_id", f.explode("hosp_visit_dates").alias("hosp_visit_date"))
+                       .filter(
+                        (f.col("hosp_visit_date") >= f.to_date(f.lit("2018-04-01"))) &
+                        (f.col("hosp_visit_date") <= f.to_date(f.lit("2025-06-30")))
+    )
+)
+
+display(tak_hospital_visits)
+count_var(tak_hospital_visits, 'person_id')
+
+save_table(tak_hospital_visits, 'tak_hospital_visits')
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # 10 Add N GP visits plus GP visit dates
+
+# COMMAND ----------
+
+# extract the total N GP visits plus array of dates per person_id - array of dates necessary for splitting hosp visits into study timeframes e.g. pre, post index tak, pre-post covid etc
+
+# filter gdppr to only id's in cohort 
+gdppr_filtered = (
+    gdppr
+        .join(f.broadcast(cohort_prepared.select('person_id')), on = 'person_id', how ='inner')
+    )
+
+# count the N of visits by admidate and create array of admidate of visits
+gdppr_visits = (
+    gdppr_filtered
+    .groupBy('person_id')
+    .agg(f.countDistinct('date').alias('n_gp_visits'), f.collect_set('date').alias('gp_visit_dates'))
+)
+
+display(gdppr_visits)
+
+tak_cohort_events = (
+    tak_cohort_events
+    .join(gdppr_visits, on = 'person_id', how = 'left')
+)
+
+display(tak_cohort_events)
+
+save_table(tak_cohort_events, 'tak_cohort_events_2026_05_14')
+
+# following issues reading the full array of gp_visit_dates into R we are creating a separate DFin long format with person_id and gp_visit_dates columns only
+tak_cohort_events = load_table('tak_cohort_events_2026_05_14')
+
+tak_gp_visits = tak_cohort_events.select("person_id", "gp_visit_dates")
+
+tak_gp_visits = (tak_gp_visits
+                 .select("person_id","gp_visit_dates")
+                 .distinct()
+                 .select("person_id", f.explode("gp_visit_dates").alias("gp_visit_date"))
+                 .filter(
+                        (f.col("gp_visit_date") >= f.to_date(f.lit("2018-05-01"))) &
+                        (f.col("gp_visit_date") <= f.to_date(f.lit("2025-06-30")))
+    )
+)
+display(tak_gp_visits)
+count_var(tak_gp_visits, 'person_id')
+
+save_table(tak_gp_visits, 'tak_gp_visits')

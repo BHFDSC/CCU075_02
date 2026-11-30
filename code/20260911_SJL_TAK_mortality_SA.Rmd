@@ -1,0 +1,221 @@
+---
+title: "People diagnosed with Takayasu arteritis in England alive from April 2018: sensitivity analysis of mortality in a high confidence subgroup of TAK cases"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Load the updated cohort
+COVID_cohort <- read.csv("/20260903_TAK_Master.csv") %>%
+  select(-X)
+
+cohort_by_period <- read.csv("/20260903_TAK_Master_by_Period.csv") %>%
+  select(-X)
+
+cohort_refined <- read.csv("/ccu075_02_M314_cohort_refined_20260123.csv") %>%
+  select(c(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name))
+```
+
+### Explore/clean the data
+
+```{r explore}
+deaths_overall <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  reframe(Events = if_else(sum(deceased == 1) < 10, NA, 5*round(sum(deceased == 1)/5)),
+          Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+          personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Overall",
+         Group = "All")
+```
+
+### Risk by steroid dose?
+
+```{r dose}
+deaths_by_dose <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  group_by(Exposure) %>%
+  summarise(Events = if_else(sum(deceased == 1) < 10, NA, 5*round(sum(deceased == 1)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Exposure") %>%
+  rename(Group = Exposure)
+
+summary <- rbind(deaths_overall, deaths_by_dose)
+```
+
+### Risk by demographics?
+
+```{r demographics}
+COVID_cohort <- left_join(COVID_cohort, cohort_refined, by="PERSON_ID_DEID")
+
+deaths_by_age <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  group_by(age_group) %>%
+  summarise(Events = if_else(sum(deceased == 1) < 10, NA, 5*round(sum(deceased == 1)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Age") %>%
+  rename(Group = age_group)
+
+deaths_by_sex <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  group_by(sex) %>%
+  summarise(Events = if_else(sum(deceased == 1) < 10, NA, 5*round(sum(deceased == 1)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Sex") %>%
+  rename(Group = sex)
+
+deaths_by_ethnicity <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  group_by(Eth_grouped) %>%
+  summarise(Events = if_else(sum(deceased == 1) < 10, NA, 5*round(sum(deceased == 1)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Ethnicity") %>%
+  rename(Group = Eth_grouped)
+
+deaths_by_imd <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  group_by(QUINTILE) %>%
+  summarise(Events = if_else(sum(deceased == 1) < 10, NA, 5*round(sum(deceased == 1)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "IMD") %>%
+  rename(Group = QUINTILE)
+
+deaths_by_region <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  group_by(region_name) %>%
+  summarise(Events = if_else(sum(deceased == 1) < 10, NA, 5*round(sum(deceased == 1)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Region") %>%
+  rename(Group = region_name)
+
+summary <- rbind(summary, 
+                 deaths_by_age,
+                 deaths_by_sex,
+                 deaths_by_ethnicity,
+                 deaths_by_imd,
+                 deaths_by_region)
+```
+
+### Risk by COVID period?
+
+```{r COVID}
+deaths_by_period <- cohort_by_period %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  group_by(Period) %>%
+  summarise(Events = if_else(sum(died_during_period == 1) < 10, NA, 5*round(sum(died_during_period == 1)/5)),
+            Cases = if_else(n() < 10, NA, 5*round(n()/5)),
+            personYears = if_else(sum(personYears) < 10, NA, 5*round(sum(personYears)/5))) %>%
+  ungroup() %>%
+  mutate(Event = "Death",
+         Variable = "Period") %>%
+  rename(Group = Period)
+
+summary <- rbind(summary, deaths_by_period)
+
+summary <- summary %>%
+  mutate(Events = if_else(Group %in% c("East Midlands", "West Midlands"), NA, Events),
+         Cases = if_else(Group == "Other", NA, Cases)
+  )
+
+# write.csv(summary, "/ccu075_02_deaths_20260911_SA.csv")
+```
+
+### Adjusted risk by dose
+
+```{r adj_dose}
+COVID_cohort_dose <- COVID_cohort %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  mutate(age_bin = factor(if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older"), levels=c("Younger", "Older")),
+         Exposure = factor(Exposure, levels=c("None", "Low", "High")))
+
+model <- glm(deceased ~ Exposure + age_bin, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = COVID_cohort_dose)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- rbind(c("Dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "ExposureLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[2]],2)),
+                 c("Dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "ExposureHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[2]],2)))
+```
+
+### Adjusted risk by period
+
+```{r adj_period}
+deaths_by_period <- left_join(cohort_by_period, cohort_refined, by="PERSON_ID_DEID") %>%
+  filter(flag_410_over_1_all_time == 1) %>% # removes people without > 1 rheumatology appointment
+  mutate(age_bin = factor(if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older"), levels=c("Younger", "Older")),
+         Period = factor(Period, levels=c("Post-COVID", "Pre-COVID", "During-COVID")))
+
+model <- glm(died_during_period ~ Period + age_bin, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = deaths_by_period)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results_covid <- rbind(c("Period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2)),
+                 c("Period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)))
+
+results <- rbind(results, results_covid)
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+
+# write.csv(results, "/ccu075_02_Modelling_deaths_SA_20260911.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

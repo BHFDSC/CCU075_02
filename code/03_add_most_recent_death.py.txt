@@ -1,0 +1,162 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: Add most recent death dates 
+# MAGIC Description: The notebook updates death dates for the previously curated cohort.
+# MAGIC
+# MAGIC Authors: Mehrdad Mizani, Stephanie Lax, Laura Sherlock
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load functions
+# MAGIC
+
+# COMMAND ----------
+
+# MAGIC %run [redacted]/functions
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load the datasets and parameters from the previous netobook
+# MAGIC
+
+# COMMAND ----------
+
+# MAGIC %run ./02_load_datasets
+
+# COMMAND ----------
+
+print(db)
+print(db_corporate)
+print(df_byod)
+print(dbc)
+print(dbc_write)
+
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load  previous cohort file
+
+# COMMAND ----------
+
+df_cohort = spark.table(f'{dbc_write}.ccu075_01_df_final_20240822_updated')
+
+
+# COMMAND ----------
+
+display(df_cohort.limit(10))
+
+# COMMAND ----------
+
+count_var(df_cohort, "PERSON_ID_DEID")
+
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Add death dates from 2025
+
+# COMMAND ----------
+
+id_df = df_cohort.select("PERSON_ID_DEID")
+
+# COMMAND ----------
+
+# Death table
+display(df_deaths_2025.limit(10))
+
+# COMMAND ----------
+
+# Drop any null IDs or dates from death table, and rename ID columns
+df_deaths_2025 = df_deaths_2025.filter(f.col("DEC_CONF_NHS_NUMBER_CLEAN_DEID").isNotNull()).\
+    filter(f.col("REG_DATE_OF_DEATH").isNotNull()).\
+        withColumnRenamed("DEC_CONF_NHS_NUMBER_CLEAN_DEID", "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+# join with cohort IDs
+cohort_deaths_2025 = id_df.join(df_deaths_2025, on= ["PERSON_ID_DEID"], how = "inner")
+
+# COMMAND ----------
+
+# How many IDs appear in deaths dataset?
+cohort_deaths_2025.select("PERSON_ID_DEID").distinct().count()
+
+# COMMAND ----------
+
+# Are there records with multiple death date per person?
+
+w = Window.partitionBy(["PERSON_ID_DEID"]).orderBy(f.col("REG_DATE_OF_DEATH").asc())
+cohort_deaths_2025 = cohort_deaths_2025.withColumn("rank", f.dense_rank().over(w))
+
+# COMMAND ----------
+
+display(cohort_deaths_2025.filter(f.col("rank")>1))
+
+# COMMAND ----------
+
+# No multiple death dates. Let's confirm this by counting
+print(cohort_deaths_2025.count())
+print(cohort_deaths_2025.select("PERSON_ID_DEID").distinct().count())
+
+# COMMAND ----------
+
+# Select relevant columns and add a death flag
+
+cohort_deaths_2025 =(cohort_deaths_2025
+                     .select(["PERSON_ID_DEID", "REG_DATE_OF_DEATH"])
+                     .withColumnRenamed("REG_DATE_OF_DEATH", "REG_DATE_OF_DEATH_2025_batch")
+                     .withColumn("is_dead_2025_batch", f.lit(1)))
+
+# COMMAND ----------
+
+# Join with the cohort
+df_final_with_deaths = df_cohort.join(cohort_deaths_2025, on= ["PERSON_ID_DEID"], how="left")
+df_final_with_deaths = df_final_with_deaths.withColumn("is_dead_2025_batch", f.when(f.col("is_dead_2025_batch").isNull(), f.lit(0)).otherwise(f.col("is_dead_2025_batch")))
+
+# COMMAND ----------
+
+display(df_final_with_deaths.groupBy("is_dead_2025_batch").agg(f.count("*")))
+
+# COMMAND ----------
+
+display(df_final_with_deaths.groupBy(["flag_hes_apc_tak", "flag_hes_op_tak", "is_dead", "is_dead_2025_batch"]).agg(f.count("*")))
+
+# COMMAND ----------
+
+# Any death date before the endpoint dates
+print(df_final_with_deaths.filter(f.col("REG_DATE_OF_DEATH_2025_batch")< f.col("adjusted_diag_date")).count())
+
+# COMMAND ----------
+
+print(df_final_with_deaths.filter(f.col("REG_DATE_OF_DEATH_2025_batch")< "2022-07-01").count())
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Save
+
+# COMMAND ----------
+
+df_final_with_deaths.write.mode('overwrite').saveAsTable(f'{dbc_write}.ccu075_01_df_final_with_updated_death_20251218')
+
+
+# COMMAND ----------
+
+df_final_with_deaths = spark.table(f'{dbc_write}.ccu075_01_df_final_with_updated_death_20251218')
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC
+# MAGIC # Important columns
+
+# COMMAND ----------
+
+df_final_with_deaths.columns
+
+# COMMAND ----------
+
+count_var(df_final_with_deaths, "PERSON_ID_DEID")

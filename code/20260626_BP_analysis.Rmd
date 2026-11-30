@@ -1,0 +1,752 @@
+---
+title: "Code to generate rates and rate ratios of worsening hypertension in people with Takayasu arteritis in England May 2018-June 2025."
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("odbc", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+#install.packages("DBI", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+library(odbc)
+library(DBI)
+
+# Load the BP data
+con <- DBI::dbConnect(odbc:::odbc(), "databricks")
+in_gdppr = dbGetQuery(con, '
+                           SELECT * 
+                           FROM .ccu075_02_cohort_in_gdppr_flag_v2
+                           ') %>%
+  filter(in_gdppr == 1) %>%
+  select(PERSON_ID_DEID)
+DBI::dbDisconnect(con)
+
+#Load cleaned BP, steroid exposure, medication and demographics data
+BP_included <- read.csv("20260617_all_BP_data.csv") %>% select(-X)
+
+dose_by_demographics <- read.csv("/BMI_by_dose_all_20260625.csv")
+
+period_by_demographics <- read.csv("/BMI_by_period_20260625.csv")
+
+BP_meds <- read.csv("20260626_all_BP_meds.csv") %>% select(-X)
+
+cohort_dates <- read.csv("/ccu075_02_cohort_dates_20260211.csv") %>%
+  filter(PERSON_ID_DEID %in% in_gdppr$PERSON_ID_DEID) 
+
+cohort_dates_period <- cohort_dates %>%
+  select(PERSON_ID_DEID, start_preCOVID, end_preCOVID, start_COVID, end_COVID, start_postCOVID, end_postCOVID) %>%
+  pivot_longer(cols=c(start_preCOVID, end_preCOVID, start_COVID, end_COVID, start_postCOVID, end_postCOVID), names_to = "type", values_to = "Date") %>%
+  mutate(Period = if_else(grepl("preCOVID", type), "Pre-COVID",
+                          if_else(grepl("postCOVID", type), "Post-COVID", "During-COVID")),
+         Date2 = if_else(grepl("start", type), "Start", "End")) %>%
+  select(-type) %>%
+  pivot_wider(names_from = Date2, values_from=Date) %>%
+  filter(!is.na(Start)) %>%
+  mutate(Start = if_else(Start < "2018-05-01", "2018-05-01", Start))
+
+#Load results collated so far
+overall_data <- read.csv("20260626_all_hypertension_data.csv") %>% select(-X)
+summary <- read.csv("20260626_summary_BP_data.csv") %>% select(-X)
+```
+
+## Derive overall summary data
+
+```{r overall}
+exposures <- dose_by_demographics %>%
+  select(PERSON_ID_DEID, Exposure)
+
+overall_data_exp <- left_join(overall_data, exposures, by="PERSON_ID_DEID")
+
+dose_HT_values <- overall_data_exp %>%
+  group_by(Exposure) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            new_personYears = NA,
+            worseningBP = sum(worseningHT)) %>%
+  mutate(Test = "BP and antihypertensive medications") %>%
+  rename(Group = Exposure)
+
+summary_BPonly_values <- overall_data_exp %>%
+  group_by(Exposure) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            new_personYears = sum(new_personYears),
+            worseningBP = sum(worseningBP, na.rm=TRUE)) %>%
+  mutate(Test = "BP only") %>%
+  rename(Group = Exposure)
+
+summary <- rbind(summary, dose_HT_values, summary_BPonly_values) %>%
+  mutate(Variable = "Overall")
+```
+
+## Derive counts by demographic variables
+
+```{r demographics}
+cohort_refined <- dose_by_demographics %>%
+  select(PERSON_ID_DEID, age_group, sex, Eth_grouped, QUINTILE, region_name)
+
+data_with_demographics <- left_join(overall_data, cohort_refined, by="PERSON_ID_DEID") %>%
+  mutate(QUINTILE = paste0(QUINTILE)) 
+
+HT_by_demographics <- data_with_demographics %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            new_personYears = NA,
+            worseningBP = sum(worseningHT)) %>%
+  mutate(Test = "BP and antihypertensive medications")
+
+summary <- rbind(summary, HT_by_demographics) 
+
+BP_by_demographics <- data_with_demographics %>%
+  pivot_longer(cols = c(age_group, sex, Eth_grouped, QUINTILE, region_name),
+               names_to = "Variable",
+               values_to = "Group") %>%
+  group_by(Variable, Group) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            new_personYears = NA,
+            worseningBP = sum(worseningBP, na.rm=TRUE)) %>%
+  mutate(Test = "BP only")
+
+summary <- rbind(summary, BP_by_demographics) 
+#write.csv(summary, "20260626_summary_BP_data.csv")
+```
+
+## Pre-COVID
+
+```{r refine1}
+exposures <- period_by_demographics %>%
+  select(PERSON_ID_DEID, Period, Exposure)
+
+exposures <- left_join(cohort_dates_period, exposures, by = c("PERSON_ID_DEID", "Period"))
+
+cohort_dates_precovid <- exposures %>%
+  filter(Period == "Pre-COVID") %>%
+  select(-Period)
+
+BP <- BP_included %>%
+  select(-c(Start, End))
+
+BP_preCOVID <- left_join(BP, cohort_dates_precovid, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_BP <- BP_preCOVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, value, type)) %>%
+  distinct(PERSON_ID_DEID, type, .keep_all = TRUE) 
+
+# First find baseline SBP
+baselineSystolic <- baseline_BP %>% 
+  filter(type == "Systolic") %>%
+  rename(datebaselineSBP = date,
+         baselineSBP = value) %>%
+  select(-type)
+
+earliest_systolic <- BP_preCOVID %>%
+  filter(type == "Systolic",
+         !PERSON_ID_DEID %in% baselineSystolic$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  rename(datebaselineSBP = date,
+         baselineSBP = value)
+
+baselineSystolic <- rbind(baselineSystolic, earliest_systolic)
+
+#then find baseline DBP
+baselineDiastolic <- baseline_BP %>% 
+  filter(type != "Systolic") %>%
+  rename(datebaselineDBP = date,
+         baselineDBP = value) %>%
+  select(-type)
+
+earliest_diastolic <- BP_preCOVID %>%
+  filter(type == "Diastolic",
+         !PERSON_ID_DEID %in% baselineDiastolic$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  rename(datebaselineDBP = date,
+         baselineDBP = value)
+
+baselineDiastolic <- rbind(baselineDiastolic, earliest_diastolic)
+
+baselinesMerged <- full_join(baselineSystolic, baselineDiastolic, by="PERSON_ID_DEID") # no-one has DBP without SBP
+
+# Now merge this with the rest of the cohort for whom we have data
+BP_preCOVID <- BP_preCOVID %>% 
+  filter(as.Date(date) >= as.Date(Start) &
+           as.Date(date) <= as.Date(End))
+
+all_preCOVID_data <- left_join(BP_preCOVID, baselinesMerged, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else((type == "Systolic" & date == datebaselineSBP)| 
+                                          (type == "Diastolic" & date == datebaselineDBP), 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(value)) %>%
+  distinct(PERSON_ID_DEID, type, .keep_all=TRUE)
+
+all_DBP <- all_preCOVID_data %>%
+  filter(type == "Diastolic") %>%
+  select(PERSON_ID_DEID, date, value, Description) %>%
+  rename(dateDiastolic = date,
+         valueDiastolic = value,
+         descriptionDiastolic = Description)
+
+all_preCOVID_data <- left_join(all_preCOVID_data, all_DBP, by="PERSON_ID_DEID") %>%
+  filter(type == "Systolic") %>%
+  select(-type) %>%
+  rename(valueSBP = value,
+         dateSBP = date,
+         descriptionSBP = Description) %>%
+  rowwise() %>%
+  mutate(newStart = max(as.Date(Start), as.Date(datebaselineSBP)),
+         worseningSBP = if_else(!is.na(valueSBP) & valueSBP > 1.1*baselineSBP & valueSBP > 120, 1, 0),
+         worseningDBP = if_else(!is.na(valueDiastolic) & valueDiastolic > 1.1*baselineDBP & valueDiastolic > 85, 1, 0),
+         worseningBP = if_else(worseningSBP == 1 | worseningDBP == 1, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         new_personYears = as.numeric(as.Date(End)-as.Date(newStart))/365.25)
+
+### Then add meds
+all_meds <- left_join(BP_meds, cohort_dates_precovid, by="PERSON_ID_DEID") %>%
+  filter(!is.na(Start))
+
+baseline_meds <- all_meds %>% 
+  filter(as.Date(MonthTaken) < as.Date(Start)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) %>%
+  rename(baselineDate = MonthTaken,
+         baselineTypes = types) %>%
+  select(-c(Start, End, Exposure))
+
+all_meds <- all_meds %>% 
+  filter(as.Date(MonthTaken) < as.Date(End)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) 
+
+arrange_BP_meds_preCOVID <- full_join(baseline_meds, all_meds, by="PERSON_ID_DEID") %>%
+  mutate(baselineTypes = if_else(is.na(baselineTypes), 0 , baselineTypes),
+         trx_escalation = if_else(types > baselineTypes, 1, 0)) 
+
+# write.csv(arrange_BP_meds_preCOVID, "20260626_BP_meds_preCOVID.csv") 
+
+trx_escalators <- arrange_BP_meds_preCOVID %>%
+  filter(trx_escalation == 1) %>%
+  select(PERSON_ID_DEID)
+
+all_preCOVID_data <- all_preCOVID_data %>%
+  mutate(trx_escalation = if_else(PERSON_ID_DEID %in% trx_escalators$PERSON_ID_DEID, 1, 0)) %>% 
+  mutate(baselineDate = NA, baselineTypes = NA, MonthTaken = NA, types = NA)
+
+other_escalators <- arrange_BP_meds_preCOVID %>%
+  filter(trx_escalation == 1,
+         !PERSON_ID_DEID %in% all_preCOVID_data$PERSON_ID_DEID) %>%
+  mutate(code=NA,
+         dateSBP=NA,
+         valueSBP=NA,
+         descriptionSBP=NA,
+         datebaselineSBP=NA,
+         baselineSBP=NA,
+         datebaselineDBP=NA,
+         baselineDBP=NA,
+         dateDiastolic=NA,
+         valueDiastolic=NA,
+         descriptionDiastolic=NA,
+         newStart=NA,
+         worseningSBP=NA,
+         worseningDBP=NA,
+         worseningBP=NA,
+         personYears=as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         new_personYears=as.numeric(as.Date(End)-as.Date(newStart))/365.25) 
+
+all_data_preCOVID <- rbind(all_preCOVID_data, other_escalators) %>%
+  rowwise() %>%
+  mutate(worseningHT = if_else(worseningBP == 1 | trx_escalation == 1, 1, 0),
+         Period = "Pre-COVID")
+
+#write.csv(all_data_preCOVID, "20260626_all_preCOVID_hypertension_data.csv") 
+```
+
+## During-COVID
+
+```{r refine2}
+cohort_dates_COVID <- exposures %>%
+  filter(Period == "During-COVID") %>%
+  select(-Period)
+
+BP_COVID <- left_join(BP, cohort_dates_COVID, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_BP <- BP_COVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, value, type)) %>%
+  distinct(PERSON_ID_DEID, type, .keep_all = TRUE) 
+
+# First find baseline SBP
+baselineSystolic <- baseline_BP %>% 
+  filter(type == "Systolic") %>%
+  rename(datebaselineSBP = date,
+         baselineSBP = value) %>%
+  select(-type)
+
+earliest_systolic <- BP_COVID %>%
+  filter(type == "Systolic",
+         !PERSON_ID_DEID %in% baselineSystolic$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  rename(datebaselineSBP = date,
+         baselineSBP = value)
+
+baselineSystolic <- rbind(baselineSystolic, earliest_systolic)
+
+#then find baseline DBP
+baselineDiastolic <- baseline_BP %>% 
+  filter(type != "Systolic") %>%
+  rename(datebaselineDBP = date,
+         baselineDBP = value) %>%
+  select(-type)
+
+earliest_diastolic <- BP_COVID %>%
+  filter(type == "Diastolic",
+         !PERSON_ID_DEID %in% baselineDiastolic$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  rename(datebaselineDBP = date,
+         baselineDBP = value)
+
+baselineDiastolic <- rbind(baselineDiastolic, earliest_diastolic)
+
+baselinesMerged <- full_join(baselineSystolic, baselineDiastolic, by="PERSON_ID_DEID") # no-one has DBP without SBP
+
+# Now merge this with the rest of the cohort for whom we have data
+BP_COVID <- BP_COVID %>% 
+  filter(as.Date(date) >= as.Date(Start) &
+           as.Date(date) <= as.Date(End))
+
+all_COVID_data <- left_join(BP_COVID, baselinesMerged, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else((type == "Systolic" & date == datebaselineSBP)| 
+                                          (type == "Diastolic" & date == datebaselineDBP), 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(value)) %>%
+  distinct(PERSON_ID_DEID, type, .keep_all=TRUE)
+
+all_DBP <- all_COVID_data %>%
+  filter(type == "Diastolic") %>%
+  select(PERSON_ID_DEID, date, value, Description) %>%
+  rename(dateDiastolic = date,
+         valueDiastolic = value,
+         descriptionDiastolic = Description)
+
+all_COVID_data <- left_join(all_COVID_data, all_DBP, by="PERSON_ID_DEID") %>%
+  filter(type == "Systolic") %>%
+  select(-type) %>%
+  rename(valueSBP = value,
+         dateSBP = date,
+         descriptionSBP = Description) %>%
+  rowwise() %>%
+  mutate(newStart = max(as.Date(Start), as.Date(datebaselineSBP)),
+         worseningSBP = if_else(!is.na(valueSBP) & valueSBP > 1.1*baselineSBP & valueSBP > 120, 1, 0),
+         worseningDBP = if_else(!is.na(valueDiastolic) & valueDiastolic > 1.1*baselineDBP & valueDiastolic > 85, 1, 0),
+         worseningBP = if_else(worseningSBP == 1 | worseningDBP == 1, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         new_personYears = as.numeric(as.Date(End)-as.Date(newStart))/365.25)
+
+### Then add meds
+all_meds <- left_join(BP_meds, cohort_dates_COVID, by="PERSON_ID_DEID") %>%
+  filter(!is.na(Start))
+
+baseline_meds <- all_meds %>% 
+  filter(as.Date(MonthTaken) < as.Date(Start)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) %>%
+  rename(baselineDate = MonthTaken,
+         baselineTypes = types) %>%
+  select(-c(Start, End, Exposure))
+
+all_meds <- all_meds %>% 
+  filter(as.Date(MonthTaken) < as.Date(End)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) 
+
+arrange_BP_meds_COVID <- full_join(baseline_meds, all_meds, by="PERSON_ID_DEID") %>%
+  mutate(baselineTypes = if_else(is.na(baselineTypes), 0 , baselineTypes),
+         trx_escalation = if_else(types > baselineTypes, 1, 0)) 
+
+# write.csv(arrange_BP_meds_COVID, "20260626_BP_meds_COVID.csv") 
+
+trx_escalators <- arrange_BP_meds_COVID %>%
+  filter(trx_escalation == 1) %>%
+  select(PERSON_ID_DEID)
+
+all_COVID_data <- all_COVID_data %>%
+  mutate(trx_escalation = if_else(PERSON_ID_DEID %in% trx_escalators$PERSON_ID_DEID, 1, 0)) %>% 
+  mutate(baselineDate = NA, baselineTypes = NA, MonthTaken = NA, types = NA)
+
+other_escalators <- arrange_BP_meds_COVID %>%
+  filter(trx_escalation == 1,
+         !PERSON_ID_DEID %in% all_COVID_data$PERSON_ID_DEID) %>%
+  mutate(code=NA,
+         dateSBP=NA,
+         valueSBP=NA,
+         descriptionSBP=NA,
+         datebaselineSBP=NA,
+         baselineSBP=NA,
+         datebaselineDBP=NA,
+         baselineDBP=NA,
+         dateDiastolic=NA,
+         valueDiastolic=NA,
+         descriptionDiastolic=NA,
+         newStart=NA,
+         worseningSBP=NA,
+         worseningDBP=NA,
+         worseningBP=NA,
+         personYears=as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         new_personYears=as.numeric(as.Date(End)-as.Date(newStart))/365.25) 
+
+
+all_data_COVID <- rbind(all_COVID_data, other_escalators) %>%
+  rowwise() %>%
+  mutate(worseningHT = if_else(worseningBP == 1 | trx_escalation == 1, 1, 0),
+         Period = "During-COVID")
+
+#write.csv(all_data_COVID, "20260626_all_COVID_hypertension_data.csv") 
+```
+
+## Post-COVID
+
+```{r refine2}
+cohort_dates_postCOVID <- exposures %>%
+  filter(Period == "Post-COVID") %>%
+  select(-Period)
+
+BP_postCOVID <- left_join(BP, cohort_dates_postCOVID, by="PERSON_ID_DEID") %>% 
+  filter(!is.na(Start),
+         !is.na(date),
+         as.Date(date) <= as.Date(End))
+
+#Establish baseline values
+baseline_BP <- BP_postCOVID %>% 
+  filter(as.Date(date) < as.Date(Start)) %>%
+  arrange(desc(date)) %>%
+  select(c(PERSON_ID_DEID, date, value, type)) %>%
+  distinct(PERSON_ID_DEID, type, .keep_all = TRUE) 
+
+# First find baseline SBP
+baselineSystolic <- baseline_BP %>% 
+  filter(type == "Systolic") %>%
+  rename(datebaselineSBP = date,
+         baselineSBP = value) %>%
+  select(-type)
+
+earliest_systolic <- BP_postCOVID %>%
+  filter(type == "Systolic",
+         !PERSON_ID_DEID %in% baselineSystolic$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  rename(datebaselineSBP = date,
+         baselineSBP = value)
+
+baselineSystolic <- rbind(baselineSystolic, earliest_systolic)
+
+#then find baseline DBP
+baselineDiastolic <- baseline_BP %>% 
+  filter(type != "Systolic") %>%
+  rename(datebaselineDBP = date,
+         baselineDBP = value) %>%
+  select(-type)
+
+earliest_diastolic <- BP_postCOVID %>%
+  filter(type == "Diastolic",
+         !PERSON_ID_DEID %in% baselineDiastolic$PERSON_ID_DEID) %>%
+  select(c(PERSON_ID_DEID, date, value)) %>%
+  arrange(date) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  rename(datebaselineDBP = date,
+         baselineDBP = value)
+
+baselineDiastolic <- rbind(baselineDiastolic, earliest_diastolic)
+
+baselinesMerged <- full_join(baselineSystolic, baselineDiastolic, by="PERSON_ID_DEID") # no-one has DBP without SBP
+
+# Now merge this with the rest of the cohort for whom we have data
+BP_postCOVID <- BP_postCOVID %>% 
+  filter(as.Date(date) >= as.Date(Start) &
+           as.Date(date) <= as.Date(End))
+
+all_postCOVID_data <- left_join(BP_postCOVID, baselinesMerged, by="PERSON_ID_DEID") %>%
+  mutate(remove_baseline_dups = if_else((type == "Systolic" & date == datebaselineSBP)| 
+                                          (type == "Diastolic" & date == datebaselineDBP), 1, 0)) %>%
+  filter(remove_baseline_dups == 0) %>%
+  select(-remove_baseline_dups) %>%
+  arrange(desc(value)) %>%
+  distinct(PERSON_ID_DEID, type, .keep_all=TRUE)
+
+all_DBP <- all_postCOVID_data %>%
+  filter(type == "Diastolic") %>%
+  select(PERSON_ID_DEID, date, value, Description) %>%
+  rename(dateDiastolic = date,
+         valueDiastolic = value,
+         descriptionDiastolic = Description)
+
+all_postCOVID_data <- left_join(all_postCOVID_data, all_DBP, by="PERSON_ID_DEID") %>%
+  filter(type == "Systolic") %>%
+  select(-type) %>%
+  rename(valueSBP = value,
+         dateSBP = date,
+         descriptionSBP = Description) %>%
+  rowwise() %>%
+  mutate(newStart = max(as.Date(Start), as.Date(datebaselineSBP)),
+         worseningSBP = if_else(!is.na(valueSBP) & valueSBP > 1.1*baselineSBP & valueSBP > 120, 1, 0),
+         worseningDBP = if_else(!is.na(valueDiastolic) & valueDiastolic > 1.1*baselineDBP & valueDiastolic > 85, 1, 0),
+         worseningBP = if_else(worseningSBP == 1 | worseningDBP == 1, 1, 0),
+         personYears = as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         new_personYears = as.numeric(as.Date(End)-as.Date(newStart))/365.25)
+
+### Then add meds
+all_meds <- left_join(BP_meds, cohort_dates_postCOVID, by="PERSON_ID_DEID") %>%
+  filter(!is.na(Start))
+
+baseline_meds <- all_meds %>% 
+  filter(as.Date(MonthTaken) < as.Date(Start)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) %>%
+  rename(baselineDate = MonthTaken,
+         baselineTypes = types) %>%
+  select(-c(Start, End, Exposure))
+
+all_meds <- all_meds %>% 
+  filter(as.Date(MonthTaken) < as.Date(End)) %>%
+  arrange(desc(types)) %>%
+  distinct(PERSON_ID_DEID, .keep_all = TRUE) %>%
+  select(-curMax) 
+
+arrange_BP_meds_postCOVID <- full_join(baseline_meds, all_meds, by="PERSON_ID_DEID") %>%
+  mutate(baselineTypes = if_else(is.na(baselineTypes), 0 , baselineTypes),
+         trx_escalation = if_else(types > baselineTypes, 1, 0)) 
+
+# write.csv(arrange_BP_meds_postCOVID, "20260626_BP_meds_postCOVID.csv") 
+
+trx_escalators <- arrange_BP_meds_postCOVID %>%
+  filter(trx_escalation == 1) %>%
+  select(PERSON_ID_DEID)
+
+all_postCOVID_data <- all_postCOVID_data %>%
+  mutate(trx_escalation = if_else(PERSON_ID_DEID %in% trx_escalators$PERSON_ID_DEID, 1, 0)) %>% 
+  mutate(baselineDate = NA, baselineTypes = NA, MonthTaken = NA, types = NA)
+
+other_escalators <- arrange_BP_meds_postCOVID %>%
+  filter(trx_escalation == 1,
+         !PERSON_ID_DEID %in% all_postCOVID_data$PERSON_ID_DEID) %>%
+  mutate(code=NA,
+         dateSBP=NA,
+         valueSBP=NA,
+         descriptionSBP=NA,
+         datebaselineSBP=NA,
+         baselineSBP=NA,
+         datebaselineDBP=NA,
+         baselineDBP=NA,
+         dateDiastolic=NA,
+         valueDiastolic=NA,
+         descriptionDiastolic=NA,
+         newStart=NA,
+         worseningSBP=NA,
+         worseningDBP=NA,
+         worseningBP=NA,
+         personYears=as.numeric(as.Date(End)-as.Date(Start))/365.25,
+         new_personYears=as.numeric(as.Date(End)-as.Date(newStart))/365.25) 
+
+all_data_postCOVID <- rbind(all_postCOVID_data, other_escalators) %>%
+  rowwise() %>%
+  mutate(worseningHT = if_else(worseningBP == 1 | trx_escalation == 1, 1, 0),
+         Period = "Post-COVID")
+
+#write.csv(all_data_postCOVID, "20260626_all_postCOVID_hypertension_data.csv") 
+```
+
+## Get counts
+
+```{r counts}
+data_by_period <- rbind(all_data_preCOVID, all_data_COVID, all_data_postCOVID) 
+
+HT_by_period <- data_by_period %>%
+  group_by(Period) %>%
+  summarise(n=n(),
+            personYears = sum(personYears),
+            new_personYears = NA,
+            worseningBP = sum(worseningHT)) %>%
+  mutate(Test = "BP and antihypertensive medications") %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period")
+
+BP_by_period <- data_by_period %>%
+  group_by(Period) %>%
+  summarise(n=NA,
+            personYears = NA,
+            new_personYears = NA,
+            worseningBP = sum(worseningBP, na.rm=TRUE)) %>%
+  mutate(Test = "BP only") %>%
+  rename(Group = Period) %>%
+  mutate(Variable = "Period")
+
+summary <- rbind(summary, HT_by_period, BP_by_period) %>%
+  mutate(Variable = if_else(Group %in% c("High", "Low", "None"), "Dose", Variable))
+
+# write.csv(summary, "20260626_summary_BP_data.csv")
+
+summary_rounded <- summary %>%
+  mutate(n=if_else(n<9, NA, 5*round(n/5)),
+         personYears=if_else(personYears<9, NA, 5*round(personYears/5)),
+         new_personYears=if_else(new_personYears<9, NA, 5*round(new_personYears/5)),
+         worseningBP=if_else(worseningBP<9, NA, 5*round(worseningBP/5)))
+
+# write.csv(summary_rounded, "ccu075_02_Worsening_hypertension_20260626.csv")
+```
+
+## Modelling
+
+# Modelling by dose
+
+```{r modelling_dose}
+HT_by_dose <- data_with_demographics %>%
+  select(c(PERSON_ID_DEID, worseningBP, worseningHT))
+
+dose_by_demographics <- dose_by_demographics %>%
+  select(-worseningHT)
+
+dose_by_demographics <- left_join(dose_by_demographics, HT_by_dose, by="PERSON_ID_DEID") %>%
+  mutate(worseningHT = if_else(is.na(worseningHT), 0, worseningHT)) %>%
+  mutate(age_binary = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  mutate(Exposure = factor(Exposure, levels=c("None", "Low", "High")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")))
+
+# write.csv(dose_by_demographics, "/hypertension_by_dose_all_20260626.csv")
+
+#Age binary
+model <- glm(worseningHT ~ Exposure + age_binary, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = dose_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(c("hypertension ~ dose adjusted by age (binary)", "Low",
+                   round(ecm[str_detect(names(ecm), "ExposureLow")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureLow"),][[2]],2)),
+                 c("hypertension ~ dose adjusted by age (binary)", "High",
+                   round(ecm[str_detect(names(ecm), "ExposureHigh")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "ExposureHigh"),][[2]],2))))
+
+colnames(results) <- c("Model", "Group", "OR", "Lower_CI", "Upper_CI")
+```
+
+# Modelling by period - set up
+
+```{r modelling_period}
+HT_by_period <- data_by_period %>%
+  select(c(PERSON_ID_DEID, Period, worseningBP, worseningHT))
+
+period_by_demographics <- period_by_demographics %>%
+  select(-c(X, worseningHT))
+
+period_by_demographics <- left_join(period_by_demographics, HT_by_period, by=c("PERSON_ID_DEID", "Period")) %>%
+  mutate(worseningHT = if_else(is.na(worseningHT), 0, worseningHT)) %>%
+  mutate(age_binary = if_else(age_group == "0-15" | age_group == "16-39" | age_group == "40-54", "Younger", "Older")) %>%
+  mutate(Exposure = factor(Exposure, levels=c("None", "Low", "High")),
+         age_binary = factor(age_binary, levels=c("Younger", "Older")),
+         Period = factor(Period, levels=c("Post-COVID", "During-COVID", "Pre-COVID")))
+
+# write.csv(period_by_demographics, "/hypertension_by_period_20260626.csv")
+```
+
+# Modelling by period
+
+```{r model_covid}
+#Age binary
+model <- glm(worseningHT ~ Period + age_binary, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("hypertension ~ period adjusted by age (binary)", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("hypertension ~ period adjusted by age (binary)", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+#Age binary + dose
+model <- glm(worseningHT ~ Period + age_binary + Exposure, 
+             offset = log(personYears),
+             family = poisson(link="log"), 
+             data = period_by_demographics)
+
+summary(model)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+results <- data.frame(rbind(results,
+                            c("hypertension ~ period adjusted by age (binary) + exposure", "During-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodDuring-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodDuring-COVID"),][[2]],2)),
+                 c("hypertension ~ period adjusted by age (binary) + exposure", "Pre-COVID",
+                   round(ecm[str_detect(names(ecm), "PeriodPre-COVID")][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[1]],2),
+                   round(ci[str_detect(row.names(ci), "PeriodPre-COVID"),][[2]],2))))
+
+# write.csv(results, "/ccu075_02_Modelling_hypertension_cases_20260626.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # R 4.2.3
+```

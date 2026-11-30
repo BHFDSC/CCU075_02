@@ -1,0 +1,1 @@
+The phenotype used to find cases of Takayasu arteritis is ICD-10 M314 - Aortic arch syndrome [Takayasu]. Further details of cohort curation can be found under https://github.com/BHFDSC/CCU075_01. Codelists to determine steroid-associated toxicity outcomes can be found under https://github.com/BHFDSC/CCU075_02/codelists.

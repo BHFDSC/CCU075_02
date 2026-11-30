@@ -1,0 +1,282 @@
+---
+title: "All GP visits for people with Takayasu arteritis in England by Demographic Group"
+author: "SJ Lax"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    code_folding: hide
+  pdf_document: default
+---
+
+### Setup
+
+```{r setup}
+#install packages at first use
+#install.packages("tidyverse", repos = "https://packages.sde.digital.nhs.uk/repository/cran-mirror/", dependencies = TRUE)
+
+#setup markdown
+knitr::opts_chunk$set(echo = TRUE)
+
+#load packages
+library(tidyverse)
+
+# Get data
+events <- read.csv("./ccu075_02_GP_visits_20260914.csv") %>%
+  select(-c(X, Event)) %>%
+  mutate(Variable = if_else(Variable == "Exposure", "Dose", Variable),
+         Group = if_else(Group == "All", "Overall", Group))
+
+denominators <- read.csv("[redacted]/ccu075_02_GDPPR_basic_denominators_20260331.csv")  %>%
+  select(-c(X, Period)) %>%
+  mutate(Group = if_else(Group == "COVID", "During-COVID", Group))
+
+overall_denominator <- read.csv("[redacted]/ccu075_02_univariate_GDPPR_denominators_20260331.csv") %>%
+  filter(Variable == "Overall") %>%
+  select(-c(X, Variable, Test)) %>%
+  rename(Variable = Period_Dose) %>%
+  mutate(Group = if_else(Group == "COVID", "During-COVID", Group))
+
+denominators = rbind(overall_denominator, denominators)
+
+merged <- left_join(events, denominators, by = c("Group", "Variable"))
+```
+
+```{r cruderates}
+CI_level <- 0.95
+rate_multiplier <- 1
+
+crude_risk_all <- merged %>%
+  rowwise %>%
+  mutate(CrudeRate = round(Events/personYears,3)*rate_multiplier,
+         LowerCI = round(poisson.test(Events,conf.level = CI_level)$conf.int[1]/personYears,3)*rate_multiplier,
+         UpperCI = round(poisson.test(Events,conf.level = CI_level)$conf.int[2]/personYears,3)*rate_multiplier) %>%
+  ungroup()
+```
+
+# by exposure (Crude OR)
+
+```{r expstats}
+event_by_exp <- crude_risk_all %>%
+  filter(Variable == "Dose") %>%
+  mutate(Group = factor(Group, levels=c("None", "Low", "High")))
+
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = event_by_exp)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+event_by_exp <- event_by_exp %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "None", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "None" , 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "None", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# by age (Crude OR)
+
+```{r agestats}
+event_by_age <- crude_risk_all %>%
+  filter(Variable == "Age") %>%
+  mutate(Group = factor(Group, levels=c("16-39", "0-15", "40-54", "55-69", "70-84", "85-90")))
+
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = event_by_age)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+event_by_age <- event_by_age %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "16-39", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "16-39", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "16-39", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# by sex (Crude OR)
+
+```{r sex}
+event_by_sex <- crude_risk_all %>%
+  filter(Variable == "Sex") %>%
+  mutate(Group = factor(Group, levels=c("Male", "Female")))
+
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = event_by_sex)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+event_by_sex <- event_by_sex %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "Male", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "Male", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "Male", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# by ethnicity (Crude OR)
+
+```{r ethnicity}
+event_by_ethnicity <- crude_risk_all %>%
+  filter(Variable == "Ethnicity") %>%
+  mutate(Group = factor(Group, levels=c("White", "Asian", "Black", "Mixed", "Other", "Unknown")))
+
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = event_by_ethnicity)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+event_by_ethnicity <- event_by_ethnicity %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "White", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "White", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "White", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# by imd (Crude OR)
+
+```{r imd}
+event_by_imd <- crude_risk_all %>%
+  filter(Variable == "IMD") %>%
+  mutate(Group = factor(Group, levels=c("1", "2", "3", "4", "5")))
+
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = event_by_imd)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+event_by_imd <- event_by_imd %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "1", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "1", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "1", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# by region (Crude OR)
+
+```{r region}
+event_by_region <- crude_risk_all %>%
+  filter(Variable == "Region") %>%
+  mutate(Group = factor(Group, levels=c("London", "North East", "North West", "Yorkshire and The Humber", 
+                                        "East Midlands", "West Midlands", "East of England", "South East",
+                                        "South West")))
+
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = event_by_region)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+event_by_region <- event_by_region %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "London", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "London", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "London", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+# by COVID period (OR)
+
+```{r COVID}
+event_by_period <- crude_risk_all %>%
+  filter(Variable == "Period") %>%
+  mutate(Group = factor(Group, levels=c("Post-COVID", "During-COVID", "Pre-COVID"))) 
+
+model <- glm(Events ~ Group, 
+                 offset = log(personYears), 
+                 family = poisson(link="log"), 
+                 data = event_by_period)
+
+ecm <- exp(coef(model))
+ci <- exp(confint(model))
+
+event_by_period <- event_by_period %>%
+  rowwise() %>%
+  mutate(OR = if_else(Group != "Post-COVID", 
+                      tryCatch(round(ecm[str_detect(names(ecm), pattern=paste0(Group))][[1]],2), 
+                               error = function(e) NA), 1),
+         Lower_CI = if_else(Group != "Post-COVID", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[1]],2), 
+                                     error = function(e) NA), NA), 
+         Upper_CI = if_else(Group != "Post-COVID", 
+                            tryCatch(round(ci[str_detect(row.names(ci), paste0(Group)),][[2]],2), 
+                                     error = function(e) NA), NA)) %>%
+  ungroup()
+```
+
+### Group and merge with rest of data
+
+```{r mergeback}
+event_statistics <- rbind(event_by_exp, 
+                              event_by_age, 
+                              event_by_sex, 
+                              event_by_ethnicity, 
+                              event_by_imd, 
+                              event_by_region, 
+                              event_by_period) %>%
+select(Variable, Group, OR, Lower_CI, Upper_CI)
+
+all_data <- left_join(crude_risk_all, event_statistics, by=c("Variable", "Group"))
+
+#write.csv(all_data, "./20260918_All_visit_ORs.csv")
+```
+
+### Version
+
+```{r version, echo=FALSE}
+sessionInfo() # 4.5.1
+```

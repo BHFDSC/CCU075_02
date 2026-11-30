@@ -1,0 +1,93 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: Load datasets
+# MAGIC Description: The notebook loads the datasets archived on a specific date.
+# MAGIC
+# MAGIC Authors: Mehrdad Mizani, Stephanie Lax, Laura Sherlock
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load  datasets= archived_on 2024-04-25 and updated death on 2025-12-18 (archived_on_date for df_deaths_2025 = 2025-11-04)
+# MAGIC
+
+# COMMAND ----------
+
+import pandas as pd
+import numpy as np
+import pyspark.sql.functions as f
+import pyspark.sql.types as t
+import datetime
+from pyspark.sql.window import Window
+
+# COMMAND ----------
+
+# raw database
+db = "[redacted]"
+# dss_corporate
+db_corporate = "[redacted]"
+df_byod = "[redacted]"
+# read only database containing archive tables
+dbc = "[redacted]"
+# Read write database
+dbc_write = "[redacted]"
+
+# COMMAND ----------
+
+# HES APC
+hes_apc_arch = spark.table(f'''{dbc}.hes_apc_all_years_archive''')
+df_hes_apc = hes_apc_arch.filter(f.col("archived_on")==datetime.date(2024, 4, 25))
+display(df_hes_apc.limit(10))
+
+# COMMAND ----------
+
+# HES APC OTR
+hes_apc_otr_arch = spark.table(f'''{dbc}.hes_apc_otr_all_years_archive''')
+df_hes_apc_otr = hes_apc_otr_arch.filter(f.col("archived_on")==datetime.date(2024, 4, 25))
+display(df_hes_apc_otr.limit(10))
+
+# COMMAND ----------
+
+# HES OP
+hes_op_arch = spark.table(f'''{dbc}.hes_op_all_years_archive''')
+df_hes_op = hes_op_arch.filter(f.col("archived_on")==datetime.date(2024, 4, 25))
+display(df_hes_op.limit(10))
+
+# COMMAND ----------
+
+# HES OP OTR
+hes_op_otr_arch = spark.table(f'''{dbc}.hes_op_otr_all_years_archive''')
+df_hes_op_otr = hes_op_otr_arch.filter(f.col("archived_on")==datetime.date(2024, 4, 25))
+display(df_hes_op_otr.limit(10))
+
+# COMMAND ----------
+
+# HES A&E
+hes_ae_arch = spark.table(f'''{dbc}.hes_ae_all_years_archive''')
+df_hes_ae = hes_ae_arch.filter(f.col("archived_on")==datetime.date(2024, 4, 25))
+display(df_hes_ae.limit(10))
+
+# COMMAND ----------
+
+# deaths
+deaths_arch = spark.table(f'''{dbc}.deaths_[redacted]''')
+df_deaths = deaths_arch.filter(f.col("archived_on")==datetime.date(2024, 4, 25))
+# Change the format of REG_DATE_OF_DEATH
+df_deaths = df_deaths.withColumn("REG_DATE_OF_DEATH", f.regexp_replace(f.col("REG_DATE_OF_DEATH"), "(\\d{4})(\\d{2})(\\d{2})", "$1-$2-$3"))
+display(df_deaths.limit(10))
+
+# COMMAND ----------
+
+# deaths
+deaths_arch = spark.table(f'''{dbc}.deaths_[redacted]''')
+df_deaths_2025 = deaths_arch.filter(f.col("archived_on")==datetime.date(2025, 11, 4))
+# Change the format of REG_DATE_OF_DEATH
+df_deaths_2025 = df_deaths_2025.withColumn("REG_DATE_OF_DEATH", f.regexp_replace(f.col("REG_DATE_OF_DEATH"), "(\\d{4})(\\d{2})(\\d{2})", "$1-$2-$3"))
+display(df_deaths_2025.limit(10))
+
+# COMMAND ----------
+
+# GDPPR
+gdppr_arch = spark.table(f'''{dbc}.gdppr_[redacted]''')
+df_gdppr = gdppr_arch.filter(f.col("archived_on")==datetime.date(2024, 4, 25))
+display(df_gdppr.limit(10))

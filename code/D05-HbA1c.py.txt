@@ -1,0 +1,187 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # CCU075_02: Adds measured values of HbA1c
+# MAGIC
+# MAGIC Authors: Jadene Lewis, Laura Sherlock
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Setup
+
+# COMMAND ----------
+
+spark.sql('CLEAR CACHE')
+
+# COMMAND ----------
+
+import pyspark.sql.functions as f
+import pyspark.sql.types as t
+from pyspark.sql import Window
+
+from functools import reduce
+
+# import databricks.koalas as ks
+import pandas as pd
+import numpy as np
+
+import re
+import io
+import datetime
+
+import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib import dates as mdates
+import seaborn as sns
+
+print("Matplotlib version: ", matplotlib.__version__)
+print("Seaborn version: ", sns.__version__)
+_datetimenow = datetime.datetime.now() # .strftime("%Y%m%d")
+print(f"_datetimenow:  {_datetimenow}")
+
+# COMMAND ----------
+
+# MAGIC %run "[redacted]/functions"
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Parameters
+
+# COMMAND ----------
+
+# Set the names of the databases to a parameter for ease
+db = '[redacted]' # provisioned - read-only 
+dbc = f'[redacted]' # read-and-write
+dbc_old = f'[redacted]' # read-only 
+dss = '[redacted]' # read-only
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Data
+
+# COMMAND ----------
+
+gdppr = spark.table(f'{dbc_old}.gdppr_{db}_archive')
+tak_cohort = spark.table(f'{dbc}.ccu075_01_df_final_with_updated_death_20251218')
+
+# COMMAND ----------
+
+tab(gdppr, 'archived_on')
+
+# COMMAND ----------
+
+gdppr_archive =(
+  gdppr
+  .filter(f.col('archived_on') == '2025-11-04')
+)
+
+tab(gdppr_archive, 'archived_on')
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Prepare
+
+# COMMAND ----------
+
+# DBTITLE 1,Filter to code of interest
+gdppr_hba1c = (
+  gdppr
+  .filter(f.col('CODE').isin('999791000000106', '1107481000000106'))
+)
+
+# COMMAND ----------
+
+# checking addition of new code '1107481000000106'
+check_hba1c_code = (
+  gdppr
+  .filter(f.col('CODE').isin('1107481000000106'))
+)
+ 
+save_table(check_hba1c_code, out_name=f'ccu075_02_check_hba1c_code', save_previous=False)
+check_hba1c_code = spark.table(f'{dbc}.ccu075_02_check_hba1c_code')
+display(check_hba1c_code)
+count_var(check_hba1c_code, 'NHS_NUMBER_DEID')
+
+# COMMAND ----------
+
+gdppr = spark.table(f'{dbc_old}.gdppr_{db}_archive')
+tak_cohort = spark.table(f'{dbc}.ccu075_01_df_final_with_updated_death_20251218')
+
+# COMMAND ----------
+
+count_var(gdppr_hba1c, 'NHS_NUMBER_DEID')
+count_varlist(gdppr_hba1c, ['NHS_NUMBER_DEID', 'CODE'])
+
+# COMMAND ----------
+
+# DBTITLE 1,Remove NULL values for NHS_NUMBER_DEID
+# Remove null PERSON
+gdppr_hba1c_non_null_pts = (
+  gdppr_hba1c
+  .filter(f.col('NHS_NUMBER_DEID').isNotNull())
+)
+
+# COMMAND ----------
+
+# # Remove null PERSON
+# gdppr_hba1c_non_null_pts = (
+#   gdppr_hba1c
+#   .filter(f.col('NHS_NUMBER_DEID').isNotNull())
+# )
+
+count_var(gdppr_hba1c_non_null_pts, 'NHS_NUMBER_DEID')
+
+# COMMAND ----------
+
+# DBTITLE 1,Remove NULL values for VALUE1_CONDITION
+# Remove null CODE
+gdppr_hba1c_non_null_pts_code = (
+  gdppr_hba1c_non_null_pts
+  .filter(f.col('VALUE1_CONDITION').isNotNull())
+)
+
+# COMMAND ----------
+
+count_var(gdppr_hba1c_non_null_pts_code, 'NHS_NUMBER_DEID')
+count_varlist(gdppr_hba1c_non_null_pts_code, ['NHS_NUMBER_DEID', 'VALUE1_CONDITION'])
+
+# COMMAND ----------
+
+# Check for value1 and value2 fields
+display(gdppr_hba1c_non_null_pts_code.filter(f.col('VALUE2_CONDITION').isNotNull()))
+
+# COMMAND ----------
+
+# DBTITLE 1,Link with TAK cohort
+gdppr_hba1c_non_null_pts_code = (
+  gdppr_hba1c_non_null_pts_code
+  .withColumnRenamed('NHS_NUMBER_DEID', 'PERSON_ID_DEID')
+  .select('PERSON_ID_DEID', 'DATE', 'RECORD_DATE', 'CODE', 'VALUE1_CONDITION')
+)
+
+final = (
+  tak_cohort
+  .join(gdppr_hba1c_non_null_pts_code, 'PERSON_ID_DEID', how='left')
+)
+
+# COMMAND ----------
+
+# Check
+count_var(final, 'PERSON_ID_DEID')
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Save
+
+# COMMAND ----------
+
+# Save
+save_table(final, out_name=f'ccu075_02_hba1c_all', save_previous=False)
+
+# COMMAND ----------
+
+display(final)

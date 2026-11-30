@@ -1,0 +1,135 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC
+# MAGIC # CCU075_02: Extract primary care dispensed medicines
+# MAGIC
+# MAGIC Description: This notebook extracts prescription data for the TAK cohort
+# MAGIC
+# MAGIC Authors: Mehrdad Mizani, Laura Sherlock
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load functions
+
+# COMMAND ----------
+
+# MAGIC %run [redacted]/functions
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC # Load the datasets and parameters from the previous netobook
+# MAGIC
+
+# COMMAND ----------
+
+# MAGIC %run ./02_load_datasets
+
+# COMMAND ----------
+
+print(db)
+print(db_corporate)
+print(df_byod)
+print(dbc)
+print(dbc_write)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC
+
+# COMMAND ----------
+
+# TaK cohort
+df_final= spark.table(f'{dbc_write}.ccu075_01_df_final_with_updated_death_20251218')
+
+# COMMAND ----------
+
+pmeds_clean = spark.table('[redacted].ccu075_02_pmeds_preprocessed')
+
+# COMMAND ----------
+
+df_final.columns
+
+# COMMAND ----------
+
+count_var(df_final, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+pmeds_clean.columns
+
+# COMMAND ----------
+
+pmeds_clean=pmeds_clean.withColumnRenamed("person_id","PERSON_ID_DEID")
+
+# COMMAND ----------
+
+display(pmeds_clean.filter(f.col("PaidBNFCode").startswith("0603020T0")))
+
+# COMMAND ----------
+
+pmeds_clean.filter(f.col("PaidBNFCode").startswith("0603020T0")).count()
+
+# COMMAND ----------
+
+# Keep only TAK IDs
+tak_ids = df_final.select("PERSON_ID_DEID").distinct()
+pmeds_tak=pmeds_clean.join(f.broadcast(tak_ids), on=["PERSON_ID_DEID"], how="inner")
+
+# COMMAND ----------
+
+count_var(tak_ids, 'PERSON_ID_DEID')
+count_var(pmeds_tak, 'PERSON_ID_DEID')
+
+# COMMAND ----------
+
+pmeds_tak.filter(f.col("PaidBNFCode").startswith("0603020T0")).count()
+
+# COMMAND ----------
+
+display(pmeds_tak.filter(f.col("PaidBNFCode").startswith("0603020T0")).filter(~f.col("PaidBNFName").contains("Prednisolone")))
+
+# COMMAND ----------
+
+display(pmeds_tak.filter(f.col("PaidBNFCode").startswith("0603020T0")).filter(~f.col("PaidBNFName").contains("Prednisolone")).groupBy("PaidBNFName").agg(f.count("*")))
+
+# COMMAND ----------
+
+display(pmeds_tak.filter(f.col("PaidBNFCode").startswith("0603020T0")).groupBy("PaidFormulation").agg(f.count("*")))
+
+# COMMAND ----------
+
+display(pmeds_tak.filter(f.col("PaidBNFCode").startswith("0603020T0")).filter(f.col("PaidFormulation")=="0022").select("PaidBNFName"))
+
+# COMMAND ----------
+
+display(pmeds_tak.filter(f.col("PaidBNFCode").startswith("0603020T0")).filter(~f.col("PaidBNFName").contains("tablets")))
+
+# COMMAND ----------
+
+spark.sql(f'drop table [redacted].ccu075_02_pmeds_test')
+
+# COMMAND ----------
+
+pmeds_tak.select(["PERSON_ID_DEID", "PaidBNFCode", "PaidBNFName", "PaidFormulation", "PaidDrugStrength", "PaidQuantity", "ProcessingPeriodDate"]).write.mode('overwrite').saveAsTable(f'[redacted].ccu075_02_pmeds_test')
+
+# COMMAND ----------
+
+spark.sql(f'drop table [redacted].ccu075_02_pmeds_test_pred_only')
+
+# COMMAND ----------
+
+(pmeds_tak
+ .filter((f.col("PaidBNFCode").startswith("0603020T0")) | (f.col("PaidBNFCode").startswith("0603020X0")))
+ .select(["PERSON_ID_DEID", "PaidBNFCode", "PaidBNFName", "PaidFormulation", "PaidDrugStrength", "PaidQuantity", "ProcessingPeriodDate"]).write.mode('overwrite').saveAsTable(f'[redacted].ccu075_02_pmeds_test_pred_only'))
+
+# COMMAND ----------
+
+count_var(pmeds_tak, "PERSON_ID_DEID")
+
+# COMMAND ----------
+
+(pmeds_tak
+ .filter((f.col("PaidBNFCode").startswith("0603020T0")) | (f.col("PaidBNFCode").startswith("0603020X0"))).count())
